@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EDUNAV – Your Admission Navigator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #0d2b4e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .logo-area {
+            background: #0a192f;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #ffb74d;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-header {
+            background: #0a192f;
+            padding: 10px 20px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .brand-header h1 {
+            font-size: 2rem;
+        }
+
+        .brand-header h1 span {
+            color: #ffb74d;
+        }
+
+        .brand-header p {
+            color: #b0c4de;
+            margin-top: 5px;
+        }
+
+        .nav-bar {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #475569;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn.active {
+            color: #0a192f;
+            border-bottom: 3px solid #ffb74d;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0a192f, #1e3a5f);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 24px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #ffb74d;
+            color: #0a192f;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #ffa01e;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #0a192f;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: #ffb74d;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8fafc;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border-left: 4px solid #ffb74d;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            color: #0a192f;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #0a192f, #1e3a5f);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #ffb74d;
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .cta-section {
+            background: #f8fafc;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .cta-section h3 {
+            color: #0a192f;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        .contact-bar {
+            background: #ffb74d;
+            color: #0a192f;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .contact-bar a {
+            color: #0a192f;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            background: #0a192f;
+            color: #b0c4de;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer a {
+            color: #ffb74d;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-btn {
+                padding: 12px 12px;
+                font-size: 0.7rem;
+            }
+            .hero {
+                padding: 40px 20px;
+            }
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            .features {
+                padding: 30px 20px;
+            }
+            .stats-section {
+                padding: 30px 20px;
+            }
+            .cta-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo-area">
+        <div class="logo-placeholder" id="logoContainer">
+            <img src="logo.jpg" alt="EDUNAV Logo">
+        </div>
+        <div id="hiddenAdminLink" class="hidden" style="text-align: center; margin-top: 10px;">
+            <a href="admin.html" style="color: #ffb74d; text-decoration: none; font-weight: bold;">Admin Panel</a>
+        </div>
+    </div>
+
+    <div class="brand-header">
+        <h1>EDU<span>NAV</span></h1>
+        <p>Your Admission Navigator</p>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html" class="nav-btn active"> Home</a>
+        <a href="dashboard.html" class="nav-btn"> Dashboard</a>
+        <a href="institutions.html" class="nav-btn"> Institutions</a>
+        <a href="cbt.html" class="nav-btn"> CBT</a>
+        <a href="services.html" class="nav-btn"> Services</a>
+        <a href="aggregate.html" class="nav-btn">Aggregate</a>
+    </div>
+
+    <div class="hero">
+        <h2>Your Journey into Nigerian Institution Admission Starts Here</h2>
+        <p>Get personalized guidance, practice CBT questions, explore 200+ institutions, calculate your aggregate score, and access premium admission services.</p>
+        <a href="dashboard.html" class="cta-btn">Get Started Now →</a>
+    </div>
+
+    <div class="features">
+        <h2 class="section-title">What We Offer at <span>EDUNAV</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏛️</div>
+                <h3>200+ Institutions</h3>
+                <p>Complete database of Nigerian universities, polytechnics, colleges of education, and monotechnics with cut-off marks.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>CBT Practice</h3>
+                <p>Practice with real JAMB past questions. Get answers, explanations, and JAMB years after each subject.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Aggregate Calculator</h3>
+                <p>Calculate your admission aggregate score using each school's specific formula. Supports 18+ universities.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛠️</div>
+                <h3>Admission Services</h3>
+                <p>JAMB login issues, result printing, admission letter, school fees, Post-UTME registration, and more.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Admission Guide</h3>
+                <p>Step-by-step guidance from JAMB registration to Post-UTME and final admission.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>24/7 Support</h3>
+                <p>Call or WhatsApp us anytime for assistance with your admission process.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>Institutions Covered</p>
+            </div>
+            <div class="stat-item">
+                <h3>18+</h3>
+                <p>Universities with Custom Calculators</p>
+            </div>
+            <div class="stat-item">
+                <h3>1000+</h3>
+                <p>CBT Practice Questions</p>
+            </div>
+            <div class="stat-item">
+                <h3>3000+</h3>
+                <p>Students Helped</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h3>Ready to Secure Your Admission?</h3>
+        <p>Create a free account to access all our features and get personalized admission guidance.</p>
+        <a href="dashboard.html" class="cta-btn" style="background: #0a192f; color: white;">Create Account →</a>
+    </div>
+
+    <div class="contact-bar">
+        📞 Need help with your admission? Call/WhatsApp: <a href="tel:09125164557">09125164557</a>
+    </div>
+
+    <footer>
+        <div class="copyright">
+                <p>&copy; 2026 EduNav Admission Guide. All rights reserved. | Created by <a href="ibnwakeel.carrd.co" style="color: #ffd166;">Ibn Wakeel</a></p>
+        <p style="margin-top: 8px; font-size: 0.8rem;">📧 edunav.ng@gmail.com | 📍 FUTAkure, Ondo State, Nigeria</p>
+
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Double-click logo for admin panel (hidden feature)
+    const logoContainer = document.getElementById('logoContainer');
+    let clickCount = 0, clickTimer;
+    logoContainer.addEventListener('click', function() {
+        clickCount++;
+        if (clickCount === 2) {
+            document.getElementById('hiddenAdminLink').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('hiddenAdminLink').classList.add('hidden');
+            }, 5000);
+            clickCount = 0;
+        }
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => { clickCount = 0; }, 500);
+    });
+</script>
+</body>
+</html>

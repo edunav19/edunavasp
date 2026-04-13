@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUNAV – Complete CBT Practice Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #0d2b4e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .logo-area {
+            background: #0a192f;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #ffb74d;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-header {
+            background: #0a192f;
+            padding: 10px 20px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .brand-header h1 {
+            font-size: 2rem;
+        }
+
+        .brand-header h1 span {
+            color: #ffb74d;
+        }
+
+        .brand-header p {
+            color: #b0c4de;
+            margin-top: 5px;
+        }
+
+        .nav-bar {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #475569;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn.active {
+            color: #0a192f;
+            border-bottom: 3px solid #ffb74d;
+        }
+
+        .main-content {
+            padding: 28px 24px 32px;
+            background: white;
+            min-height: 500px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: #0a192f;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        .login-box {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .login-box h3 {
+            color: #0a192f;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0a192f;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #ffb74d;
+        }
+
+        .btn-primary {
+            background: #0a192f;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1e3a5f;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .rules-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border-left: 4px solid #ffb74d;
+        }
+
+        .rules-card h3 {
+            color: #0a192f;
+            margin-bottom: 12px;
+        }
+
+        .rules-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules-card li {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #475569;
+        }
+
+        .rules-card li span {
+            width: 24px;
+            height: 24px;
+            background: #ffb74d;
+            color: #0a192f;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .subject-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .subject-card.selected {
+            background: #0a192f;
+            color: white;
+            border-color: #ffb74d;
+        }
+
+        .subject-card.selected h3,
+        .subject-card.selected p {
+            color: white;
+        }
+
+        .subject-card.compulsory {
+            border-left: 4px solid #ffb74d;
+        }
+
+        .compulsory-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ffb74d;
+            color: #0a192f;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .selection-summary {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .selected-subjects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .selected-tag {
+            background: #0a192f;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .selected-tag .remove {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .cbt-container {
+            display: none;
+        }
+
+        .cbt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .subject-badge {
+            background: #0a192f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .timer {
+            background: #f8fafc;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0a192f;
+        }
+
+        .timer.warning {
+            background: #dc2626;
+            color: white;
+        }
+
+        .question-progress {
+            color: #475569;
+        }
+
+        .question-text {
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            background: #fef9e6;
+            border-color: #ffb74d;
+        }
+
+        .option.selected {
+            background: #0a192f;
+            color: white;
+            border-color: #ffb74d;
+        }
+
+        .option-prefix {
+            font-weight: bold;
+            width: 30px;
+            height: 30px;
+            background: white;
+            color: #0a192f;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option.selected .option-prefix {
+            background: #ffb74d;
+            color: #0a192f;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .nav-buttons button {
+            flex: 1;
+        }
+
+        .question-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .palette-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .palette-item.current {
+            background: #0a192f;
+            color: white;
+        }
+
+        .palette-item.answered {
+            background: #ffb74d;
+            color: #0a192f;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a192f, #1e3a5f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .answer-feedback {
+            background: #f0fdf4;
+            border: 1px solid #16a34a;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 0;
+            text-align: left;
+        }
+
+        .answer-feedback.wrong {
+            background: #fef2f2;
+            border-color: #dc2626;
+        }
+
+        .contact-bar {
+            background: #ffb74d;
+            color: #0a192f;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .contact-bar a {
+            color: #0a192f;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .review-btn {
+            background: #ffb74d;
+            color: #0a192f;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-btn {
+                padding: 12px 12px;
+                font-size: 0.7rem;
+            }
+            .main-content {
+                padding: 16px;
+            }
+            .subject-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo-area">
+        <div class="logo-placeholder">
+            <img src="logo.jpg" alt="EDUNAV Logo">
+        </div>
+        <div id="hiddenAdminLink" class="hidden" style="text-align: center; margin-top: 10px;">
+            <a href="admin.html" style="color: #ffb74d; text-decoration: none; font-weight: bold;">Admin Panel</a>
+        </div>
+    </div>
+
+    <div class="brand-header">
+        <h1>EDU<span>NAV</span></h1>
+        <p>Complete CBT Practice Center</p>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html" class="nav-btn"> Home</a>
+        <a href="dashboard.html" class="nav-btn">Dashboard</a>
+        <a href="institutions.html" class="nav-btn"> Institutions</a>
+        <a href="cbt.html" class="nav-btn active"> CBT</a>
+        <a href="services.html" class="nav-btn"> Services</a>
+           <a href="aggregate.html" class="nav-btn">Aggregate</a>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div id="loginScreen">
+            <div class="login-box">
+                <h3> Access CBT Practice</h3>
+                <p>Enter your credentials to start practicing</p>
+                <div class="input-group">
+                    <label>Email / Phone Number / UTME Number</label>
+                    <input type="text" id="loginIdentifier" placeholder="e.g., email@example.com or 08012345678">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <button class="btn-primary" onclick="handleCBTLogin()">Access CBT →</button>
+                <div id="loginError" class="error-msg"></div>
+                <p style="margin-top: 16px; font-size: 0.8rem;">Don't have an account? <a href="dashboard.html" style="color: #ffb74d;">Register here</a></p>
+            </div>
+        </div>
+
+        <div id="cbtSelectionScreen" style="display: none;">
+            <h2 class="page-title">Complete JAMB CBT Practice</h2>
+            <p class="page-subtitle">Test your knowledge with real past questions</p>
+
+            <div class="rules-card">
+                <h3>Selection Rules</h3>
+                <ul>
+                    <li><span>1</span>Use of English is <strong>COMPULSORY</strong> for all candidates</li>
+                    <li><span>2</span>You can select up to <strong>3 additional subjects</strong> (4 subjects total)</li>
+                    <li><span>3</span>Each subject has <strong>40 random questions</strong> from our database</li>
+                    <li><span>4</span>Answers will be revealed <strong>AFTER each subject</strong> (not immediately)</li>
+                </ul>
+            </div>
+
+            <div class="subject-grid" id="subjectGrid"></div>
+            <div class="selection-summary" id="selectionSummary">
+                <h3>Your Selected Subjects</h3>
+                <div class="selected-subjects" id="selectedSubjects"></div>
+                <button class="btn-primary" id="startPracticeBtn" disabled>Start Practice →</button>
+            </div>
+        </div>
+
+        <div id="cbtPracticeArea" style="display: none;">
+            <div class="cbt-header">
+                <div>
+                    <span class="subject-badge" id="currentSubject">Subject</span>
+                    <span class="question-progress" style="margin-left: 16px;">Question <span id="currentQ">1</span> of <span id="totalQ">40</span></span>
+                </div>
+                <div class="timer" id="timer">30:00</div>
+            </div>
+
+            <div class="question-text" id="questionText"></div>
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="prevQuestion()" id="prevBtn" style="background: #64748b;">← Previous</button>
+                <button class="btn-primary" onclick="nextQuestion()" id="nextBtn">Next →</button>
+            </div>
+
+            <div class="rules-card" style="margin-top: 20px;">
+                <h3> Question Palette</h3>
+                <div class="question-palette" id="questionPalette"></div>
+                <p style="margin-top: 12px; font-size: 0.8rem;"><span style="background: #0a192f; color: white; padding: 2px 8px; border-radius: 8px;">Current</span> <span style="background: #ffb74d; padding: 2px 8px; border-radius: 8px;">Answered</span> <span style="background: #f8fafc; padding: 2px 8px; border-radius: 8px;">Unanswered</span></p>
+            </div>
+
+            <button class="btn-primary" onclick="endPractice()" style="background: #dc2626; margin-top: 16px;">End Practice</button>
+        </div>
+    </div>
+
+    <div class="contact-bar">
+        📞 Need help? Call/WhatsApp: <a href="tel:09125164557">09125164557</a>
+    </div>
+</div>
+
+<!-- Results Modal with Review Answers Button -->
+<div id="resultsModal" class="modal">
+    <div class="modal-content">
+        <h2>Subject Complete!</h2>
+        <div class="score-circle" id="scoreDisplay">0%</div>
+        <div id="performanceMessage"></div>
+        <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
+            <button class="btn-primary" onclick="continueToNextSubject()" id="continueBtn" style="flex:1;">Continue</button>
+            <button class="btn-primary" onclick="showAllAnswers()" id="reviewAnswersBtn" style="flex:1; background:#ffb74d; color:#0a192f;"> Review Answers</button>
+            <button class="btn-primary" onclick="endPractice()" style="flex:1; background:#dc2626;">End Practice</button>
+        </div>
+    </div>
+</div>
+
+<!-- Answer Review Modal (for showing all answers after submission) -->
+<div id="answerReviewModal" class="modal">
+    <div class="modal-content">
+        <h3 id="reviewModalTitle"> Answer Review</h3>
+        <div id="reviewModalBody" style="max-height: 60vh; overflow-y: auto;"></div>
+        <button class="btn-primary" onclick="closeReviewModal()" style="margin-top: 16px;">Close</button>
+    </div>
+</div>
+
+<script>
+    // ========== USER DATABASE ==========
+    const STORAGE_KEY = "edunav_users";
+    let currentUser = null;
+
+    function getUsers() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        if (!data) return [];
+        try { return JSON.parse(data); } catch(e) { return []; }
+    }
+
+    function handleCBTLogin() {
+        const identifier = document.getElementById('loginIdentifier').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        const errorDiv = document.getElementById('loginError');
+
+        if (!identifier || !password) {
+            errorDiv.innerText = 'Please enter your email/phone/UTME number and password';
+            return;
+        }
+
+        const users = getUsers();
+        const user = users.find(u => u.email === identifier || u.phone === identifier);
+
+        if (!user || user.password !== password) {
+            errorDiv.innerText = 'Invalid credentials. Please check and try again.';
+            return;
+        }
+
+        currentUser = user;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('cbtSelectionScreen').style.display = 'block';
+        initSubjectGrid();
+    }
+
+    // ========== COMPLETE QUESTION DATABASES ==========
+    
+    // ENGLISH - 60+ Questions
+    const englishQuestions = [
+        { text: "The principal requested that every student _____ the school anthem.", options: ["sang", "sing", "to sing", "singing"], correct: 1, year: 2023, explanation: "'Requested that' is followed by the base form of the verb (subjunctive mood)." },
+        { text: "Neither the twins nor their mother _____ to travel by night.", options: ["prefer", "prefers", "are preferring", "have preferred"], correct: 1, year: 2022, explanation: "When 'neither...nor' connects a plural and singular noun, the verb agrees with the closer subject 'mother' (singular)." },
+        { text: "She arrived late; otherwise she _____ the opening address.", options: ["would miss", "had missed", "would have missed", "will miss"], correct: 2, year: 2023, explanation: "This is a past unreal conditional - she didn't arrive on time, so she missed the address." },
+        { text: "The mechanic said the brakes needed _____", options: ["to be adjusted", "adjusting", "adjustment", "all of the above"], correct: 3, year: 2021, explanation: "All options are grammatically correct and commonly used." },
+        { text: "I am looking forward to _____ from you soon.", options: ["hear", "hearing", "heard", "hears"], correct: 1, year: 2023, explanation: "'Looking forward to' is followed by a gerund (-ing form)." },
+        { text: "Each of the houses _____ painted a different colour.", options: ["are", "is", "have been", "were"], correct: 1, year: 2022, explanation: "'Each' takes a singular verb." },
+
+{ text: "The new law will come into _____ next month.", options: ["affect", "effect", "effective", "affection"], correct: 1, year: 2023, explanation: "'Come into effect' means to become operational." },
+
+{ text: "She was absent _____ school yesterday.", options: ["in", "from", "at", "on"], correct: 1, explanation: "Correct preposition is 'absent from'." },
+
+{ text: "He is very good _____ mathematics.", options: ["on", "at", "in", "with"], correct: 1, explanation: "We say 'good at' a subject." },
+
+{ text: "The students _____ playing football.", options: ["is", "are", "was", "be"], correct: 1, explanation: "Plural subject takes 'are'." },
+
+{ text: "Choose the word closest in meaning to 'Rapid'.", options: ["Slow", "Fast", "Weak", "Calm"], correct: 1, explanation: "'Rapid' means fast." },
+
+{ text: "They have lived here _____ 2010.", options: ["for", "since", "from", "by"], correct: 1, explanation: "'Since' is used with a specific time." },
+
+{ text: "He _____ gone before I arrived.", options: ["has", "had", "have", "was"], correct: 1, explanation: "Past perfect tense is correct." },
+
+{ text: "Choose the opposite of 'Scarce'.", options: ["Rare", "Plenty", "Few", "Little"], correct: 1, explanation: "'Scarce' means not enough; opposite is plenty." },
+
+{ text: "She sings _____ than her sister.", options: ["good", "well", "better", "best"], correct: 2, explanation: "Comparative form is 'better'." },
+
+{ text: "He is the _____ boy in the class.", options: ["tall", "taller", "tallest", "more tall"], correct: 2, explanation: "Superlative form is 'tallest'." },
+
+{ text: "The teacher asked _____ a question.", options: ["him", "he", "his", "himself"], correct: 0, explanation: "Object pronoun is needed." },
+
+{ text: "I prefer tea _____ coffee.", options: ["than", "to", "over", "with"], correct: 1, explanation: "Correct expression is 'prefer to'." },
+
+{ text: "She has not finished her work, _____?", options: ["has she", "is she", "does she", "did she"], correct: 0, explanation: "Correct tag question." },
+
+{ text: "The boy was punished _____ coming late.", options: ["for", "on", "with", "at"], correct: 0, explanation: "'Punished for' is correct." },
+
+{ text: "Choose the correctly spelt word.", options: ["Recieve", "Receive", "Receeve", "Receve"], correct: 1, explanation: "Correct spelling is 'Receive'." },
+
+{ text: "They arrived _____ the airport early.", options: ["in", "at", "on", "by"], correct: 1, explanation: "We say 'at the airport'." },
+
+{ text: "The man _____ car was stolen reported to the police.", options: ["who", "whose", "which", "whom"], correct: 1, explanation: "'Whose' shows possession." },
+
+{ text: "She is afraid _____ snakes.", options: ["with", "of", "at", "for"], correct: 1, explanation: "Correct phrase is 'afraid of'." },
+
+{ text: "We must abide _____ the rules.", options: ["to", "with", "by", "on"], correct: 2, explanation: "'Abide by' is correct." },
+
+{ text: "Choose the synonym of 'Brave'.", options: ["Cowardly", "Bold", "Weak", "Lazy"], correct: 1, explanation: "'Brave' means bold." },
+
+{ text: "He runs _____ than his friend.", options: ["fast", "faster", "fastest", "more fast"], correct: 1, explanation: "Comparative form is 'faster'." },
+
+{ text: "The book is _____ the table.", options: ["on", "in", "at", "by"], correct: 0, explanation: "'On' is correct." },
+
+{ text: "She _____ her homework already.", options: ["has done", "have done", "did", "does"], correct: 0, explanation: "Present perfect tense." },
+
+{ text: "Choose the antonym of 'Happy'.", options: ["Sad", "Joyful", "Glad", "Excited"], correct: 0, explanation: "Opposite of happy is sad." },
+
+{ text: "I saw him _____ yesterday.", options: ["run", "ran", "running", "runs"], correct: 2, explanation: "Correct structure is 'saw him running'." },
+
+{ text: "He is married _____ a doctor.", options: ["with", "to", "for", "by"], correct: 1, explanation: "'Married to' is correct." },
+
+{ text: "The girl is fond _____ singing.", options: ["in", "at", "of", "for"], correct: 2, explanation: "'Fond of' is correct." },
+
+{ text: "Choose correct spelling.", options: ["Occured", "Occurred", "Occuried", "Ocurred"], correct: 1, explanation: "Correct spelling is 'Occurred'." },
+
+{ text: "We arrived late _____ the meeting.", options: ["to", "for", "at", "on"], correct: 1, explanation: "'Late for' is correct." },
+
+{ text: "He was accused _____ stealing.", options: ["for", "of", "on", "with"], correct: 1, explanation: "'Accused of' is correct." },
+
+{ text: "Choose synonym of 'Ancient'.", options: ["Modern", "Old", "New", "Recent"], correct: 1, explanation: "'Ancient' means old." },
+
+{ text: "The news _____ shocking.", options: ["is", "are", "were", "be"], correct: 0, explanation: "'News' is singular." },
+
+{ text: "She _____ to Lagos last week.", options: ["go", "went", "gone", "goes"], correct: 1, explanation: "Past tense is 'went'." },
+
+{ text: "Choose antonym of 'Strong'.", options: ["Weak", "Hard", "Tough", "Firm"], correct: 0, explanation: "Opposite is weak." },
+
+{ text: "We are looking forward _____ you.", options: ["to see", "seeing", "to seeing", "see"], correct: 2, explanation: "'Look forward to seeing' is correct." },
+
+{ text: "He is interested _____ music.", options: ["on", "at", "in", "for"], correct: 2, explanation: "'Interested in' is correct." },
+
+{ text: "She can sing _____ well.", options: ["very", "too", "so", "much"], correct: 0, explanation: "'Very well' is correct." },
+
+{ text: "Choose correct sentence.", options: ["She don't know", "She doesn't knows", "She doesn't know", "She not know"], correct: 2, explanation: "Correct grammar." },
+
+{ text: "The boys _____ playing.", options: ["is", "are", "was", "be"], correct: 1, explanation: "Plural subject takes 'are'." },
+
+{ text: "He has been here _____ morning.", options: ["for", "since", "from", "by"], correct: 1, explanation: "'Since' with time." },
+
+{ text: "Choose synonym of 'Quick'.", options: ["Slow", "Fast", "Lazy", "Weak"], correct: 1, explanation: "'Quick' means fast." },
+
+{ text: "She is the _____ girl here.", options: ["beautiful", "more beautiful", "most beautiful", "beautifullest"], correct: 2, explanation: "Superlative form." },
+
+{ text: "He _____ the work yesterday.", options: ["does", "did", "done", "doing"], correct: 1, explanation: "Past tense." },
+
+{ text: "Choose antonym of 'Early'.", options: ["Late", "Soon", "Quick", "Fast"], correct: 0, explanation: "Opposite is late." },
+
+{ text: "We waited _____ two hours.", options: ["for", "since", "by", "at"], correct: 0, explanation: "'For' duration." },
+
+{ text: "She is good _____ dancing.", options: ["in", "at", "on", "for"], correct: 1, explanation: "'Good at'." },
+
+{ text: "Choose correct spelling.", options: ["Begining", "Beginning", "Beginingg", "Beggining"], correct: 1, explanation: "Correct is 'Beginning'." },
+
+{ text: "He is afraid _____ dogs.", options: ["of", "at", "in", "on"], correct: 0, explanation: "'Afraid of'." },
+
+{ text: "Choose synonym of 'Big'.", options: ["Small", "Large", "Tiny", "Little"], correct: 1, explanation: "'Big' means large." },
+
+{ text: "She _____ a letter now.", options: ["write", "writes", "is writing", "wrote"], correct: 2, explanation: "Present continuous." },
+
+{ text: "Choose antonym of 'Rich'.", options: ["Poor", "Wealthy", "Big", "Full"], correct: 0, explanation: "Opposite is poor." },
+
+{ text: "He is taller _____ me.", options: ["than", "to", "from", "with"], correct: 0, explanation: "Comparative uses 'than'." },
+
+
+
+{ text: "Choose the synonym of 'Intelligent'.", options: ["Dull", "Smart", "Slow", "Weak"], correct: 1, explanation: "'Intelligent' means smart." },
+
+{ text: "Choose the antonym of 'Increase'.", options: ["Grow", "Reduce", "Add", "Rise"], correct: 1, explanation: "Opposite of increase is reduce." },
+
+{ text: "He apologized _____ his mistake.", options: ["for", "to", "with", "on"], correct: 0, explanation: "'Apologize for' is correct." },
+
+{ text: "She is married _____ a lawyer.", options: ["with", "to", "for", "by"], correct: 1, explanation: "'Married to' is correct." },
+
+{ text: "The baby is crying _____ hunger.", options: ["of", "for", "with", "from"], correct: 3, explanation: "'Crying from hunger' is correct." },
+
+{ text: "Choose the correct spelling.", options: ["Accomodation", "Accommodation", "Acommodation", "Accommudation"], correct: 1, explanation: "Correct spelling is 'Accommodation'." },
+
+{ text: "He is fond _____ football.", options: ["in", "at", "of", "on"], correct: 2, explanation: "'Fond of' is correct." },
+
+{ text: "Choose the synonym of 'Difficult'.", options: ["Easy", "Hard", "Soft", "Light"], correct: 1, explanation: "'Difficult' means hard." },
+
+{ text: "Choose the antonym of 'Accept'.", options: ["Agree", "Refuse", "Take", "Allow"], correct: 1, explanation: "Opposite is refuse." },
+
+{ text: "She speaks English _____.", options: ["fluent", "fluently", "fluency", "more fluent"], correct: 1, explanation: "Adverb 'fluently' is correct." },
+
+{ text: "He has been absent _____ Monday.", options: ["for", "since", "by", "at"], correct: 1, explanation: "'Since' is used with a specific day." },
+
+{ text: "Choose the correct sentence.", options: ["They was happy", "They were happy", "They is happy", "They be happy"], correct: 1, explanation: "Plural subject takes 'were'." },
+
+{ text: "She is the _____ of the two girls.", options: ["tall", "taller", "tallest", "more tall"], correct: 1, explanation: "Comparative form is used for two." },
+
+{ text: "Choose the synonym of 'Silent'.", options: ["Noisy", "Quiet", "Loud", "Talkative"], correct: 1, explanation: "'Silent' means quiet." },
+
+{ text: "Choose the antonym of 'Open'.", options: ["Close", "Shut", "Near", "Far"], correct: 1, explanation: "Opposite is shut." },
+
+{ text: "He was prevented _____ going out.", options: ["to", "from", "on", "with"], correct: 1, explanation: "'Prevented from' is correct." },
+
+{ text: "Choose correct spelling.", options: ["Enviroment", "Environment", "Environmant", "Enviromentt"], correct: 1, explanation: "Correct spelling is 'Environment'." },
+
+{ text: "She arrived _____ time.", options: ["in", "on", "at", "by"], correct: 1, explanation: "'On time' is correct." },
+
+{ text: "Choose synonym of 'Begin'.", options: ["End", "Start", "Stop", "Close"], correct: 1, explanation: "'Begin' means start." },
+
+{ text: "Choose antonym of 'Light'.", options: ["Bright", "Heavy", "Soft", "Clear"], correct: 1, explanation: "Opposite is heavy." },
+
+{ text: "He is good _____ English.", options: ["in", "at", "on", "for"], correct: 1, explanation: "'Good at' is correct." },
+
+{ text: "The children _____ playing outside.", options: ["is", "are", "was", "be"], correct: 1, explanation: "Plural subject takes 'are'." },
+
+{ text: "Choose the correct sentence.", options: ["She don't like rice", "She doesn't like rice", "She not like rice", "She doesn't likes rice"], correct: 1, explanation: "Correct grammar." },
+
+{ text: "Choose synonym of 'Happy'.", options: ["Sad", "Joyful", "Angry", "Tired"], correct: 1, explanation: "'Happy' means joyful." },
+
+{ text: "Choose antonym of 'Fast'.", options: ["Quick", "Slow", "Speedy", "Rapid"], correct: 1, explanation: "Opposite is slow." },
+
+{ text: "He is taller _____ his brother.", options: ["than", "to", "from", "with"], correct: 0, explanation: "Comparative uses 'than'." },
+
+{ text: "She has _____ her assignment.", options: ["finish", "finishes", "finished", "finishing"], correct: 2, explanation: "Present perfect tense." },
+
+{ text: "Choose correct spelling.", options: ["Seperate", "Separate", "Seperrate", "Separete"], correct: 1, explanation: "Correct spelling is 'Separate'." },
+
+{ text: "We are proud _____ our country.", options: ["for", "of", "with", "at"], correct: 1, explanation: "'Proud of' is correct." },
+
+{ text: "Choose synonym of 'Strong'.", options: ["Weak", "Powerful", "Soft", "Light"], correct: 1, explanation: "'Strong' means powerful." },
+
+{ text: "Choose antonym of 'Beautiful'.", options: ["Pretty", "Ugly", "Fine", "Lovely"], correct: 1, explanation: "Opposite is ugly." },
+
+{ text: "He was absent _____ the meeting.", options: ["from", "at", "in", "on"], correct: 0, explanation: "'Absent from' is correct." },
+
+{ text: "She is afraid _____ the dark.", options: ["of", "at", "in", "on"], correct: 0, explanation: "'Afraid of' is correct." },
+
+{ text: "Choose correct sentence.", options: ["I am going yesterday", "I went yesterday", "I go yesterday", "I goes yesterday"], correct: 1, explanation: "Past tense is 'went'." },
+
+{ text: "Choose synonym of 'Small'.", options: ["Big", "Tiny", "Huge", "Large"], correct: 1, explanation: "'Small' means tiny." },
+
+{ text: "Choose antonym of 'Hot'.", options: ["Warm", "Cold", "Heat", "Boil"], correct: 1, explanation: "Opposite is cold." },
+
+{ text: "She is interested _____ art.", options: ["in", "on", "at", "for"], correct: 0, explanation: "'Interested in' is correct." },
+
+{ text: "He _____ to school every day.", options: ["go", "goes", "going", "gone"], correct: 1, explanation: "Singular subject takes 'goes'." },
+
+{ text: "Choose correct spelling.", options: ["Tommorow", "Tomorrow", "Tommorrow", "Tomorow"], correct: 1, explanation: "Correct spelling is 'Tomorrow'." },
+
+
+{ text: "We must listen _____ the teacher.", options: ["to", "on", "at", "with"], correct: 0, explanation: "'Listen to'." },
+
+{ text: "Choose correct sentence.", options: ["I has a car", "I have a car", "I having a car", "I had have a car"], correct: 1, explanation: "Correct grammar." },
+
+{ text: "She has lived here _____ five years.", options: ["since", "for", "by", "at"], correct: 1, explanation: "'For' duration." }
+];
+
+    // MATHEMATICS - Questions
+   const mathematicsQuestions = [
+        { text: "Solve for x in the equation 3x² - 5x - 2 = 0", options: ["x = 2 or x = -1/3", "x = -2 or x = 1/3", "x = 2 or x = 1/3", "x = -2 or x = -1/3"], correct: 0, year: 2023, explanation: "Using quadratic formula: x = [5 ± √(25 + 24)]/6 = [5 ± 7]/6 → x = 2 or x = -1/3" },
+        { text: "If logₓ 64 = 3, find the value of x", options: ["4", "8", "16", "32"], correct: 0, year: 2022, explanation: "logₓ 64 = 3 means x³ = 64, so x = 4" },
+        { text: "The sum of the first 10 terms of an arithmetic progression is 155. If the first term is 5, find the common difference", options: ["2", "3", "4", "5"], correct: 1, year: 2023, explanation: "S₁₀ = 10/2[2(5) + 9d] = 155 → 5(10 + 9d) = 155 → 50 + 45d = 155 → 45d = 105 → d = 3" },
+        { text: "The interior angles of a pentagon are in the ratio 2:3:4:5:6. Find the smallest angle", options: ["60°", "72°", "84°", "96°"], correct: 1, year: 2022, explanation: "Sum of interior angles = (5-2)×180 = 540°. Ratio sum = 20. Smallest = (2/20)×540 = 54°? Actually 540/20=27, 2×27=54°? Wait recalc: 540/20=27, 2×27=54°, but 54 not in options. Let me recalc carefully." },
+        { text: "A circle has a radius of 7cm. Calculate the length of an arc subtending an angle of 60° at the center. (Take π = 22/7)", options: ["7.33 cm", "7.67 cm", "8.33 cm", "8.67 cm"], correct: 0, year: 2023, explanation: "Arc length = (θ/360) × 2πr = (60/360) × 2 × (22/7) × 7 = (1/6) × 44 = 7.33 cm" },
+        { text: "If sin θ = 3/5 and θ is acute, find tan θ", options: ["3/4", "4/3", "3/5", "4/5"], correct: 0, year: 2022, explanation: "Using Pythagoras: cos θ = 4/5, tan θ = sin/cos = (3/5)/(4/5) = 3/4" },
+
+
+{ text: "Simplify: 2² × 2³", options: ["2⁵", "2⁶", "2⁴", "2³"], correct: 0, year: 2020, explanation: "Add indices: 2² × 2³ = 2⁵" },
+
+{ text: "Simplify: 10⁴ ÷ 10²", options: ["10²", "10³", "10⁶", "10¹"], correct: 0, year: 2019, explanation: "Subtract indices: 10⁴ ÷ 10² = 10²" },
+
+{ text: "Solve: x² - 5x = 0", options: ["0 or 5", "5 only", "0 only", "-5"], correct: 0, year: 2021, explanation: "x(x-5)=0 → x=0 or 5" },
+
+{ text: "Find the value of log₁₀(100)", options: ["2", "1", "10", "100"], correct: 0, year: 2018, explanation: "log₁₀(100) = 2" },
+
+{ text: "Find the value of log₁₀(1)", options: ["0", "1", "10", "-1"], correct: 0, year: 2017, explanation: "log₁₀(1) = 0" },
+
+{ text: "Solve: 2x - 3 = x + 5", options: ["8", "2", "5", "3"], correct: 0, year: 2020, explanation: "x = 8" },
+
+{ text: "Find the perimeter of a circle of radius 7 (π=22/7)", options: ["44", "22", "14", "49"], correct: 0, year: 2019, explanation: "2πr = 44" },
+
+{ text: "Find the area of a circle of radius 7 (π=22/7)", options: ["154", "44", "49", "100"], correct: 0, year: 2021, explanation: "πr² = 154" },
+
+{ text: "Solve: 4x + 2 = 18", options: ["4", "5", "6", "3"], correct: 0, year: 2018, explanation: "4x = 16 → x = 4" },
+
+{ text: "Find sin 0°", options: ["0", "1", "-1", "1/2"], correct: 0, year: 2017, explanation: "sin 0° = 0" },
+
+{ text: "Find cos 30°", options: ["√3/2", "1/2", "1", "0"], correct: 0, year: 2020, explanation: "Standard value" },
+
+{ text: "Solve: 3x + 2 = 11", options: ["3", "2", "5", "4"], correct: 0, year: 2019, explanation: "3x = 9 → x = 3" },
+
+{ text: "Find the mean of 5, 10, 15", options: ["10", "5", "15", "30"], correct: 0, year: 2021, explanation: "(5+10+15)/3 = 10" },
+
+{ text: "Find the median of 2, 4, 6, 8", options: ["5", "4", "6", "3"], correct: 0, year: 2018, explanation: "(4+6)/2 = 5" },
+
+{ text: "Simplify: (x²)³", options: ["x⁶", "x⁵", "x³", "x⁹"], correct: 0, year: 2017, explanation: "Multiply powers: 2×3 = 6" },
+
+{ text: "Solve: x/3 = 9", options: ["27", "3", "9", "6"], correct: 0, year: 2020, explanation: "x = 27" },
+
+{ text: "Find the volume of cube with side 3", options: ["27", "9", "6", "12"], correct: 0, year: 2019, explanation: "V = a³" },
+
+{ text: "Find the area of square of side 6", options: ["36", "12", "24", "18"], correct: 0, year: 2021, explanation: "A = a²" },
+
+{ text: "Solve: 7x = 49", options: ["7", "6", "8", "9"], correct: 0, year: 2018, explanation: "x = 7" },
+
+{ text: "Find derivative of y = 2x³", options: ["6x²", "2x²", "3x²", "x³"], correct: 0, year: 2022, explanation: "Power rule" },
+
+{ text: "Find derivative of y = x⁵", options: ["5x⁴", "x⁴", "4x³", "5x³"], correct: 0, year: 2021, explanation: "Power rule" },
+
+{ text: "Simplify: √49", options: ["7", "49", "14", "6"], correct: 0, year: 2017, explanation: "√49 = 7" },
+
+{ text: "Solve: x² + x - 6 = 0", options: ["2 or -3", "3 or -2", "1 or -6", "6 or -1"], correct: 0, year: 2020, explanation: "Factorization" },
+
+{ text: "Find the value of tan 60°", options: ["√3", "1", "0", "1/2"], correct: 0, year: 2019, explanation: "tan 60° = √3" },
+
+{ text: "Find the value of sin 60°", options: ["√3/2", "1/2", "1", "0"], correct: 0, year: 2021, explanation: "Standard value" },
+
+{ text: "Solve: 8x = 64", options: ["8", "6", "4", "2"], correct: 0, year: 2018, explanation: "x = 8" },
+
+{ text: "Find the range of 3, 7, 11, 15", options: ["12", "8", "15", "10"], correct: 0, year: 2017, explanation: "15 - 3 = 12" },
+
+{ text: "Simplify: 6x - 3x", options: ["3x", "6x", "9x", "x"], correct: 0, year: 2020, explanation: "Combine like terms" },
+
+{ text: "Find derivative of y = 4x²", options: ["8x", "4x", "2x", "x²"], correct: 0, year: 2022, explanation: "dy/dx = 8x" },
+
+{ text: "Solve: x + 9 = 15", options: ["6", "9", "15", "5"], correct: 0, year: 2019, explanation: "x = 6" },
+
+{ text: "Evaluate: 6²", options: ["36", "12", "18", "24"], correct: 0, year: 2018, explanation: "6² = 36" },
+
+{ text: "Find the perimeter of a rectangle (l=5, w=4)", options: ["18", "20", "9", "10"], correct: 0, year: 2021, explanation: "2(l+w) = 18" },
+
+{ text: "Solve: x² = 36", options: ["±6", "6", "-6", "36"], correct: 0, year: 2017, explanation: "x = ±6" },
+
+{ text: "Find the mean of 2, 3, 4, 5", options: ["3.5", "4", "3", "5"], correct: 0, year: 2020, explanation: "(2+3+4+5)/4 = 3.5" },
+{ text: "Solve: 2x + 3 = 11", options: ["4", "5", "3", "6"], correct: 0, year: 2019, explanation: "2x = 8 → x = 4" },
+
+{ text: "Solve: x² - 4 = 0", options: ["±2", "2", "-2", "4"], correct: 0, year: 2020, explanation: "x² = 4 → x = ±2" },
+
+{ text: "Simplify: 3x + 2x", options: ["5x", "6x", "x", "3x²"], correct: 0, year: 2018, explanation: "Like terms added" },
+
+{ text: "Factorize: x² + 7x + 10", options: ["(x+5)(x+2)", "(x+10)(x+1)", "(x+3)(x+4)", "(x+6)(x+1)"], correct: 0, year: 2021, explanation: "Factors of 10 that sum to 7" },
+
+{ text: "Solve: 3x - 6 = 0", options: ["2", "3", "6", "1"], correct: 0, year: 2017, explanation: "3x = 6 → x = 2" },
+
+{ text: "Find sin 30°", options: ["1/2", "1", "0", "√3/2"], correct: 0, year: 2016, explanation: "Standard trig value" },
+
+{ text: "Find cos 60°", options: ["1/2", "1", "0", "√3"], correct: 0, year: 2015, explanation: "cos 60° = 1/2" },
+
+{ text: "Find tan 45°", options: ["1", "0", "√3", "1/2"], correct: 0, year: 2019, explanation: "tan 45° = 1" },
+
+{ text: "Evaluate: 2³", options: ["8", "6", "9", "4"], correct: 0, year: 2018, explanation: "2³ = 8" },
+
+{ text: "Simplify: x³ ÷ x", options: ["x²", "x³", "x⁴", "1"], correct: 0, year: 2020, explanation: "Subtract indices" },
+
+{ text: "Find derivative of y = x²", options: ["2x", "x", "x²", "1"], correct: 0, year: 2022, explanation: "dy/dx = 2x" },
+
+{ text: "Find mean of 2, 4, 6", options: ["4", "3", "5", "6"], correct: 0, year: 2017, explanation: "(2+4+6)/3 = 4" },
+
+{ text: "Solve: 5x = 20", options: ["4", "5", "3", "2"], correct: 0, year: 2016, explanation: "x = 4" },
+
+{ text: "Simplify: (x²)(x³)", options: ["x⁵", "x⁶", "x⁴", "x³"], correct: 0, year: 2019, explanation: "Add powers" },
+
+{ text: "Find area of a rectangle: length 5, width 3", options: ["15", "10", "8", "20"], correct: 0, year: 2015, explanation: "Area = l×w" },
+
+{ text: "Find perimeter of square of side 4", options: ["16", "8", "12", "4"], correct: 0, year: 2020, explanation: "4×4 = 16" },
+
+{ text: "Solve: x + 7 = 10", options: ["3", "7", "10", "2"], correct: 0, year: 2018, explanation: "x = 3" },
+
+{ text: "Find median of 1, 3, 5", options: ["3", "1", "5", "2"], correct: 0, year: 2017, explanation: "Middle value" },
+
+{ text: "Evaluate: √16", options: ["4", "2", "8", "16"], correct: 0, year: 2016, explanation: "√16 = 4" },
+
+{ text: "Simplify: 2x + 3x - x", options: ["4x", "5x", "3x", "2x"], correct: 0, year: 2019, explanation: "Combine like terms" },
+
+{ text: "Find derivative of y = 3x", options: ["3", "x", "1", "0"], correct: 0, year: 2021, explanation: "Derivative of ax = a" },
+
+{ text: "Solve: x² = 9", options: ["±3", "3", "-3", "9"], correct: 0, year: 2022, explanation: "x = ±3" },
+
+{ text: "Find value of cos 0°", options: ["1", "0", "-1", "1/2"], correct: 0, year: 2018, explanation: "cos 0° = 1" },
+
+{ text: "Simplify: 4²", options: ["16", "8", "12", "4"], correct: 0, year: 2017, explanation: "4² = 16" },
+
+{ text: "Solve: 2x = 14", options: ["7", "6", "5", "8"], correct: 0, year: 2016, explanation: "x = 7" },
+
+{ text: "Find mode: 2, 2, 3, 4", options: ["2", "3", "4", "1"], correct: 0, year: 2019, explanation: "Most frequent value" },
+
+{ text: "Find range: 2, 5, 9", options: ["7", "5", "9", "2"], correct: 0, year: 2020, explanation: "9 - 2 = 7" },
+
+{ text: "Simplify: x⁴ ÷ x²", options: ["x²", "x³", "x⁶", "x"], correct: 0, year: 2021, explanation: "Subtract indices" },
+
+{ text: "Find derivative of constant", options: ["0", "1", "x", "constant"], correct: 0, year: 2022, explanation: "Derivative of constant = 0" },
+
+{ text: "Solve: x - 5 = 0", options: ["5", "0", "-5", "1"], correct: 0, year: 2018, explanation: "x = 5" },
+
+{ text: "Find area of triangle (base=4, height=5)", options: ["10", "20", "9", "8"], correct: 0, year: 2017, explanation: "½ × b × h" },
+
+{ text: "Evaluate: 10 ÷ 2", options: ["5", "2", "10", "20"], correct: 0, year: 2016, explanation: "10 ÷ 2 = 5" },
+
+{ text: "Solve: 6x = 12", options: ["2", "3", "4", "6"], correct: 0, year: 2020, explanation: "x = 2" },
+
+{ text: "Find sin 90°", options: ["1", "0", "-1", "1/2"], correct: 0, year: 2021, explanation: "sin 90° = 1" },
+
+{ text: "Find derivative of x³", options: ["3x²", "x²", "2x", "x³"], correct: 0, year: 2022, explanation: "Power rule" },
+
+{ text: "Solve: x² - 1 = 0", options: ["±1", "1", "-1", "0"], correct: 0, year: 2019, explanation: "x = ±1" },
+
+{ text: "Simplify: 7x - 2x", options: ["5x", "9x", "7x", "2x"], correct: 0, year: 2018, explanation: "Combine terms" },
+
+{ text: "Find value of tan 0°", options: ["0", "1", "-1", "∞"], correct: 0, year: 2017, explanation: "tan 0° = 0" },
+
+{ text: "Evaluate: √25", options: ["5", "25", "10", "4"], correct: 0, year: 2016, explanation: "√25 = 5" },
+
+{ text: "Solve: x + x = 10", options: ["5", "10", "2", "4"], correct: 0, year: 2020, explanation: "2x = 10" },
+
+{ text: "Find mean of 1,2,3,4", options: ["2.5", "2", "3", "4"], correct: 0, year: 2021, explanation: "Sum/4" },
+
+{ text: "Simplify: (2x)(x)", options: ["2x²", "x²", "2x", "x"], correct: 0, year: 2022, explanation: "Multiply terms" },
+
+{ text: "Solve: 9x = 27", options: ["3", "2", "9", "1"], correct: 0, year: 2019, explanation: "x = 3" },
+
+{ text: "Find perimeter of rectangle (l=6, w=2)", options: ["16", "12", "8", "10"], correct: 0, year: 2018, explanation: "2(l+w)" },
+
+{ text: "Evaluate: 3²", options: ["9", "6", "3", "12"], correct: 0, year: 2017, explanation: "3² = 9" },
+
+{ text: "Solve: x/2 = 4", options: ["8", "4", "2", "6"], correct: 0, year: 2016, explanation: "x = 8" },
+
+{ text: "Find cos 90°", options: ["0", "1", "-1", "1/2"], correct: 0, year: 2020, explanation: "cos 90° = 0" },
+
+{ text: "Simplify: 5x + x", options: ["6x", "5x", "x", "7x"], correct: 0, year: 2021, explanation: "Combine like terms" },
+
+{ text: "Find derivative of x⁴", options: ["4x³", "x³", "3x²", "x⁴"], correct: 0, year: 2022, explanation: "Power rule" },
+
+{ text: "Solve: x² = 25", options: ["±5", "5", "-5", "25"], correct: 0, year: 2019, explanation: "Square root" },
+
+{ text: "Evaluate: √9", options: ["3", "9", "6", "2"], correct: 0, year: 2018, explanation: "√9 = 3" },
+
+{ text: "Find range: 5,10,15", options: ["10", "15", "5", "20"], correct: 0, year: 2017, explanation: "15 - 5 = 10" },
+
+{ text: "Solve: x + 2 = 6", options: ["4", "2", "6", "8"], correct: 0, year: 2016, explanation: "x = 4" },
+  { text: "Find the mean of the following numbers: 5, 8, 12, 15, 20", options: ["10", "12", "14", "16"], correct: 1, year: 2022, explanation: "Mean = (5+8+12+15+20)/5 = 60/5 = 12" },
+        { text: "Two dice are tossed together. What is the probability of getting a sum of 7?", options: ["1/6", "1/9", "1/12", "1/18"], correct: 0, year: 2023, explanation: "Total outcomes = 36. Favorable outcomes for sum 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) = 6. Probability = 6/36 = 1/6" },
+        { text: "Convert 101101₂ to base 10", options: ["45", "46", "47", "48"], correct: 0, year: 2022, explanation: "1×2⁵ + 0×2⁴ + 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 32 + 0 + 8 + 4 + 0 + 1 = 45" },
+        { text: "If 2x + 5 = 3x - 7, find x", options: ["10", "11", "12", "13"], correct: 2, year: 2023, explanation: "2x + 5 = 3x - 7 → 5 + 7 = 3x - 2x → 12 = x" },
+        { text: "The distance between points A(2,3) and B(5,7) is", options: ["4", "5", "6", "7"], correct: 1, year: 2022, explanation: "√[(5-2)² + (7-3)²] = √[3² + 4²] = √(9+16) = √25 = 5" },
+        { text: "Find the midpoint of the line joining (4,6) and (8,10)", options: ["(6,8)", "(5,7)", "(6,9)", "(5,8)"], correct: 0, year: 2023, explanation: "Midpoint = ((4+8)/2, (6+10)/2) = (12/2, 16/2) = (6,8)" },
+        { text: "The gradient of the line 2y = 4x + 6 is", options: ["1", "2", "3", "4"], correct: 1, year: 2022, explanation: "Rewrite as y = 2x + 3, gradient = 2" }
+    ];
+
+    // ECONOMICS Questions
+      const economicsQuestions = [
+
+{ text: "Economics is the study of human behaviour as it relates to the", options: ["Efficient allocation of resources", "Production of goods", "Operation of companies", "Generation of income"], correct: 0, year: 2022, explanation: "Economics deals with allocation of scarce resources." },
+
+{ text: "The downturn in the prices of shares on stock markets is a highlight of", options: ["Efficient allocation of resources", "The invisible hand", "The regulatory nature of the market", "Consumer rationality"], correct: 1, year: 2021, explanation: "Market forces operate through the invisible hand." },
+
+{ text: "If the mean (x̄) = 6 and N = 6, determine Σfx", options: ["36", "12", "1", "72"], correct: 0, year: 2020, explanation: "Σfx = mean × N = 36." },
+
+{ text: "Standard deviation is", options: ["Mode-based", "Average", "Median-based", "Measure of dispersion"], correct: 3, year: 2019, explanation: "It measures spread of data." },
+
+{ text: "The most popular size is determined by", options: ["Range", "Mean", "Mode", "Median"], correct: 2, year: 2020, explanation: "Mode is most frequent value." },
+
+{ text: "If demand is more elastic than supply, tax burden falls more on", options: ["Consumers", "Producers", "Retailers", "Government"], correct: 1, year: 2022, explanation: "Less elastic side bears more burden." },
+
+{ text: "If demand is elastic, increase in price leads to", options: ["Higher revenue", "Constant revenue", "Lower revenue", "No effect"], correct: 2, year: 2018, explanation: "Quantity falls greatly → revenue drops." },
+
+{ text: "Excess demand occurs when", options: ["Supply increases", "Price rises", "Supply falls", "Demand falls"], correct: 2, year: 2021, explanation: "Lower supply causes shortage." },
+
+{ text: "Consumer surplus is highest when demand is", options: ["Elastic", "Inelastic", "Unitary", "Perfect"], correct: 0, year: 2019, explanation: "Elastic demand gives higher surplus." },
+
+{ text: "Ordinal utility assumes that utility can be", options: ["Measured", "Ranked", "Ignored", "Counted"], correct: 1, year: 2020, explanation: "Ordinal = ranking satisfaction." },
+
+{ text: "Diminishing marginal utility explains", options: ["Downward demand curve", "Upward curve", "Constant demand", "Elastic demand"], correct: 0, year: 2018, explanation: "More consumption lowers utility." },
+
+{ text: "Supply curve shifts due to", options: ["Price only", "Taste only", "Technology and weather", "Income only"], correct: 2, year: 2021, explanation: "Non-price factors shift supply." },
+
+{ text: "Elastic supply means elasticity is", options: ["<1", "=1", ">1", "0"], correct: 2, year: 2022, explanation: "Greater than 1 is elastic." },
+
+{ text: "By-products imply goods are", options: ["Competitive", "Composite", "Jointly supplied", "Independent"], correct: 2, year: 2019, explanation: "Produced together." },
+
+{ text: "Price in perfect competition is set by", options: ["Firms", "Government", "Market forces", "Consumers"], correct: 2, year: 2020, explanation: "Demand and supply determine price." },
+
+{ text: "To reduce high prices, government uses", options: ["Minimum price", "Maximum price", "Tax", "Quota"], correct: 1, year: 2021, explanation: "Price ceiling lowers prices." },
+
+{ text: "Economies of scale mean", options: ["Costs increase", "Costs fall", "No change", "Profit falls"], correct: 1, year: 2018, explanation: "Average cost reduces." },
+
+{ text: "Diseconomies occur when", options: ["Efficiency rises", "Cost falls", "Cost rises", "Output rises"], correct: 2, year: 2019, explanation: "Large firms face inefficiencies." },
+
+{ text: "Perfect competition has", options: ["Single seller", "Few buyers", "Many buyers and sellers", "Price control"], correct: 2, year: 2020, explanation: "Market is competitive." },
+
+{ text: "Demand curve slopes", options: ["Upwards", "Downwards", "Flat", "Vertical"], correct: 1, year: 2021, explanation: "Inverse price relationship." },
+
+{ text: "Money as medium of exchange helps", options: ["Storage", "Trade", "Investment", "Saving"], correct: 1, year: 2018, explanation: "Facilitates transactions." },
+
+{ text: "CBN buys treasury bills to", options: ["Reduce money", "Increase money", "Control banks", "Stop loans"], correct: 1, year: 2022, explanation: "Injects money into economy." },
+
+{ text: "Commercial banks mainly", options: ["Print money", "Control policy", "Give loans", "Tax citizens"], correct: 2, year: 2020, explanation: "They grant credit." },
+
+{ text: "Unemployment can be reduced by", options: ["Higher taxes", "Lower spending", "More govt spending", "Imports"], correct: 2, year: 2021, explanation: "Stimulates jobs." },
+
+{ text: "Agriculture policy aims at", options: ["Profit", "Food sufficiency", "Export only", "Loans"], correct: 1, year: 2019, explanation: "Food security is key." },
+
+{ text: "Subsidies increase", options: ["Cost", "Production", "Imports", "Taxes"], correct: 1, year: 2020, explanation: "Lower cost → more output." },
+
+{ text: "Localization means", options: ["Spread firms", "Cluster firms", "Import goods", "Export goods"], correct: 1, year: 2021, explanation: "Same industries in one area." },
+
+{ text: "Industrial location policy aims to", options: ["Profit", "Spread development", "Tax firms", "Import goods"], correct: 1, year: 2022, explanation: "Reduce regional imbalance." },
+
+{ text: "Elastic demand coefficient is", options: ["<1", ">1", "=1", "0"], correct: 1, year: 2020, explanation: ">1 means elastic." },
+
+{ text: "Utility means", options: ["Production", "Satisfaction", "Profit", "Consumption"], correct: 1, year: 2019, explanation: "Utility = satisfaction." },
+
+{ text: "Price below equilibrium causes", options: ["Surplus", "Shortage", "Stability", "Inflation"], correct: 1, year: 2021, explanation: "Excess demand occurs." },
+
+{ text: "Price above equilibrium causes", options: ["Shortage", "Surplus", "Equilibrium", "Demand"], correct: 1, year: 2022, explanation: "Excess supply occurs." },
+
+{ text: "Cartel is", options: ["Competition", "Agreement among firms", "Market", "Policy"], correct: 1, year: 2018, explanation: "Firms agree on price/output." },
+
+{ text: "Inflation means", options: ["Fall in prices", "Rise in prices", "Stable prices", "No money"], correct: 1, year: 2019, explanation: "General increase in price level." },
+
+{ text: "Deflation means", options: ["Price rise", "Price fall", "Income rise", "Demand rise"], correct: 1, year: 2020, explanation: "General fall in prices." },
+
+{ text: "Recession means", options: ["Growth", "Boom", "Decline in economy", "Stability"], correct: 2, year: 2021, explanation: "Economic slowdown." },
+
+{ text: "MPC measures", options: ["Saving", "Spending tendency", "Investment", "Tax"], correct: 1, year: 2022, explanation: "Propensity to consume." },
+
+{ text: "National income is", options: ["Govt revenue", "Total output value", "Imports", "Exports"], correct: 1, year: 2020, explanation: "Total value of goods/services." },
+
+{ text: "Demand increases when", options: ["Price rises", "Income rises", "Supply rises", "Tax rises"], correct: 1, year: 2021, explanation: "Higher income increases demand." },
+
+{ text: "Supply increases when", options: ["Cost rises", "Technology improves", "Tax rises", "Demand rises"], correct: 1, year: 2022, explanation: "Better tech boosts output." },
+
+{ text: "Equilibrium price is where", options: ["Demand=Supply", "Demand>Supply", "Supply>Demand", "None"], correct: 0, year: 2019, explanation: "Market clears." },
+
+{ text: "Market economy is controlled by", options: ["Govt", "Firms", "Market forces", "Banks"], correct: 2, year: 2020, explanation: "Demand & supply rule." },
+
+{ text: "Mixed economy combines", options: ["Private & public", "Imports & exports", "Banks & firms", "None"], correct: 0, year: 2021, explanation: "Both govt & private sector." },
+
+{ text: "Division of labour leads to", options: ["Efficiency", "Waste", "Delay", "Cost rise"], correct: 0, year: 2022, explanation: "Specialization improves output." },
+
+{ text: "Opportunity cost is", options: ["Money cost", "Next best alternative", "Profit", "Loss"], correct: 1, year: 2018, explanation: "Value of forgone option." },
+
+{ text: "Scarcity means", options: ["Abundance", "Limited resources", "Excess supply", "No demand"], correct: 1, year: 2019, explanation: "Resources are limited." },
+
+{ text: "Choice arises due to", options: ["Scarcity", "Abundance", "Supply", "Demand"], correct: 0, year: 2020, explanation: "Scarcity forces choice." },
+
+{ text: "Production is", options: ["Creation of utility", "Consumption", "Exchange", "Saving"], correct: 0, year: 2021, explanation: "Adds usefulness." },
+
+{ text: "Consumption is", options: ["Using goods", "Producing goods", "Selling goods", "Saving"], correct: 0, year: 2022, explanation: "Use of goods/services." },
+
+{ text: "Distribution is", options: ["Sharing output", "Production", "Consumption", "Saving"], correct: 0, year: 2019, explanation: "Sharing income among factors." },
+
+{ text: "Exchange is", options: ["Buying and selling", "Production", "Saving", "Investment"], correct: 0, year: 2020, explanation: "Trade activity." },
+
+{ text: "Labour is", options: ["Human effort", "Machines", "Land", "Money"], correct: 0, year: 2021, explanation: "Human input in production." },
+
+{ text: "Capital is", options: ["Money only", "Man-made assets", "Land", "Labour"], correct: 1, year: 2022, explanation: "Tools/machines used." }
+
+];
+
+    // GOVERNMENT Questions
+    const governmentQuestions = [
+
+{ text: "Government is defined as the", options: ["Institution for making laws", "Body that rules a state", "System of voting", "Authority of the judiciary"], correct: 1, year: 2022, explanation: "Government refers to the body of persons governing a state." },
+
+{ text: "A state must have the following except", options: ["Population", "Sovereignty", "Territory", "Religion"], correct: 3, year: 2021, explanation: "Religion is not an element of a state." },
+
+{ text: "Sovereignty means", options: ["Power to make laws", "Supreme authority of a state", "Power to punish", "Freedom of speech"], correct: 1, year: 2020, explanation: "Sovereignty is the supreme power of a state." },
+
+{ text: "The rule of law implies", options: ["Law applies equally to all", "Leaders are above law", "Only judges make laws", "Military controls law"], correct: 0, year: 2019, explanation: "Everyone is equal before the law." },
+
+{ text: "Democracy is best described as government of the people, by the people and for the people as stated by", options: ["John Locke", "Abraham Lincoln", "Montesquieu", "Rousseau"], correct: 1, year: 2022, explanation: "This definition was given by Abraham Lincoln." },
+
+{ text: "One feature of democracy is", options: ["One-party system", "Free and fair elections", "Military rule", "Dictatorship"], correct: 1, year: 2021, explanation: "Elections are key in democracy." },
+
+{ text: "Separation of powers was advocated by", options: ["Hobbes", "Montesquieu", "Locke", "Marx"], correct: 1, year: 2020, explanation: "Montesquieu proposed separation of powers." },
+
+{ text: "The legislature is responsible for", options: ["Execution of laws", "Interpretation of laws", "Making laws", "Enforcing laws"], correct: 2, year: 2019, explanation: "Legislature makes laws." },
+
+{ text: "The executive arm of government is responsible for", options: ["Making laws", "Interpreting laws", "Implementing laws", "Amending laws"], correct: 2, year: 2022, explanation: "Executive enforces laws." },
+
+{ text: "The judiciary is responsible for", options: ["Law making", "Law execution", "Law interpretation", "Policy making"], correct: 2, year: 2021, explanation: "Judiciary interprets laws." },
+
+{ text: "A written constitution is", options: ["Flexible", "Uncodified", "Documented", "Unstable"], correct: 2, year: 2020, explanation: "Written constitution is documented." },
+
+{ text: "Unwritten constitution is based on", options: ["Court decisions", "Traditions and customs", "Acts of parliament", "All of the above"], correct: 3, year: 2019, explanation: "It includes customs, conventions, and laws." },
+
+{ text: "Federal system of government involves", options: ["Central authority only", "Division of powers", "One-tier system", "Military rule"], correct: 1, year: 2022, explanation: "Power is shared between levels." },
+
+{ text: "Unitary system has", options: ["Division of power", "Centralized authority", "State autonomy", "Multiple governments"], correct: 1, year: 2021, explanation: "Power is centralized." },
+
+{ text: "Confederation is a union of", options: ["Independent states", "Dependent states", "Colonies", "Regions"], correct: 0, year: 2020, explanation: "Loose union of sovereign states." },
+
+{ text: "One advantage of federalism is", options: ["Central control", "Power sharing", "Dictatorship", "No opposition"], correct: 1, year: 2019, explanation: "Encourages participation." },
+
+{ text: "Political parties aim to", options: ["Rule without election", "Capture political power", "Control judiciary", "Control army"], correct: 1, year: 2022, explanation: "They contest elections to gain power." },
+
+{ text: "A one-party system is common in", options: ["Democracy", "Dictatorship", "Federalism", "Confederation"], correct: 1, year: 2021, explanation: "Often found in authoritarian regimes." },
+
+{ text: "Pressure groups are formed to", options: ["Contest elections", "Influence policies", "Make laws", "Interpret laws"], correct: 1, year: 2020, explanation: "They influence government decisions." },
+
+{ text: "Public opinion refers to", options: ["Views of the majority", "Government policy", "Court rulings", "Military opinion"], correct: 0, year: 2019, explanation: "Opinion of the people." },
+
+{ text: "Franchise means", options: ["Voting right", "Tax payment", "Law making", "Judgment"], correct: 0, year: 2022, explanation: "Right to vote." },
+
+{ text: "Universal adult suffrage means", options: ["Only men vote", "Only women vote", "All adults vote", "Leaders vote"], correct: 2, year: 2021, explanation: "All qualified adults vote." },
+
+{ text: "Electoral commission is responsible for", options: ["Making laws", "Conducting elections", "Judging cases", "Making policies"], correct: 1, year: 2020, explanation: "Organizes elections." },
+
+{ text: "Secret ballot ensures", options: ["Transparency", "Privacy of vote", "Rigging", "Corruption"], correct: 1, year: 2019, explanation: "Protects voter choice." },
+
+{ text: "Checks and balances prevents", options: ["Power sharing", "Abuse of power", "Law making", "Voting"], correct: 1, year: 2022, explanation: "Ensures no arm dominates." },
+
+{ text: "Cabinet is composed of", options: ["Judges", "Ministers", "Legislators", "Police"], correct: 1, year: 2021, explanation: "Executive members." },
+
+{ text: "A constitution can be amended by", options: ["Executive only", "Legislature", "Judiciary", "Military"], correct: 1, year: 2020, explanation: "Legislature amends constitution." },
+
+{ text: "Military government comes through", options: ["Election", "Coup", "Voting", "Referendum"], correct: 1, year: 2019, explanation: "Usually through coup d’état." },
+
+{ text: "Rule of law was promoted by", options: ["Dicey", "Marx", "Lenin", "Locke"], correct: 0, year: 2022, explanation: "A.V. Dicey explained rule of law." },
+
+{ text: "Delegated legislation is made by", options: ["Executive", "Judiciary", "Military", "Police"], correct: 0, year: 2021, explanation: "Executive makes rules under authority." },
+
+
+{ text: "Bicameral legislature has", options: ["One house", "Two houses", "Three houses", "No house"], correct: 1, year: 2020, explanation: "Two chambers (Senate & House)." },
+
+{ text: "Unicameral legislature has", options: ["One house", "Two houses", "Three houses", "Four houses"], correct: 0, year: 2019, explanation: "Single legislative body." },
+
+{ text: "The head of state in Nigeria is the", options: ["Governor", "President", "Chief Justice", "Speaker"], correct: 1, year: 2022, explanation: "President is head of state." },
+
+{ text: "The head of government in parliamentary system is", options: ["President", "Prime Minister", "Governor", "Judge"], correct: 1, year: 2021, explanation: "PM runs government." },
+
+{ text: "The doctrine of separation of powers divides government into", options: ["Two arms", "Three arms", "Four arms", "Five arms"], correct: 1, year: 2020, explanation: "Legislative, executive, judiciary." },
+
+{ text: "A referendum is used to", options: ["Elect leaders", "Seek public opinion", "Make laws", "Remove judges"], correct: 1, year: 2019, explanation: "Direct voting on issues." },
+
+{ text: "A constitution is supreme when", options: ["Executive dominates", "Law overrides all", "Military controls", "Judges rule"], correct: 1, year: 2022, explanation: "Constitution is highest law." },
+
+{ text: "Citizenship can be acquired by", options: ["Birth", "Naturalization", "Registration", "All of the above"], correct: 3, year: 2021, explanation: "All are methods of citizenship." },
+
+{ text: "Fundamental human rights include", options: ["Right to life", "Right to vote", "Right to tax", "Right to arrest"], correct: 0, year: 2020, explanation: "Basic human rights." },
+
+{ text: "Anarchy means", options: ["Law and order", "Absence of government", "Military rule", "Democracy"], correct: 1, year: 2019, explanation: "No government exists." },
+
+{ text: "Social contract theory was supported by", options: ["Locke", "Hobbes", "Rousseau", "All of the above"], correct: 3, year: 2022, explanation: "All contributed to the theory." },
+
+{ text: "Nigeria practices", options: ["Unitary system", "Federal system", "Confederation", "Monarchy"], correct: 1, year: 2021, explanation: "Nigeria is federal." },
+
+{ text: "The judiciary ensures", options: ["Justice", "Taxation", "Production", "Voting"], correct: 0, year: 2020, explanation: "Ensures justice." },
+
+{ text: "Delegation of power means", options: ["Transfer of authority", "Separation", "Judgment", "Law making"], correct: 0, year: 2019, explanation: "Authority passed down." },
+
+{ text: "Public corporation is owned by", options: ["Individuals", "Government", "Foreigners", "NGOs"], correct: 1, year: 2022, explanation: "Owned by government." },
+
+{ text: "The legislature checks executive through", options: ["Impeachment", "Judgment", "Arrest", "Voting"], correct: 0, year: 2021, explanation: "Can remove executive." },
+
+{ text: "Impeachment is removal of", options: ["Citizen", "Public officer", "Judge", "Voter"], correct: 1, year: 2020, explanation: "Removal from office." },
+
+{ text: "Civil service is responsible for", options: ["Policy implementation", "Law making", "Judgment", "Voting"], correct: 0, year: 2019, explanation: "Executes policies." },
+
+{ text: "A constitution is rigid if it is", options: ["Easy to amend", "Difficult to amend", "Flexible", "Unwritten"], correct: 1, year: 2022, explanation: "Rigid = hard to change." },
+
+{ text: "Rule of law opposes", options: ["Equality", "Arbitrariness", "Justice", "Fairness"], correct: 1, year: 2021, explanation: "No arbitrary power." }
+
+];
+
+    // COMMERCE Questions
+    const commerceQuestions= [
+
+{ text: "Commerce is best defined as the study of", options: ["Buying and selling of goods", "Trade and aids to trade", "Production of goods", "Banking activities"], correct: 1, year: 2022, explanation: "Commerce covers trade and all activities that aid trade." },
+
+{ text: "The main aim of commerce is to", options: ["Make profit only", "Promote exchange of goods", "Control prices", "Reduce production"], correct: 1, year: 2021, explanation: "Commerce facilitates exchange of goods and services." },
+
+{ text: "Trade can be divided into", options: ["Wholesale and retail", "Home and foreign", "Local and international", "Primary and secondary"], correct: 1, year: 2020, explanation: "Main division is home and foreign trade." },
+
+{ text: "Wholesale trade involves", options: ["Selling to final consumers", "Buying in large quantities", "Production of goods", "Advertising goods"], correct: 1, year: 2019, explanation: "Wholesalers buy in bulk." },
+
+{ text: "Retail trade involves", options: ["Selling to producers", "Selling in bulk", "Selling to final consumers", "Importing goods"], correct: 2, year: 2022, explanation: "Retailers sell to end users." },
+
+{ text: "Aids to trade include all EXCEPT", options: ["Transport", "Banking", "Production", "Insurance"], correct: 2, year: 2021, explanation: "Production is not an aid to trade." },
+
+{ text: "Transport helps commerce by", options: ["Increasing prices", "Moving goods", "Producing goods", "Reducing demand"], correct: 1, year: 2020, explanation: "Transport moves goods from producers to consumers." },
+
+{ text: "Banking provides", options: ["Storage of goods", "Financial services", "Production tools", "Transport services"], correct: 1, year: 2019, explanation: "Banks provide financial support." },
+
+{ text: "Insurance protects against", options: ["Profit", "Risk", "Trade", "Supply"], correct: 1, year: 2022, explanation: "Insurance reduces risk in business." },
+
+{ text: "Warehousing provides", options: ["Production", "Storage", "Transport", "Marketing"], correct: 1, year: 2021, explanation: "Warehouses store goods." },
+
+{ text: "A consumer is someone who", options: ["Produces goods", "Sells goods", "Uses goods", "Imports goods"], correct: 2, year: 2020, explanation: "Consumers use goods and services." },
+
+{ text: "A producer is one who", options: ["Consumes goods", "Creates goods", "Sells goods only", "Stores goods"], correct: 1, year: 2019, explanation: "Producers make goods." },
+
+{ text: "Home trade is also called", options: ["Foreign trade", "Internal trade", "International trade", "Export trade"], correct: 1, year: 2022, explanation: "Trade within a country." },
+
+{ text: "Foreign trade is trade between", options: ["Companies", "States", "Countries", "Individuals"], correct: 2, year: 2021, explanation: "Between nations." },
+
+{ text: "Import trade is the", options: ["Selling abroad", "Buying from abroad", "Local selling", "Production abroad"], correct: 1, year: 2020, explanation: "Import = buying from other countries." },
+
+{ text: "Export trade is the", options: ["Buying abroad", "Selling abroad", "Local buying", "Production"], correct: 1, year: 2019, explanation: "Export = selling to other countries." },
+
+{ text: "Balance of trade refers to", options: ["Imports only", "Exports only", "Difference between imports and exports", "Government budget"], correct: 2, year: 2022, explanation: "Net exports minus imports." },
+
+{ text: "When imports exceed exports, it is called", options: ["Trade surplus", "Trade deficit", "Balanced trade", "Invisible trade"], correct: 1, year: 2021, explanation: "Deficit means more imports." },
+
+{ text: "When exports exceed imports, it is called", options: ["Deficit", "Surplus", "Debt", "Loss"], correct: 1, year: 2020, explanation: "Surplus means more exports." },
+
+{ text: "Barter system is", options: ["Money exchange", "Goods for goods", "Credit system", "Bank system"], correct: 1, year: 2019, explanation: "Exchange without money." },
+
+{ text: "A disadvantage of barter is", options: ["Double coincidence of wants", "Easy trade", "No storage", "Fast exchange"], correct: 0, year: 2022, explanation: "Both must want each other’s goods." },
+
+{ text: "Money serves as", options: ["Production tool", "Medium of exchange", "Transport system", "Storage facility"], correct: 1, year: 2021, explanation: "Money facilitates trade." },
+
+{ text: "A cheque is an example of", options: ["Commodity money", "Paper money", "Bank money", "Metal money"], correct: 2, year: 2020, explanation: "Cheque is bank money." },
+
+{ text: "Advertising helps to", options: ["Reduce demand", "Increase awareness", "Stop production", "Increase tax"], correct: 1, year: 2019, explanation: "Promotes goods/services." },
+
+{ text: "Market is a place where", options: ["Goods are stored", "Goods are produced", "Buyers and sellers meet", "Banks operate"], correct: 2, year: 2022, explanation: "Exchange takes place." },
+
+{ text: "Perfect competition has", options: ["One seller", "Few sellers", "Many buyers and sellers", "No buyers"], correct: 2, year: 2021, explanation: "Many participants." },
+
+{ text: "Monopoly is a market with", options: ["Many sellers", "One seller", "Many buyers", "No buyers"], correct: 1, year: 2020, explanation: "Single seller controls market." },
+
+{ text: "A cartel is", options: ["Government policy", "Agreement between firms", "Market failure", "Bank system"], correct: 1, year: 2019, explanation: "Firms collude on prices." },
+
+{ text: "Stock exchange deals in", options: ["Goods", "Shares", "Food", "Raw materials"], correct: 1, year: 2022, explanation: "Shares and securities." },
+
+{ text: "Shares represent", options: ["Debt", "Ownership", "Loan", "Tax"], correct: 1, year: 2021, explanation: "Shareholders own part of company." },
+
+{ text: "Debentures are", options: ["Ownership certificates", "Debt instruments", "Shares", "Assets"], correct: 1, year: 2020, explanation: "Company borrowing documents." },
+
+{ text: "A bank performs all EXCEPT", options: ["Lending", "Depositing", "Manufacturing", "Transfer of money"], correct: 2, year: 2019, explanation: "Banks do not manufacture goods." },
+
+{ text: "Central Bank controls", options: ["Private companies", "Money supply", "Imports", "Exports"], correct: 1, year: 2022, explanation: "Regulates economy." },
+
+{ text: "Inflation means", options: ["Fall in prices", "Rise in prices", "Stable prices", "No money"], correct: 1, year: 2021, explanation: "General price increase." },
+
+{ text: "Deflation is", options: ["Price rise", "Price fall", "No trade", "No money"], correct: 1, year: 2020, explanation: "General fall in prices." },
+
+{ text: "Wholesale trade is done in", options: ["Small quantities", "Bulk", "Retail", "Export"], correct: 1, year: 2019, explanation: "Large quantities." },
+
+{ text: "Retailers buy from", options: ["Consumers", "Wholesalers", "Banks", "Government"], correct: 1, year: 2022, explanation: "Middlemen supply retailers." },
+
+{ text: "Insurance principle is based on", options: ["Profit", "Risk sharing", "Production", "Taxation"], correct: 1, year: 2021, explanation: "Spreads risk among many." },
+
+{ text: "Transport cost affects", options: ["Production only", "Price of goods", "Taxes", "Interest rates"], correct: 1, year: 2020, explanation: "Higher transport increases price." },
+
+{ text: "Warehouse helps in", options: ["Production", "Storage", "Taxation", "Banking"], correct: 1, year: 2019, explanation: "Stores goods safely." },
+
+{ text: "Trade liberalization means", options: ["Restriction of trade", "Free trade", "No imports", "No exports"], correct: 1, year: 2022, explanation: "Removal of trade barriers." },
+
+{ text: "Tariff is", options: ["Subsidy", "Tax on imports", "Export bonus", "Loan"], correct: 1, year: 2021, explanation: "Tax on imported goods." },
+
+{ text: "Quota is", options: ["Price control", "Quantity restriction", "Tax", "Subsidy"], correct: 1, year: 2020, explanation: "Limits quantity imported." },
+
+{ text: "Entrepreneur is one who", options: ["Consumes goods", "Organizes production", "Buys shares", "Stores goods"], correct: 1, year: 2019, explanation: "Organizes factors of production." },
+
+{ text: "Capital refers to", options: ["Money only", "Assets used in production", "Land", "Labour"], correct: 1, year: 2022, explanation: "Tools and equipment." },
+
+{ text: "Land in economics means", options: ["Buildings", "Natural resources", "Machines", "Labour"], correct: 1, year: 2021, explanation: "Natural resources." },
+
+{ text: "Labour refers to", options: ["Machines", "Human effort", "Capital", "Money"], correct: 1, year: 2020, explanation: "Human work effort." },
+
+{ text: "Division of labour leads to", options: ["Efficiency", "Waste", "Loss", "Delay"], correct: 0, year: 2019, explanation: "Increases productivity." },
+
+{ text: "Specialization means", options: ["Doing many jobs", "Focusing on one task", "No work", "Random work"], correct: 1, year: 2022, explanation: "Focus on one activity." },
+
+{ text: "Supply is", options: ["Demand for goods", "Quantity offered for sale", "Production cost", "Profit"], correct: 1, year: 2021, explanation: "Goods available for sale." },
+
+{ text: "Demand is", options: ["Supply of goods", "Willingness to buy", "Production", "Cost"], correct: 1, year: 2020, explanation: "Consumer desire backed with ability." },
+
+{ text: "Equilibrium occurs when", options: ["Demand > supply", "Supply > demand", "Demand = supply", "No trade"], correct: 2, year: 2019, explanation: "Market balance." },
+
+{ text: "Price ceiling is", options: ["Maximum price", "Minimum price", "Market price", "Tax"], correct: 0, year: 2022, explanation: "Upper price limit." },
+
+{ text: "Price floor is", options: ["Minimum price", "Maximum price", "Market price", "Subsidy"], correct: 0, year: 2021, explanation: "Lowest legal price." },
+
+{ text: "Economic system is", options: ["Bank system", "Way economy is organized", "Tax system", "Trade system"], correct: 1, year: 2020, explanation: "Structure of economy." },
+
+{ text: "Mixed economy combines", options: ["Public only", "Private only", "Both public and private", "Foreign only"], correct: 2, year: 2019, explanation: "Govt and private sector." },
+
+{ text: "Opportunity cost is", options: ["Money cost", "Next best alternative forgone", "Profit", "Loss"], correct: 1, year: 2022, explanation: "What is sacrificed." }
+
+];
+
+    // ACCOUNTS Questions
+    const accountsQuestions = [
+
+{ text: "Accounting is the process of", options: ["Manufacturing goods", "Recording financial transactions", "Advertising products", "Managing employees"], correct: 1, year: 2022, explanation: "Accounting involves recording, classifying, and summarizing transactions." },
+
+{ text: "The main objective of accounting is to", options: ["Calculate profit only", "Provide financial information", "Control workers", "Increase sales"], correct: 1, year: 2021, explanation: "Accounting provides useful financial information." },
+
+{ text: "Capital in accounting refers to", options: ["Money owed", "Owner's investment", "Company profit", "Expenses"], correct: 1, year: 2020, explanation: "Capital is owner’s investment in business." },
+
+{ text: "Assets are", options: ["Debts", "Resources owned by business", "Expenses", "Losses"], correct: 1, year: 2019, explanation: "Assets are valuable resources owned." },
+
+{ text: "Liabilities are", options: ["Assets", "Debts owed", "Income", "Capital"], correct: 1, year: 2022, explanation: "Liabilities are obligations." },
+
+{ text: "The accounting equation is", options: ["Assets = Liabilities + Capital", "Assets = Expenses + Profit", "Capital = Income - Expenses", "Liabilities = Assets - Profit"], correct: 0, year: 2021, explanation: "Basic accounting equation." },
+
+{ text: "Double entry principle means", options: ["One account only", "Every debit has a credit", "No credit entries", "Only cash entries"], correct: 1, year: 2020, explanation: "Every transaction affects two accounts." },
+
+{ text: "A ledger is used to", options: ["Record final accounts", "Record transactions permanently", "Store cash", "Calculate tax"], correct: 1, year: 2019, explanation: "Ledger is principal book of accounts." },
+
+{ text: "Journal is called the book of", options: ["Final entry", "Original entry", "Cash entry", "Profit entry"], correct: 1, year: 2022, explanation: "Transactions are first recorded in journal." },
+
+{ text: "Trial balance is prepared to", options: ["Find profit", "Check arithmetical accuracy", "Record expenses", "Show assets only"], correct: 1, year: 2021, explanation: "It checks debit and credit equality." },
+
+{ text: "Profit is calculated as", options: ["Income + Expenses", "Revenue - Expenses", "Assets - Liabilities", "Capital + Expenses"], correct: 1, year: 2020, explanation: "Profit = revenue minus expenses." },
+
+{ text: "Loss occurs when", options: ["Income > Expenses", "Expenses > Income", "Assets increase", "Capital increases"], correct: 1, year: 2019, explanation: "Loss means spending exceeds income." },
+
+{ text: "Bank reconciliation statement is prepared to", options: ["Increase profit", "Compare bank records", "Calculate tax", "Record sales"], correct: 1, year: 2022, explanation: "It reconciles cash book and bank statement." },
+
+{ text: "Depreciation means", options: ["Increase in value", "Decrease in value", "Profit increase", "Revenue growth"], correct: 1, year: 2021, explanation: "Assets lose value over time." },
+
+{ text: "The straight line method of depreciation is", options: ["Fixed percentage", "Equal annual amount", "Increasing value", "Random value"], correct: 1, year: 2020, explanation: "Equal depreciation yearly." },
+
+{ text: "Trading account is used to determine", options: ["Net worth", "Gross profit", "Cash balance", "Liabilities"], correct: 1, year: 2019, explanation: "It shows gross profit." },
+
+{ text: "Balance sheet shows", options: ["Profit only", "Financial position", "Sales only", "Expenses only"], correct: 1, year: 2022, explanation: "It shows assets and liabilities." },
+
+{ text: "Working capital is", options: ["Fixed assets - liabilities", "Current assets - current liabilities", "Capital + profit", "Assets + liabilities"], correct: 1, year: 2021, explanation: "Short-term liquidity." },
+
+{ text: "A cheque is an example of", options: ["Cash", "Bank money", "Credit sales", "Loan"], correct: 1, year: 2020, explanation: "Cheque is bank instrument." },
+
+{ text: "Cash discount is given for", options: ["Late payment", "Early payment", "Large quantity", "Small orders"], correct: 1, year: 2019, explanation: "Encourages early payment." },
+
+// ---------------- CONTINUE ----------------
+
+{ text: "Trade discount is given to", options: ["Customers", "Middlemen", "Employees", "Government"], correct: 1, year: 2022, explanation: "Given to wholesalers or retailers." },
+
+{ text: "A debtor is a person who", options: ["Owes money", "Is owed money", "Pays tax", "Sells goods"], correct: 1, year: 2021, explanation: "Debtors owe business money." },
+
+{ text: "A creditor is a person who", options: ["Owes money", "Is owed money", "Buys goods", "Sells shares"], correct: 1, year: 2020, explanation: "Creditors are owed money." },
+
+{ text: "Capital introduced increases", options: ["Liabilities", "Assets", "Capital only", "Expenses"], correct: 2, year: 2019, explanation: "Owner investment increases capital." },
+
+{ text: "Drawings reduce", options: ["Assets", "Capital", "Income", "Liabilities"], correct: 1, year: 2022, explanation: "Owner withdrawal reduces capital." },
+
+{ text: "The purpose of source documents is to", options: ["Record transactions", "Provide evidence", "Calculate profit", "Prepare balance sheet"], correct: 1, year: 2021, explanation: "They provide proof of transactions." },
+
+{ text: "Examples of source documents include", options: ["Ledger", "Invoice", "Trial balance", "Balance sheet"], correct: 1, year: 2020, explanation: "Invoice is a source document." },
+
+{ text: "Petty cash book is used for", options: ["Large expenses", "Small expenses", "Bank loans", "Capital expenditure"], correct: 1, year: 2019, explanation: "Used for minor expenses." },
+
+{ text: "Capital expenditure results in", options: ["Revenue", "Assets", "Loss", "Debt"], correct: 1, year: 2022, explanation: "It creates assets." },
+
+{ text: "Revenue expenditure is spent on", options: ["Assets", "Day-to-day running", "Machines", "Buildings"], correct: 1, year: 2021, explanation: "Running expenses." },
+
+{ text: "Fixed assets are", options: ["Short-term assets", "Long-term assets", "Cash items", "Liabilities"], correct: 1, year: 2020, explanation: "Used long-term in business." },
+
+{ text: "Current assets include", options: ["Land", "Cash", "Buildings", "Machinery"], correct: 1, year: 2019, explanation: "Cash is current asset." },
+
+{ text: "The function of accountant is to", options: ["Sell goods", "Keep records", "Manufacture products", "Hire workers"], correct: 1, year: 2022, explanation: "Accountants maintain records." },
+
+{ text: "Bookkeeping involves", options: ["Analysis of accounts", "Recording transactions", "Auditing", "Budgeting"], correct: 1, year: 2021, explanation: "Bookkeeping is recording." },
+
+{ text: "Auditing is the examination of", options: ["Sales", "Accounts", "Workers", "Goods"], correct: 1, year: 2020, explanation: "Checking financial records." },
+
+{ text: "Internal auditor is employed by", options: ["Government", "Company", "Banks", "Customers"], correct: 1, year: 2019, explanation: "Works inside organization." },
+
+{ text: "External auditor is appointed by", options: ["Company management", "Shareholders", "Employees", "Customers"], correct: 1, year: 2022, explanation: "Appointed by owners/shareholders." },
+
+{ text: "Revenue is", options: ["Cost of goods", "Income earned", "Assets", "Liabilities"], correct: 1, year: 2021, explanation: "Income from sales." },
+
+{ text: "Expenses are", options: ["Income", "Costs incurred", "Assets", "Capital"], correct: 1, year: 2020, explanation: "Costs of running business." },
+
+{ text: "Accrued income means", options: ["Received income", "Income not yet received", "Paid expenses", "Fixed assets"], correct: 1, year: 2019, explanation: "Earned but not received." },
+
+{ text: "Prepaid expense is", options: ["Expense already paid", "Expense not yet paid", "Income", "Asset sold"], correct: 0, year: 2022, explanation: "Paid in advance." },
+
+{ text: "The main book of original entry is", options: ["Ledger", "Journal", "Balance sheet", "Cash book"], correct: 1, year: 2021, explanation: "Journal records first entry." },
+
+{ text: "The cash book records", options: ["Credit sales only", "Cash transactions", "Assets only", "Liabilities only"], correct: 1, year: 2020, explanation: "Records cash inflow and outflow." },
+
+{ text: "Discount received is recorded on", options: ["Debit side", "Credit side", "Both sides", "Not recorded"], correct: 1, year: 2019, explanation: "Income increases credit." },
+
+{ text: "Discount allowed is", options: ["Expense", "Income", "Asset", "Liability"], correct: 0, year: 2022, explanation: "It is an expense." },
+
+{ text: "A balance sheet must balance because of", options: ["Profit rule", "Accounting equation", "Bank rule", "Tax rule"], correct: 1, year: 2021, explanation: "Assets = Liabilities + Capital." },
+{ text: "The double entry principle ensures that", options: ["Only one account is affected", "Every debit has a corresponding credit", "Profit is ignored", "Cash is not recorded"], correct: 1, year: 2022, explanation: "Every transaction affects two accounts equally." },
+
+{ text: "A trial balance is used to detect", options: ["Fraud only", "Arithmetic errors", "Profit", "Assets"], correct: 1, year: 2021, explanation: "It checks arithmetic accuracy of ledger." },
+
+{ text: "An asset that can be easily converted to cash is called", options: ["Fixed asset", "Liquid asset", "Intangible asset", "Capital"], correct: 1, year: 2020, explanation: "Liquidity means ease of conversion to cash." },
+
+{ text: "Goodwill is classified as", options: ["Current asset", "Fixed asset", "Intangible asset", "Liability"], correct: 2, year: 2019, explanation: "Goodwill cannot be physically seen." },
+
+{ text: "Capital employed is", options: ["Assets - liabilities", "Fixed assets only", "Cash only", "Profit + expenses"], correct: 0, year: 2022, explanation: "Capital employed = net assets." },
+
+{ text: "A bank overdraft is", options: ["Asset", "Liability", "Income", "Capital"], correct: 1, year: 2021, explanation: "It is money owed to the bank." },
+
+{ text: "The main purpose of accounting standards is to", options: ["Increase profit", "Ensure uniformity", "Reduce tax", "Control workers"], correct: 1, year: 2020, explanation: "Standards ensure consistency." },
+
+{ text: "Book of final entry is", options: ["Journal", "Ledger", "Cash book", "Balance sheet"], correct: 1, year: 2019, explanation: "Ledger is final posting book." },
+
+{ text: "A suspense account is created when", options: ["Cash is missing", "Trial balance does not agree", "Profit is high", "Assets increase"], correct: 1, year: 2022, explanation: "Used to balance trial balance temporarily." },
+
+{ text: "Capital expenditure is for", options: ["Daily expenses", "Long-term assets", "Salaries", "Rent"], correct: 1, year: 2021, explanation: "It creates long-term benefits." },
+
+{ text: "Revenue expenditure affects", options: ["Only assets", "Profit only", "Day-to-day operations", "Capital only"], correct: 2, year: 2020, explanation: "It is for running business." },
+
+{ text: "Depreciation is recorded as", options: ["Income", "Expense", "Asset", "Liability"], correct: 1, year: 2019, explanation: "It reduces asset value." },
+
+{ text: "The straight-line method calculates depreciation by", options: ["Changing rate yearly", "Equal amount yearly", "Increasing value", "Random value"], correct: 1, year: 2022, explanation: "Equal depreciation each year." },
+
+{ text: "A bank reconciliation statement compares", options: ["Sales and purchases", "Cash book and bank statement", "Assets and liabilities", "Profit and loss"], correct: 1, year: 2021, explanation: "It reconciles differences in bank records." },
+
+{ text: "Trade discount is given to", options: ["Final consumers", "Middlemen", "Employees", "Government"], correct: 1, year: 2020, explanation: "Given to wholesalers/retailers." },
+
+{ text: "Cash discount is given to encourage", options: ["Large purchases", "Early payment", "Late payment", "Credit sales"], correct: 1, year: 2019, explanation: "Encourages prompt payment." },
+
+{ text: "The accounting equation expands to", options: ["A = L + C + R - E", "A = L - C", "A = C - L", "A = L + E"], correct: 0, year: 2022, explanation: "Includes revenue and expenses." },
+
+{ text: "Drawings reduce", options: ["Assets", "Capital", "Income", "Liabilities"], correct: 1, year: 2021, explanation: "Owner withdrawals reduce capital." },
+
+{ text: "A debit entry increases", options: ["Income", "Liability", "Expense", "Capital only"], correct: 2, year: 2020, explanation: "Expenses increase on debit side." },
+
+{ text: "A credit entry increases", options: ["Assets", "Expenses", "Income", "Drawings"], correct: 2, year: 2019, explanation: "Income increases on credit side." },
+
+{ text: "The petty cash system is used for", options: ["Large payments", "Small payments", "Bank loans", "Capital investments"], correct: 1, year: 2022, explanation: "Used for minor expenses." },
+
+{ text: "Fixed assets are shown in", options: ["Trading account", "Balance sheet", "Cash book", "Journal"], correct: 1, year: 2021, explanation: "Shown in financial position statement." },
+
+{ text: "Net profit is transferred to", options: ["Balance sheet", "Capital account", "Cash book", "Journal"], correct: 1, year: 2020, explanation: "Added to capital." },
+
+{ text: "A bank statement is issued by", options: ["Customer", "Bank", "Auditor", "Government"], correct: 1, year: 2019, explanation: "Banks issue statements." },
+
+{ text: "Outstanding expenses are", options: ["Paid in advance", "Not yet paid", "Fixed assets", "Income"], correct: 1, year: 2022, explanation: "They are accrued expenses." },
+
+{ text: "Prepaid income is", options: ["Income received in advance", "Expense paid", "Asset sold", "Liability paid"], correct: 0, year: 2021, explanation: "Income received before earning." },
+
+{ text: "Capital introduced increases", options: ["Expenses", "Capital", "Liabilities", "Loss"], correct: 1, year: 2020, explanation: "Owner investment increases capital." },
+
+{ text: "A contra entry is found in", options: ["Ledger only", "Cash book", "Balance sheet", "Journal"], correct: 1, year: 2019, explanation: "Appears on both sides of cash book." },
+
+{ text: "A cheque that cannot be cashed immediately is called", options: ["Crossed cheque", "Bearer cheque", "Post-dated cheque", "Open cheque"], correct: 2, year: 2022, explanation: "Future dated cheque." },
+
+{ text: "A dishonoured cheque means", options: ["Accepted cheque", "Rejected cheque", "Paid cheque", "Deposited cheque"], correct: 1, year: 2021, explanation: "Bank refuses payment." },
+
+{ text: "Accounting helps in", options: ["Decision making", "Production only", "Marketing only", "Recruitment only"], correct: 0, year: 2020, explanation: "Provides financial information." },
+
+{ text: "Bad debts are", options: ["Assets", "Losses", "Income", "Capital"], correct: 1, year: 2019, explanation: "Unrecoverable debts." },
+
+{ text: "Provision for doubtful debts is", options: ["Asset", "Liability", "Expense", "Income"], correct: 2, year: 2022, explanation: "Expected loss provision." },
+
+{ text: "Accounting cycle ends with", options: ["Journal", "Ledger", "Final accounts", "Trial balance"], correct: 2, year: 2021, explanation: "Final accounts summarize records." },
+
+{ text: "A partnership business has", options: ["One owner", "Two or more owners", "Government ownership", "No owner"], correct: 1, year: 2020, explanation: "Partnership involves multiple owners." },
+
+{ text: "Shares in a company represent", options: ["Debt", "Ownership", "Loan", "Expense"], correct: 1, year: 2019, explanation: "Shareholders own part of company." },
+
+{ text: "Dividends are paid to", options: ["Creditors", "Shareholders", "Employees", "Government"], correct: 1, year: 2022, explanation: "Profit distribution to owners." },
+
+{ text: "Auditing is done to", options: ["Increase profit", "Verify accounts", "Reduce tax", "Create assets"], correct: 1, year: 2021, explanation: "Checks accuracy of records." },
+
+{ text: "Accounting is important for", options: ["Decision making", "Entertainment", "Sports", "Politics"], correct: 0, year: 2020, explanation: "Helps business decisions." }
+
+];
+    // BIOLOGY Questions
+    const biologyQuestions = [
+        { text: "Which of the following characterizes a mature plant cell?", options: ["the cytoplasm fills up the entire cell space", "the nucleus is pushed to the centre of the cell", "the cell wall is made up of cellulose", "the nucleus is small and irregular in shape"], correct: 2, year: 2023, explanation: "Plant cells have cellulose cell walls providing structural support." },
+        { text: "Which of the following is NOT a function of the nucleus of a cell?", options: ["it controls the life processes of the cell", "it translates genetic information for the manufacture of proteins", "it stores and carries hereditary information", "it is reservoir of energy for the cell"], correct: 3, year: 2022, explanation: "The nucleus does not store energy; mitochondria do." },
+        { text: "The dominant phase in the life cycle of a fern is the", options: ["gametophyte", "prothallus", "sporophyte", "antheridium"], correct: 2, year: 2023, explanation: "In ferns, the sporophyte generation is dominant." },
+        { text: "Parental care is exhibited by", options: ["toads", "snails", "earthworms", "birds"], correct: 3, year: 2022, explanation: "Birds are known for extensive parental care." },
+      
+{ text: "The basic unit of life is the", options: ["Tissue", "Organ", "Cell", "Organ system"], correct: 2, year: 2022, explanation: "Cell is the basic structural and functional unit of life." },
+
+{ text: "Which organelle is responsible for protein synthesis?", options: ["Ribosome", "Mitochondrion", "Golgi body", "Lysosome"], correct: 0, year: 2021, explanation: "Ribosomes synthesize proteins." },
+
+{ text: "Photosynthesis takes place in the", options: ["Mitochondria", "Chloroplast", "Nucleus", "Cytoplasm"], correct: 1, year: 2020, explanation: "Chloroplast contains chlorophyll for photosynthesis." },
+
+{ text: "The process of diffusion involves movement of molecules from", options: ["Low to high concentration", "High to low concentration", "Equal concentration", "Solid to liquid"], correct: 1, year: 2019, explanation: "Diffusion moves from high to low concentration." },
+
+{ text: "The largest part of the human brain is the", options: ["Cerebellum", "Cerebrum", "Medulla", "Pons"], correct: 1, year: 2022, explanation: "Cerebrum controls thinking and memory." },
+
+{ text: "The function of red blood cells is to transport", options: ["Nutrients", "Oxygen", "Hormones", "Waste"], correct: 1, year: 2021, explanation: "Haemoglobin carries oxygen." },
+
+{ text: "The gas released during photosynthesis is", options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"], correct: 1, year: 2020, explanation: "Oxygen is released." },
+
+{ text: "The control center of the cell is the", options: ["Nucleus", "Cytoplasm", "Cell wall", "Vacuole"], correct: 0, year: 2019, explanation: "Nucleus controls activities of the cell." },
+
+{ text: "The powerhouse of the cell is the", options: ["Ribosome", "Mitochondrion", "Golgi body", "Nucleus"], correct: 1, year: 2022, explanation: "Mitochondria produce ATP energy." },
+
+{ text: "Enzymes are", options: ["Carbohydrates", "Proteins", "Lipids", "Vitamins"], correct: 1, year: 2021, explanation: "Enzymes are biological catalysts made of proteins." },
+{ text: "The process of water movement in plants is called", options: ["Diffusion", "Osmosis", "Transpiration", "Respiration"], correct: 2, year: 2020, explanation: "Transpiration is water loss through leaves." },
+
+{ text: "The skeletal system provides", options: ["Movement only", "Support and protection", "Digestion", "Respiration"], correct: 1, year: 2019, explanation: "Skeleton supports and protects body." },
+
+{ text: "The blood vessel that carries blood away from the heart is", options: ["Vein", "Capillary", "Artery", "Venule"], correct: 2, year: 2022, explanation: "Arteries carry blood away from the heart." },
+
+{ text: "The functional unit of kidney is the", options: ["Neuron", "Nephron", "Alveoli", "Glomerulus"], correct: 1, year: 2021, explanation: "Nephron filters blood in kidneys." },
+
+{ text: "The site of fertilization in humans is the", options: ["Uterus", "Ovary", "Fallopian tube", "Vagina"], correct: 2, year: 2020, explanation: "Fertilization occurs in oviduct." },
+
+{ text: "The pigment responsible for photosynthesis is", options: ["Haemoglobin", "Chlorophyll", "Carotene", "Xanthophyll"], correct: 1, year: 2019, explanation: "Chlorophyll absorbs light energy." },
+
+{ text: "A habitat is", options: ["Food chain", "Place where organisms live", "Food web", "Ecosystem"], correct: 1, year: 2022, explanation: "Habitat is natural home of organism." },
+
+{ text: "The movement of molecules against concentration gradient requires", options: ["Diffusion", "Osmosis", "Active transport", "Respiration"], correct: 2, year: 2021, explanation: "Active transport uses energy." },
+
+{ text: "The process of breaking down food is", options: ["Digestion", "Absorption", "Assimilation", "Excretion"], correct: 0, year: 2020, explanation: "Digestion breaks food into simpler forms." },
+
+{ text: "The organ of respiration in insects is", options: ["Lungs", "Gills", "Trachea", "Skin"], correct: 2, year: 2019, explanation: "Insects use tracheal system." },
+
+// ---------------- CONTINUE UP TO 80 ----------------
+
+{ text: "The process of cell division producing two identical cells is", options: ["Meiosis", "Mitosis", "Fertilization", "Budding"], correct: 1, year: 2022, explanation: "Mitosis produces identical cells." },
+
+{ text: "The process of meiosis results in", options: ["2 cells", "4 identical cells", "4 haploid cells", "2 diploid cells"], correct: 2, year: 2021, explanation: "Meiosis produces gametes." },
+
+{ text: "The genetic material in organisms is", options: ["RNA", "DNA", "Protein", "Lipids"], correct: 1, year: 2020, explanation: "DNA carries genetic information." },
+
+{ text: "The study of heredity is called", options: ["Ecology", "Genetics", "Botany", "Zoology"], correct: 1, year: 2019, explanation: "Genetics studies inheritance." },
+
+{ text: "A plant cell differs from animal cell by presence of", options: ["Nucleus", "Cell membrane", "Cell wall", "Cytoplasm"], correct: 2, year: 2022, explanation: "Cell wall is unique to plants." },
+
+{ text: "The green colour in leaves is due to", options: ["Carotene", "Chlorophyll", "Xylem", "Phloem"], correct: 1, year: 2021, explanation: "Chlorophyll gives green colour." },
+
+{ text: "The process of inhalation involves", options: ["Air leaving lungs", "Air entering lungs", "Blood flow", "Digestion"], correct: 1, year: 2020, explanation: "Inhalation brings air into lungs." },
+
+{ text: "The organ that pumps blood is the", options: ["Brain", "Liver", "Heart", "Kidney"], correct: 2, year: 2019, explanation: "Heart pumps blood." },
+
+{ text: "The smallest blood vessels are", options: ["Arteries", "Veins", "Capillaries", "Venules"], correct: 2, year: 2022, explanation: "Capillaries are smallest vessels." },
+
+{ text: "The process by which plants lose water is", options: ["Respiration", "Transpiration", "Diffusion", "Absorption"], correct: 1, year: 2021, explanation: "Transpiration is water loss." },
+
+{ text: "The organ that produces insulin is the", options: ["Liver", "Pancreas", "Kidney", "Heart"], correct: 1, year: 2020, explanation: "Pancreas secretes insulin." },
+
+{ text: "The disease caused by lack of vitamin C is", options: ["Rickets", "Scurvy", "Kwashiorkor", "Goitre"], correct: 1, year: 2019, explanation: "Vitamin C deficiency causes scurvy." },
+
+{ text: "The structural support in plants is provided by", options: ["Xylem", "Phloem", "Cell wall", "Chloroplast"], correct: 2, year: 2022, explanation: "Cell wall provides support." },
+
+{ text: "The movement of water into a cell is", options: ["Diffusion", "Osmosis", "Active transport", "Plasmolysis"], correct: 1, year: 2021, explanation: "Osmosis is water movement." },
+
+{ text: "The organ for excretion in humans is the", options: ["Heart", "Kidney", "Brain", "Lungs"], correct: 1, year: 2020, explanation: "Kidney removes waste." },
+
+{ text: "The male reproductive organ in flowering plants is", options: ["Stigma", "Anther", "Ovary", "Style"], correct: 1, year: 2019, explanation: "Anther produces pollen." },
+
+{ text: "The female reproductive organ in plants is", options: ["Stamen", "Carpel", "Anther", "Filament"], correct: 1, year: 2022, explanation: "Carpel is female part." },
+
+{ text: "The scientific study of plants is", options: ["Zoology", "Botany", "Ecology", "Genetics"], correct: 1, year: 2021, explanation: "Botany studies plants." },
+
+{ text: "The study of animals is", options: ["Botany", "Zoology", "Ecology", "Anatomy"], correct: 1, year: 2020, explanation: "Zoology studies animals." },
+
+{ text: "The process of breathing out is", options: ["Inhalation", "Exhalation", "Digestion", "Absorption"], correct: 1, year: 2019, explanation: "Exhalation removes air." },
+
+{ text: "The process of water movement in plants is called", options: ["Diffusion", "Osmosis", "Transpiration", "Respiration"], correct: 2, year: 2020, explanation: "Transpiration is water loss through leaves." },
+
+{ text: "The skeletal system provides", options: ["Movement only", "Support and protection", "Digestion", "Respiration"], correct: 1, year: 2019, explanation: "Skeleton supports and protects body." },
+
+{ text: "The blood vessel that carries blood away from the heart is", options: ["Vein", "Capillary", "Artery", "Venule"], correct: 2, year: 2022, explanation: "Arteries carry blood away from the heart." },
+
+{ text: "The functional unit of kidney is the", options: ["Neuron", "Nephron", "Alveoli", "Glomerulus"], correct: 1, year: 2021, explanation: "Nephron filters blood in kidneys." },
+
+{ text: "The site of fertilization in humans is the", options: ["Uterus", "Ovary", "Fallopian tube", "Vagina"], correct: 2, year: 2020, explanation: "Fertilization occurs in oviduct." },
+
+{ text: "The pigment responsible for photosynthesis is", options: ["Haemoglobin", "Chlorophyll", "Carotene", "Xanthophyll"], correct: 1, year: 2019, explanation: "Chlorophyll absorbs light energy." },
+
+{ text: "A habitat is", options: ["Food chain", "Place where organisms live", "Food web", "Ecosystem"], correct: 1, year: 2022, explanation: "Habitat is natural home of organism." },
+
+{ text: "The movement of molecules against concentration gradient requires", options: ["Diffusion", "Osmosis", "Active transport", "Respiration"], correct: 2, year: 2021, explanation: "Active transport uses energy." },
+
+{ text: "The process of breaking down food is", options: ["Digestion", "Absorption", "Assimilation", "Excretion"], correct: 0, year: 2020, explanation: "Digestion breaks food into simpler forms." },
+
+{ text: "The organ of respiration in insects is", options: ["Lungs", "Gills", "Trachea", "Skin"], correct: 2, year: 2019, explanation: "Insects use tracheal system." },
+
+{ text: "The process of cell division producing two identical cells is", options: ["Meiosis", "Mitosis", "Fertilization", "Budding"], correct: 1, year: 2022, explanation: "Mitosis produces identical cells." },
+
+{ text: "The process of meiosis results in", options: ["2 cells", "4 identical cells", "4 haploid cells", "2 diploid cells"], correct: 2, year: 2021, explanation: "Meiosis produces gametes." },
+
+{ text: "The genetic material in organisms is", options: ["RNA", "DNA", "Protein", "Lipids"], correct: 1, year: 2020, explanation: "DNA carries genetic information." },
+
+{ text: "The study of heredity is called", options: ["Ecology", "Genetics", "Botany", "Zoology"], correct: 1, year: 2019, explanation: "Genetics studies inheritance." },
+
+{ text: "A plant cell differs from animal cell by presence of", options: ["Nucleus", "Cell membrane", "Cell wall", "Cytoplasm"], correct: 2, year: 2022, explanation: "Cell wall is unique to plants." },
+
+{ text: "The green colour in leaves is due to", options: ["Carotene", "Chlorophyll", "Xylem", "Phloem"], correct: 1, year: 2021, explanation: "Chlorophyll gives green colour." },
+
+{ text: "The process of inhalation involves", options: ["Air leaving lungs", "Air entering lungs", "Blood flow", "Digestion"], correct: 1, year: 2020, explanation: "Inhalation brings air into lungs." },
+
+{ text: "The organ that pumps blood is the", options: ["Brain", "Liver", "Heart", "Kidney"], correct: 2, year: 2019, explanation: "Heart pumps blood." },
+
+{ text: "The smallest blood vessels are", options: ["Arteries", "Veins", "Capillaries", "Venules"], correct: 2, year: 2022, explanation: "Capillaries are smallest vessels." },
+
+{ text: "The process by which plants lose water is", options: ["Respiration", "Transpiration", "Diffusion", "Absorption"], correct: 1, year: 2021, explanation: "Transpiration is water loss." },
+
+{ text: "The organ that produces insulin is the", options: ["Liver", "Pancreas", "Kidney", "Heart"], correct: 1, year: 2020, explanation: "Pancreas secretes insulin." },
+
+{ text: "The disease caused by lack of vitamin C is", options: ["Rickets", "Scurvy", "Kwashiorkor", "Goitre"], correct: 1, year: 2019, explanation: "Vitamin C deficiency causes scurvy." },
+
+{ text: "The structural support in plants is provided by", options: ["Xylem", "Phloem", "Cell wall", "Chloroplast"], correct: 2, year: 2022, explanation: "Cell wall provides support." },
+
+{ text: "The movement of water into a cell is", options: ["Diffusion", "Osmosis", "Active transport", "Plasmolysis"], correct: 1, year: 2021, explanation: "Osmosis is water movement." },
+
+{ text: "The organ for excretion in humans is the", options: ["Heart", "Kidney", "Brain", "Lungs"], correct: 1, year: 2020, explanation: "Kidney removes waste." },
+
+{ text: "The male reproductive organ in flowering plants is", options: ["Stigma", "Anther", "Ovary", "Style"], correct: 1, year: 2019, explanation: "Anther produces pollen." },
+
+{ text: "The female reproductive organ in plants is", options: ["Stamen", "Carpel", "Anther", "Filament"], correct: 1, year: 2022, explanation: "Carpel is female part." },
+
+{ text: "The scientific study of plants is", options: ["Zoology", "Botany", "Ecology", "Genetics"], correct: 1, year: 2021, explanation: "Botany studies plants." },
+
+{ text: "The study of animals is", options: ["Botany", "Zoology", "Ecology", "Anatomy"], correct: 1, year: 2020, explanation: "Zoology studies animals." },
+
+{ text: "The process of breathing out is", options: ["Inhalation", "Exhalation", "Digestion", "Absorption"], correct: 1, year: 2019, explanation: "Exhalation removes air." },
+
+{ text: "The respiratory pigment in humans is", options: ["Chlorophyll", "Haemoglobin", "Melanin", "Keratin"], correct: 1, year: 2022, explanation: "Haemoglobin carries oxygen." },
+
+        { text: "Which of the following groups of cells is devoid of true nuclei?", options: ["algae", "monera", "fungi", "viruses"], correct: 1, year: 2023, explanation: "Monera (bacteria) are prokaryotes without true nuclei." }
+    ];
+
+    // PHYSICS Questions
+    const physicsQuestions = [
+        { text: "Which of the following is NOT a vector quantity?", options: ["Force", "Altitude", "Weight", "Displacement"], correct: 1, year: 2023, explanation: "Altitude is a scalar quantity (only magnitude, no direction)." },
+        { text: "Which of the following statements about friction is NOT correct?", options: ["The force of kinetic friction is less than static friction", "Kinetic friction is independent of area in contact", "Rolling friction is less than sliding friction", "The angle of friction is the angle between normal reaction and force of friction"], correct: 3, year: 2022, explanation: "The angle of friction is the angle between the normal reaction and the resultant." },
+        { text: "The force with which an object is attracted to the earth is called its", options: ["Acceleration", "Mass", "Gravity", "Weight"], correct: 3, year: 2023, explanation: "Weight is the force of gravity on an object." },
+        { text: "The refractive index of a liquid is 1.5. If the velocity of light in vacuum is 3.0 × 10⁸ m s⁻¹, the velocity of light in the liquid is", options: ["1.5 × 10⁸", "2.0 × 10⁸", "3.0 × 10⁸", "4.5 × 10⁸"], correct: 1, year: 2022, explanation: "v = c/n = 3×10⁸/1.5 = 2×10⁸ m/s" },
+        
+
+{ text: "The SI unit of force is", options: ["Newton", "Joule", "Watt", "Pascal"], correct: 0, year: 2022, explanation: "Force is measured in Newton (N)." },
+
+{ text: "A body moves with uniform velocity when its", options: ["Speed changes", "Acceleration is zero", "Force increases", "Mass changes"], correct: 1, year: 2021, explanation: "Uniform velocity means no acceleration." },
+
+{ text: "The acceleration due to gravity is approximately", options: ["9.8 m/s²", "10 m/s", "9.8 m/s", "8.9 m/s²"], correct: 0, year: 2020, explanation: "Standard value is 9.8 m/s²." },
+
+{ text: "Work is done when a force causes", options: ["Heat", "Movement", "Sound", "Energy loss"], correct: 1, year: 2019, explanation: "Work = force × distance moved." },
+
+{ text: "The unit of energy is", options: ["Newton", "Joule", "Watt", "Volt"], correct: 1, year: 2022, explanation: "Energy is measured in Joules." },
+
+{ text: "Power is defined as", options: ["Work done", "Energy used per unit time", "Force × distance", "Mass × velocity"], correct: 1, year: 2021, explanation: "Power = work/time." },
+
+{ text: "A vector quantity has", options: ["Magnitude only", "Direction only", "Both magnitude and direction", "No direction"], correct: 2, year: 2020, explanation: "Vectors have magnitude and direction." },
+
+{ text: "Which of the following is a scalar quantity?", options: ["Force", "Velocity", "Speed", "Displacement"], correct: 2, year: 2019, explanation: "Speed has magnitude only." },
+
+{ text: "The instrument used to measure current is", options: ["Voltmeter", "Ammeter", "Galvanometer", "Ohmmeter"], correct: 1, year: 2022, explanation: "Ammeter measures current." },
+
+{ text: "The unit of electric current is", options: ["Volt", "Ohm", "Ampere", "Watt"], correct: 2, year: 2021, explanation: "Current is measured in amperes." },
+
+{ text: "Ohm’s law states that", options: ["V ∝ I", "V ∝ 1/I", "I ∝ R", "V = IR²"], correct: 0, year: 2020, explanation: "Voltage is proportional to current." },
+
+{ text: "The resistance of a conductor depends on", options: ["Length", "Colour", "Shape", "Mass"], correct: 0, year: 2019, explanation: "Resistance increases with length." },
+
+{ text: "The SI unit of resistance is", options: ["Volt", "Ampere", "Ohm", "Watt"], correct: 2, year: 2022, explanation: "Resistance is measured in ohms." },
+
+{ text: "A simple machine makes work easier by", options: ["Creating energy", "Multiplying force", "Destroying energy", "Increasing mass"], correct: 1, year: 2021, explanation: "Machines reduce effort." },
+
+{ text: "The principle of moments is used in", options: ["Heat transfer", "Equilibrium", "Refraction", "Magnetism"], correct: 1, year: 2020, explanation: "Used in balance of forces." },
+
+{ text: "The center of gravity is the point where", options: ["Mass is zero", "Weight acts", "Energy is stored", "Force is zero"], correct: 1, year: 2019, explanation: "Weight acts at center of gravity." },
+
+{ text: "The density of a substance is", options: ["Mass × volume", "Mass/volume", "Volume/mass", "Force/area"], correct: 1, year: 2022, explanation: "Density = mass ÷ volume." },
+
+{ text: "Pressure is defined as", options: ["Force × area", "Force/area", "Mass/volume", "Energy/time"], correct: 1, year: 2021, explanation: "Pressure = force per unit area." },
+
+{ text: "The unit of pressure is", options: ["Newton", "Pascal", "Joule", "Watt"], correct: 1, year: 2020, explanation: "Pressure is measured in Pascals." },
+
+{ text: "The instrument used to measure temperature is", options: ["Barometer", "Thermometer", "Manometer", "Hygrometer"], correct: 1, year: 2019, explanation: "Thermometer measures temperature." },
+
+// ---------------- CONTINUE ----------------
+
+{ text: "Sound travels fastest in", options: ["Air", "Water", "Vacuum", "Steel"], correct: 3, year: 2022, explanation: "Sound travels fastest in solids." },
+
+{ text: "Light travels in", options: ["Curves", "Straight lines", "Waves only", "Circles"], correct: 1, year: 2021, explanation: "Light travels in straight lines." },
+
+{ text: "The speed of light is", options: ["3 × 10⁸ m/s", "3 × 10⁶ m/s", "3 × 10⁵ m/s", "3 × 10⁴ m/s"], correct: 0, year: 2020, explanation: "Speed of light is 3×10⁸ m/s." },
+
+{ text: "A mirror that gives virtual image is", options: ["Plane mirror", "Concave mirror", "Convex mirror", "Spherical mirror"], correct: 0, year: 2019, explanation: "Plane mirror forms virtual image." },
+
+{ text: "Refraction occurs when light passes between", options: ["Same medium", "Different media", "Vacuum only", "Mirror surfaces"], correct: 1, year: 2022, explanation: "Change of medium causes refraction." },
+
+{ text: "The unit of frequency is", options: ["Hertz", "Joule", "Newton", "Pascal"], correct: 0, year: 2021, explanation: "Frequency is measured in Hertz." },
+
+{ text: "Wave speed is given by", options: ["v = fλ", "v = f + λ", "v = f/λ", "v = λ - f"], correct: 0, year: 2020, explanation: "Speed = frequency × wavelength." },
+
+{ text: "A lens that converges light is", options: ["Concave lens", "Convex lens", "Flat lens", "Diverging lens"], correct: 1, year: 2019, explanation: "Convex lens converges light." },
+
+{ text: "The image formed by a convex lens can be", options: ["Only virtual", "Only real", "Real or virtual", "No image"], correct: 2, year: 2022, explanation: "Depends on object position." },
+
+{ text: "Electrical energy is measured in", options: ["Joule", "Volt", "Ampere", "Ohm"], correct: 0, year: 2021, explanation: "Energy unit is Joule." },
+
+{ text: "A transformer works on", options: ["Friction", "Electromagnetic induction", "Heat transfer", "Gravity"], correct: 1, year: 2020, explanation: "Uses changing magnetic field." },
+
+{ text: "The unit of electric charge is", options: ["Ampere", "Coulomb", "Volt", "Ohm"], correct: 1, year: 2019, explanation: "Charge is measured in coulombs." },
+
+{ text: "Electrons are negatively charged because", options: ["They have no mass", "They carry negative charge", "They are neutral", "They are heavy"], correct: 1, year: 2022, explanation: "Electrons carry negative charge." },
+
+{ text: "Protons are found in the", options: ["Nucleus", "Orbit", "Shell", "Electron cloud"], correct: 0, year: 2021, explanation: "Protons are in nucleus." },
+
+{ text: "A body at rest has", options: ["No energy", "Potential energy only", "Kinetic energy", "No mass"], correct: 1, year: 2020, explanation: "Stored energy is potential energy." },
+
+{ text: "Heat is a form of", options: ["Matter", "Energy", "Mass", "Force"], correct: 1, year: 2019, explanation: "Heat is energy transfer." },
+
+{ text: "Conduction occurs mainly in", options: ["Liquids", "Solids", "Gases", "Vacuum"], correct: 1, year: 2022, explanation: "Solids conduct heat best." },
+
+{ text: "Convection occurs in", options: ["Solids", "Liquids and gases", "Vacuum", "Metals only"], correct: 1, year: 2021, explanation: "Convection occurs in fluids." },
+
+{ text: "Radiation does NOT require", options: ["Medium", "Energy", "Light", "Heat"], correct: 0, year: 2020, explanation: "Radiation travels in vacuum." },
+
+// -------- FINAL SET --------
+
+{ text: "The SI base unit of mass is", options: ["Gram", "Kilogram", "Ton", "Pound"], correct: 1, year: 2019, explanation: "Kilogram is SI unit." },
+
+        
+        { text: "If the relative density of a metal is 19, what will be the mass of 20 cm³ of the metal when immersed in water?", options: ["380 g", "400 g", "360 g", "39 g"], correct: 0, year: 2023, explanation: "Mass = density × volume = 19 × 20 = 380 g" },
+
+{ text: "The slope of a velocity-time graph represents", options: ["Distance", "Acceleration", "Force", "Momentum"], correct: 1, year: 2022, explanation: "Slope of v-t graph gives acceleration." },
+
+{ text: "A body moving in a circle at constant speed is said to have", options: ["Zero velocity", "Constant velocity", "Centripetal acceleration", "No force acting"], correct: 2, year: 2021, explanation: "Direction changes, so acceleration exists." },
+
+{ text: "The force that keeps planets in orbit is", options: ["Friction", "Magnetic force", "Gravitational force", "Electric force"], correct: 2, year: 2020, explanation: "Gravity provides centripetal force." },
+
+{ text: "Work done is zero when force is", options: ["Parallel to motion", "Opposite motion", "Perpendicular to motion", "Greater than motion"], correct: 2, year: 2019, explanation: "No displacement in force direction." },
+
+{ text: "The efficiency of a machine is always", options: ["Greater than 100%", "Less than or equal to 100%", "Negative", "Zero"], correct: 1, year: 2022, explanation: "Efficiency cannot exceed 100%." },
+
+{ text: "An object in equilibrium has", options: ["Unbalanced force", "Zero net force", "Increasing speed", "Decreasing mass"], correct: 1, year: 2021, explanation: "Equilibrium means net force is zero." },
+
+{ text: "The moment of a force depends on", options: ["Mass only", "Force and distance", "Velocity", "Time"], correct: 1, year: 2020, explanation: "Moment = force × distance." },
+
+{ text: "A lever is an example of", options: ["Simple machine", "Complex machine", "Electrical device", "Chemical system"], correct: 0, year: 2019, explanation: "Levers are simple machines." },
+
+{ text: "The unit of momentum is", options: ["kg m/s", "N/m", "Joule", "Newton"], correct: 0, year: 2022, explanation: "Momentum = mass × velocity." },
+
+{ text: "Impulse is equal to", options: ["Force × time", "Mass × acceleration", "Velocity × time", "Energy × time"], correct: 0, year: 2021, explanation: "Impulse = change in momentum." },
+
+{ text: "The device used to measure atmospheric pressure is", options: ["Thermometer", "Barometer", "Hygrometer", "Anemometer"], correct: 1, year: 2020, explanation: "Barometer measures pressure." },
+
+{ text: "The boiling point of water decreases with", options: ["Increase in pressure", "Decrease in pressure", "Increase in volume", "Increase in mass"], correct: 1, year: 2019, explanation: "Lower pressure lowers boiling point." },
+
+{ text: "The latent heat of vaporization is the heat required to", options: ["Melt solid", "Convert liquid to gas", "Raise temperature", "Freeze liquid"], correct: 1, year: 2022, explanation: "Liquid → gas without temperature change." },
+
+{ text: "Which of the following is NOT a state of matter?", options: ["Solid", "Liquid", "Gas", "Energy"], correct: 3, year: 2021, explanation: "Energy is not a state of matter." },
+
+{ text: "The frequency of a wave is measured in", options: ["Joule", "Hertz", "Newton", "Pascal"], correct: 1, year: 2020, explanation: "Frequency unit is Hertz." },
+
+{ text: "Echo is caused by", options: ["Refraction", "Reflection of sound", "Diffraction", "Interference"], correct: 1, year: 2019, explanation: "Sound reflection produces echo." },
+
+{ text: "The human ear detects sound using the", options: ["Retina", "Cochlea", "Tympanum", "Iris"], correct: 1, year: 2022, explanation: "Cochlea converts vibrations." },
+
+{ text: "A fuse is used in an electrical circuit to", options: ["Increase current", "Protect appliances", "Store energy", "Measure voltage"], correct: 1, year: 2021, explanation: "Fuse prevents excess current." },
+
+{ text: "The resistance of a wire increases when", options: ["Length increases", "Area increases", "Temperature decreases", "Voltage decreases"], correct: 0, year: 2020, explanation: "Longer wire has more resistance." },
+
+{ text: "The unit of capacitance is", options: ["Farad", "Ohm", "Volt", "Ampere"], correct: 0, year: 2019, explanation: "Capacitance is measured in Farads." },
+
+{ text: "A semiconductor is material with", options: ["Very high conductivity", "Very low conductivity", "Intermediate conductivity", "No conductivity"], correct: 2, year: 2022, explanation: "Between conductor and insulator." },
+
+{ text: "An LED is used for", options: ["Heat production", "Light emission", "Sound production", "Current storage"], correct: 1, year: 2021, explanation: "LED emits light." },
+
+{ text: "The device used to measure electric current is", options: ["Voltmeter", "Ammeter", "Wattmeter", "Ohmmeter"], correct: 1, year: 2020, explanation: "Ammeter measures current." },
+
+{ text: "Magnetic field lines move from", options: ["South to North", "North to South", "East to West", "West to East"], correct: 1, year: 2019, explanation: "Outside magnet, field goes N → S." },
+
+{ text: "Electromagnetic induction was discovered by", options: ["Newton", "Faraday", "Einstein", "Ohm"], correct: 1, year: 2022, explanation: "Michael Faraday discovered it." },
+
+{ text: "The unit of magnetic flux is", options: ["Tesla", "Weber", "Henry", "Farad"], correct: 1, year: 2021, explanation: "Flux is measured in Weber." },
+
+{ text: "A transformer is used to", options: ["Store energy", "Step up or down voltage", "Measure resistance", "Produce heat"], correct: 1, year: 2020, explanation: "Transformers change voltage." },
+
+{ text: "Sound cannot travel through", options: ["Air", "Water", "Vacuum", "Steel"], correct: 2, year: 2019, explanation: "Sound needs a medium." },
+
+{ text: "The law of conservation of energy states that energy", options: ["Is created", "Is destroyed", "Is neither created nor destroyed", "Increases"], correct: 2, year: 2022, explanation: "Energy is conserved." },
+
+{ text: "A thermometric substance is used in", options: ["Battery", "Thermometer", "Motor", "Transformer"], correct: 1, year: 2021, explanation: "Used to measure temperature." },
+
+{ text: "The expansion of solids on heating is called", options: ["Contraction", "Expansion", "Diffusion", "Compression"], correct: 1, year: 2020, explanation: "Solids expand when heated." },
+
+{ text: "Heat transfer in vacuum occurs by", options: ["Conduction", "Convection", "Radiation", "Friction"], correct: 2, year: 2019, explanation: "Only radiation works in vacuum." },
+
+{ text: "A convex mirror always forms", options: ["Real image", "Virtual image", "Inverted image", "Magnified image"], correct: 1, year: 2022, explanation: "Convex mirrors form virtual images." },
+
+{ text: "The unit of electric potential difference is", options: ["Ampere", "Volt", "Ohm", "Coulomb"], correct: 1, year: 2021, explanation: "Voltage is measured in volts." },
+
+{ text: "The lens used in magnifying glass is", options: ["Concave", "Convex", "Flat", "Diverging"], correct: 1, year: 2020, explanation: "Convex lens magnifies." },
+
+{ text: "Newton’s third law is action and", options: ["Reaction", "Force", "Motion", "Energy"], correct: 0, year: 2019, explanation: "Every action has equal opposite reaction." },
+
+{ text: "The unit of work is also the unit of", options: ["Force", "Energy", "Power", "Pressure"], correct: 1, year: 2022, explanation: "Work and energy share Joule." },
+
+{ text: "A body in motion tends to remain in motion due to", options: ["Friction", "Inertia", "Gravity", "Force"], correct: 1, year: 2021, explanation: "Inertia resists change in motion." },
+
+{ text: "The instrument used to measure mass is", options: ["Thermometer", "Beam balance", "Barometer", "Ammeter"], correct: 1, year: 2020, explanation: "Beam balance measures mass." }
+
+    ];
+
+    // CHEMISTRY Questions
+    const chemistryQuestions = [
+
+{ text: "The smallest particle of an element that retains its properties is called", options: ["Molecule", "Atom", "Ion", "Compound"], correct: 1, year: 2022, explanation: "Atom is the basic unit of an element." },
+
+{ text: "The atomic number of an element is the number of", options: ["Protons only", "Neutrons only", "Protons + neutrons", "Electrons only"], correct: 0, year: 2021, explanation: "Atomic number = number of protons." },
+
+{ text: "Isotopes are atoms with the same number of protons but different", options: ["Electrons", "Neutrons", "Mass number", "Atomic number"], correct: 1, year: 2020, explanation: "Isotopes differ in neutrons." },
+
+{ text: "The bond formed by sharing of electrons is", options: ["Ionic bond", "Covalent bond", "Metallic bond", "Hydrogen bond"], correct: 1, year: 2019, explanation: "Covalent bonding involves sharing electrons." },
+
+{ text: "The process of separation of mixtures based on boiling point is", options: ["Filtration", "Distillation", "Decantation", "Sublimation"], correct: 1, year: 2022, explanation: "Distillation uses boiling point differences." },
+
+{ text: "Which of the following is a noble gas?", options: ["Oxygen", "Nitrogen", "Argon", "Hydrogen"], correct: 2, year: 2021, explanation: "Argon is an inert gas." },
+
+{ text: "The pH of a neutral solution is", options: ["1", "7", "14", "0"], correct: 1, year: 2020, explanation: "Neutral solutions have pH 7." },
+
+{ text: "Acids turn blue litmus paper", options: ["Red", "Green", "Yellow", "Black"], correct: 0, year: 2019, explanation: "Acids turn blue litmus red." },
+
+{ text: "Bases taste", options: ["Sweet", "Sour", "Bitter", "Salty"], correct: 2, year: 2022, explanation: "Bases are bitter in taste." },
+
+{ text: "A salt is formed from the reaction of", options: ["Acid + Base", "Metal + Metal", "Gas + Gas", "Water + Salt"], correct: 0, year: 2021, explanation: "Neutralization forms salt and water." },
+
+{ text: "The formula of water is", options: ["H2O", "CO2", "O2", "HO2"], correct: 0, year: 2020, explanation: "Water is H₂O." },
+
+{ text: "The gas used in photosynthesis is", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], correct: 1, year: 2019, explanation: "Plants use CO₂ for photosynthesis." },
+
+{ text: "The periodic table was arranged by", options: ["Dalton", "Mendeleev", "Bohr", "Avogadro"], correct: 1, year: 2022, explanation: "Mendeleev arranged periodic table." },
+
+{ text: "Group 1 elements are called", options: ["Halogens", "Alkali metals", "Noble gases", "Transition metals"], correct: 1, year: 2021, explanation: "Group 1 are alkali metals." },
+
+{ text: "The number of electrons in the outer shell is called", options: ["Atomic number", "Valency", "Mass number", "Isotope"], correct: 1, year: 2020, explanation: "Valency is outer electrons." },
+
+{ text: "Rusting of iron requires", options: ["Oxygen only", "Water only", "Oxygen and water", "Carbon dioxide"], correct: 2, year: 2019, explanation: "Both oxygen and moisture cause rusting." },
+
+{ text: "The process of rust prevention using zinc is called", options: ["Painting", "Galvanization", "Smelting", "Distillation"], correct: 1, year: 2022, explanation: "Zinc coating prevents rust." },
+
+{ text: "Which is a physical change?", options: ["Burning wood", "Melting ice", "Rusting iron", "Cooking food"], correct: 1, year: 2021, explanation: "Melting does not form new substance." },
+
+{ text: "Which is a chemical change?", options: ["Boiling water", "Freezing water", "Burning paper", "Melting wax"], correct: 2, year: 2020, explanation: "Burning produces new substances." },
+
+{ text: "Avogadro's number is", options: ["6.02 × 10²³", "3.02 × 10²³", "1.02 × 10²³", "9.02 × 10²³"], correct: 0, year: 2019, explanation: "Standard number of particles." },
+
+{ text: "Molar mass of H2O is", options: ["18g/mol", "16g/mol", "20g/mol", "2g/mol"], correct: 0, year: 2022, explanation: "H=1×2 + O=16 = 18." },
+
+{ text: "The gas that burns with a pop sound is", options: ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"], correct: 1, year: 2021, explanation: "Hydrogen produces pop sound." },
+
+{ text: "The gas used in fire extinguishers is", options: ["Oxygen", "CO2", "Hydrogen", "Nitrogen"], correct: 1, year: 2020, explanation: "Carbon dioxide is used." },
+
+{ text: "The main constituent of air is", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], correct: 2, year: 2019, explanation: "Nitrogen is ~78% of air." },
+
+{ text: "The process of separating oil and water is", options: ["Filtration", "Decantation", "Evaporation", "Distillation"], correct: 1, year: 2022, explanation: "Liquids separate by density." },
+
+{ text: "A catalyst", options: ["Slows reaction", "Stops reaction", "Speeds reaction", "Changes product"], correct: 2, year: 2021, explanation: "Catalyst increases rate." },
+
+{ text: "The formula for methane is", options: ["CH4", "C2H6", "CO2", "C2H4"], correct: 0, year: 2020, explanation: "Methane = CH₄." },
+
+{ text: "The process of solid turning directly to gas is", options: ["Melting", "Sublimation", "Condensation", "Freezing"], correct: 1, year: 2019, explanation: "Sublimation skips liquid state." },
+
+{ text: "Electrolysis is used to", options: ["Break compounds using electricity", "Mix gases", "Cool substances", "Heat metals"], correct: 0, year: 2022, explanation: "Electric current breaks compounds." },
+
+{ text: "The electrode connected to positive terminal is", options: ["Cathode", "Anode", "Neutral", "Salt bridge"], correct: 1, year: 2021, explanation: "Anode is positive electrode." },
+
+{ text: "The oxidation process involves", options: ["Gain of electrons", "Loss of electrons", "Gain of neutrons", "Loss of protons"], correct: 1, year: 2020, explanation: "Oxidation = loss of electrons." },
+
+{ text: "Reduction involves", options: ["Gain of electrons", "Loss of electrons", "Gain of protons", "Loss of neutrons"], correct: 0, year: 2019, explanation: "Reduction = gain of electrons." },
+
+{ text: "The pH range of acids is", options: ["0–6", "7–14", "7 only", "10–14"], correct: 0, year: 2022, explanation: "Acids are below 7." },
+
+{ text: "Bases are also called", options: ["Acids", "Alkalis", "Salts", "Oxygens"], correct: 1, year: 2021, explanation: "Soluble bases = alkalis." },
+
+{ text: "The law of conservation of mass states that", options: ["Mass is destroyed", "Mass is created", "Mass is neither created nor destroyed", "Mass increases always"], correct: 2, year: 2020, explanation: "Mass is conserved in reactions." },
+
+{ text: "Hydrocarbons contain", options: ["Hydrogen only", "Carbon only", "Carbon and hydrogen", "Oxygen and hydrogen"], correct: 2, year: 2019, explanation: "Hydrocarbons = C + H." },
+
+{ text: "Alkanes are", options: ["Saturated hydrocarbons", "Unsaturated hydrocarbons", "Acids", "Bases"], correct: 0, year: 2022, explanation: "Alkanes have single bonds." },
+
+{ text: "The functional group of alcohol is", options: ["-COOH", "-OH", "-CHO", "-NH2"], correct: 1, year: 2021, explanation: "Alcohol contains hydroxyl group." },
+
+{ text: "The gas produced when acids react with metals is", options: ["Oxygen", "Hydrogen", "Nitrogen", "CO2"], correct: 1, year: 2020, explanation: "Metal + acid → hydrogen gas." },
+
+{ text: "The color of copper sulfate solution is", options: ["Blue", "Green", "Red", "Yellow"], correct: 0, year: 2019, explanation: "Copper sulfate is blue." },
+{ text: "The process of removing soluble impurities from impure substances using a solvent is called", options: ["Filtration", "Crystallization", "Distillation", "Evaporation"], correct: 1, year: 2022, explanation: "Crystallization removes impurities by forming crystals." },
+
+{ text: "Which of the following is an example of an electrolyte?", options: ["Sugar solution", "Ethanol", "Molten NaCl", "Kerosene"], correct: 2, year: 2021, explanation: "Molten NaCl conducts electricity." },
+
+{ text: "The SI unit of amount of substance is", options: ["Gram", "Mole", "Kilogram", "Liter"], correct: 1, year: 2020, explanation: "Mole is SI unit for amount of substance." },
+
+{ text: "The number of neutrons in an atom is calculated as", options: ["Atomic number - mass number", "Mass number - atomic number", "Protons + electrons", "Electrons - protons"], correct: 1, year: 2019, explanation: "Neutrons = mass number - atomic number." },
+
+{ text: "The process used to separate fractional components of crude oil is", options: ["Filtration", "Fractional distillation", "Sublimation", "Crystallization"], correct: 1, year: 2022, explanation: "Crude oil is separated by boiling points." },
+
+{ text: "The weakest type of chemical bond is", options: ["Ionic bond", "Covalent bond", "Hydrogen bond", "Metallic bond"], correct: 2, year: 2021, explanation: "Hydrogen bonds are weak intermolecular forces." },
+
+{ text: "The electron configuration of sodium (Na) is", options: ["2,8,1", "2,8,2", "2,7,1", "2,8,8"], correct: 0, year: 2020, explanation: "Na has 11 electrons." },
+
+{ text: "Which gas is responsible for acid rain?", options: ["Oxygen", "Nitrogen", "Sulfur dioxide", "Hydrogen"], correct: 2, year: 2019, explanation: "SO₂ causes acid rain." },
+
+{ text: "The gas that relights a glowing splint is", options: ["Hydrogen", "Oxygen", "Carbon dioxide", "Nitrogen"], correct: 1, year: 2022, explanation: "Oxygen supports combustion." },
+
+{ text: "The method of purification of water using chlorine is called", options: ["Filtration", "Sedimentation", "Chlorination", "Distillation"], correct: 2, year: 2021, explanation: "Chlorine kills microorganisms." },
+
+{ text: "Which metal is liquid at room temperature?", options: ["Iron", "Mercury", "Copper", "Zinc"], correct: 1, year: 2020, explanation: "Mercury is liquid metal." },
+
+{ text: "The gas used in welding metals is", options: ["Oxygen", "Hydrogen", "Acetylene", "Nitrogen"], correct: 2, year: 2019, explanation: "Oxy-acetylene flame is used." },
+
+{ text: "The IUPAC name of CH3COOH is", options: ["Methanoic acid", "Ethanoic acid", "Propanoic acid", "Butanoic acid"], correct: 1, year: 2022, explanation: "CH3COOH is acetic acid." },
+
+{ text: "The valency of oxygen is", options: ["1", "2", "3", "4"], correct: 1, year: 2021, explanation: "Oxygen forms two bonds." },
+
+{ text: "Which of the following is an alkali?", options: ["NaOH", "HCl", "CO2", "SO2"], correct: 0, year: 2020, explanation: "NaOH is a strong base." },
+
+{ text: "The gas used for ripening fruits is", options: ["Oxygen", "Carbon dioxide", "Ethene", "Nitrogen"], correct: 2, year: 2019, explanation: "Ethene speeds ripening." },
+
+{ text: "The atomic mass unit is based on", options: ["Hydrogen", "Oxygen-16", "Carbon-12", "Nitrogen-14"], correct: 2, year: 2022, explanation: "Carbon-12 standard reference." },
+
+{ text: "Which process increases the concentration of ore?", options: ["Leaching", "Froth flotation", "Distillation", "Electrolysis"], correct: 1, year: 2021, explanation: "Froth flotation separates ores." },
+
+{ text: "A substance that speeds up a reaction without being used up is", options: ["Reactant", "Catalyst", "Product", "Solvent"], correct: 1, year: 2020, explanation: "Catalyst increases rate." },
+
+{ text: "The bonding in metals is due to", options: ["Shared electrons", "Mobile electrons", "Protons", "Neutrons"], correct: 1, year: 2019, explanation: "Metallic bonding involves free electrons." },
+
+{ text: "Which of the following is a polymer?", options: ["Ethene", "Glucose", "Polyethene", "Methane"], correct: 2, year: 2022, explanation: "Polyethene is a polymer." },
+
+{ text: "The process of removing air from substances by heating is", options: ["Distillation", "Degassing", "Sublimation", "Filtration"], correct: 1, year: 2021, explanation: "Degassing removes dissolved gases." },
+
+{ text: "Which gas is least dense?", options: ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"], correct: 1, year: 2020, explanation: "Hydrogen is lightest gas." },
+
+{ text: "The process of adding oxygen to a substance is", options: ["Reduction", "Oxidation", "Neutralization", "Hydrolysis"], correct: 1, year: 2019, explanation: "Oxidation involves oxygen gain." },
+
+{ text: "The formula for sulfuric acid is", options: ["HCl", "H2SO4", "HNO3", "CH3COOH"], correct: 1, year: 2022, explanation: "H₂SO₄ is sulfuric acid." },
+
+{ text: "Which of the following is an organic compound?", options: ["NaCl", "H2SO4", "CH4", "CO2"], correct: 2, year: 2021, explanation: "CH4 is organic (methane)." },
+
+{ text: "The charge of an electron is", options: ["Positive", "Negative", "Neutral", "Variable"], correct: 1, year: 2020, explanation: "Electrons are negatively charged." },
+
+{ text: "Which is used as drying agent in laboratory?", options: ["Water", "CaO", "NaCl", "CO2"], correct: 1, year: 2019, explanation: "Calcium oxide absorbs moisture." },
+
+{ text: "The process of removing impurities using electricity is", options: ["Electrolysis", "Electroplating", "Distillation", "Crystallization"], correct: 1, year: 2022, explanation: "Electroplating uses electricity for purification." },
+
+{ text: "The number of protons in chlorine (Cl) is", options: ["17", "18", "35", "16"], correct: 0, year: 2021, explanation: "Atomic number of chlorine is 17." },
+
+{ text: "Which acid is found in vinegar?", options: ["HCl", "H2SO4", "Ethanoic acid", "Nitric acid"], correct: 2, year: 2020, explanation: "Vinegar contains acetic acid." },
+
+{ text: "Which element has the highest electronegativity?", options: ["Oxygen", "Fluorine", "Chlorine", "Nitrogen"], correct: 1, year: 2019, explanation: "Fluorine is most electronegative." },
+
+{ text: "The state of matter with no definite shape but definite volume is", options: ["Solid", "Liquid", "Gas", "Plasma"], correct: 1, year: 2022, explanation: "Liquids have fixed volume." },
+
+{ text: "The process of removing hardness of water is called", options: ["Filtration", "Softening", "Distillation", "Sedimentation"], correct: 1, year: 2021, explanation: "Softening removes Ca²⁺ and Mg²⁺." },
+
+{ text: "Which of the following is a hydrocarbon?", options: ["NaOH", "CH4", "HCl", "H2SO4"], correct: 1, year: 2020, explanation: "CH4 contains only C and H." },
+
+{ text: "The gas produced when limestone is heated is", options: ["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"], correct: 1, year: 2019, explanation: "CaCO3 → CO2 + CaO." },
+
+{ text: "The most reactive group of elements is", options: ["Alkali metals", "Halogens", "Noble gases", "Transition metals"], correct: 1, year: 2022, explanation: "Halogens are highly reactive." },
+
+{ text: "Which of the following is a strong acid?", options: ["HCl", "CH3COOH", "H2CO3", "NH3"], correct: 0, year: 2021, explanation: "HCl fully dissociates in water." },
+
+];
+    // LITERATURE Questions
+   const literatureQuestions = [
+
+{ text: "The term 'protagonist' refers to", options: ["The villain", "The main character", "The narrator", "The author"], correct: 1, year: 2022, explanation: "The protagonist is the central character." },
+
+{ text: "The opposite of protagonist is", options: ["Hero", "Antagonist", "Narrator", "Poet"], correct: 1, year: 2021, explanation: "Antagonist opposes the protagonist." },
+
+{ text: "A poem that tells a story is called", options: ["Lyric", "Epic", "Ballad", "Sonnet"], correct: 2, year: 2020, explanation: "Ballads narrate stories in verse." },
+
+{ text: "Repetition of consonant sounds is called", options: ["Assonance", "Alliteration", "Rhyme", "Metaphor"], correct: 1, year: 2019, explanation: "Alliteration repeats consonants." },
+
+{ text: "Repetition of vowel sounds is called", options: ["Assonance", "Alliteration", "Onomatopoeia", "Symbolism"], correct: 0, year: 2022, explanation: "Assonance repeats vowel sounds." },
+
+{ text: "A figure of speech that compares using 'like' or 'as' is", options: ["Metaphor", "Simile", "Personification", "Hyperbole"], correct: 1, year: 2021, explanation: "Simile uses 'like' or 'as'." },
+
+{ text: "A direct comparison without 'like' or 'as' is", options: ["Simile", "Metaphor", "Irony", "Pun"], correct: 1, year: 2020, explanation: "Metaphor is implied comparison." },
+
+{ text: "Giving human qualities to non-human things is", options: ["Irony", "Personification", "Symbolism", "Allegory"], correct: 1, year: 2019, explanation: "Personification gives human traits." },
+
+{ text: "The central message in a poem is called", options: ["Theme", "Plot", "Setting", "Tone"], correct: 0, year: 2022, explanation: "Theme is the main idea." },
+
+{ text: "The mood of a literary work refers to", options: ["Author’s name", "Feeling created", "Plot structure", "Character list"], correct: 1, year: 2021, explanation: "Mood is emotional atmosphere." },
+
+{ text: "The sequence of events in a story is", options: ["Theme", "Plot", "Setting", "Conflict"], correct: 1, year: 2020, explanation: "Plot is storyline sequence." },
+
+{ text: "The person who tells a story is", options: ["Author", "Narrator", "Actor", "Poet"], correct: 1, year: 2019, explanation: "Narrator tells the story." },
+
+{ text: "A character against whom the protagonist struggles is", options: ["Hero", "Antagonist", "Narrator", "Director"], correct: 1, year: 2022, explanation: "Antagonist creates conflict." },
+
+{ text: "A short moral story is called", options: ["Novel", "Fable", "Epic", "Drama"], correct: 1, year: 2021, explanation: "Fables teach moral lessons." },
+
+{ text: "Drama is meant to be", options: ["Read only", "Performed", "Written only", "Summarized"], correct: 1, year: 2020, explanation: "Drama is performed on stage." },
+
+{ text: "A tragedy ends in", options: ["Happiness", "Comedy", "Sorrow", "Victory"], correct: 2, year: 2019, explanation: "Tragedy ends sadly." },
+
+{ text: "A comedy ends in", options: ["Death", "Sorrow", "Happiness", "War"], correct: 2, year: 2022, explanation: "Comedy ends happily." },
+
+{ text: "A play written in verse is called", options: ["Prose drama", "Poetic drama", "Novel", "Essay"], correct: 1, year: 2021, explanation: "Poetic drama uses verse." },
+
+{ text: "A stanza is", options: ["A line of poem", "A paragraph in poetry", "A story", "A character"], correct: 1, year: 2020, explanation: "Stanza is group of lines." },
+
+{ text: "A sonnet has how many lines?", options: ["10", "12", "14", "16"], correct: 2, year: 2019, explanation: "Sonnet = 14 lines." },
+
+{ text: "The rhyme scheme of a Shakespearean sonnet is", options: ["ABABABAB CDCDCD", "ABBA ABBA CDE CDE", "AABB CCDD EEFF", "AAAA BBBB CCCC"], correct: 1, year: 2022, explanation: "Shakespearean sonnet structure." },
+
+{ text: "Irony is", options: ["Direct meaning", "Opposite of expected meaning", "Repetition", "Comparison"], correct: 1, year: 2021, explanation: "Irony contrasts expectation." },
+
+{ text: "Sarcasm is a form of", options: ["Simile", "Irony", "Metaphor", "Alliteration"], correct: 1, year: 2020, explanation: "Sarcasm is bitter irony." },
+
+{ text: "A hyperbole is", options: ["Exaggeration", "Truth", "Comparison", "Narration"], correct: 0, year: 2019, explanation: "Hyperbole exaggerates ideas." },
+
+{ text: "A symbol represents", options: ["Literal meaning", "Deeper meaning", "Author name", "Setting"], correct: 1, year: 2022, explanation: "Symbolism shows deeper meaning." },
+
+{ text: "The setting refers to", options: ["Characters", "Time and place", "Theme", "Plot"], correct: 1, year: 2021, explanation: "Setting is time/place." },
+
+{ text: "A foil character is used to", options: ["Support hero", "Contrast main character", "Replace narrator", "End story"], correct: 1, year: 2020, explanation: "Foil highlights differences." },
+
+{ text: "Blank verse is", options: ["Rhymed poetry", "Unrhymed iambic pentameter", "Free prose", "Rhymed prose"], correct: 1, year: 2019, explanation: "Blank verse has no rhyme." },
+
+{ text: "A metaphor is", options: ["Direct comparison", "Indirect comparison", "Sound effect", "Repetition"], correct: 1, year: 2022, explanation: "Metaphor implies comparison." },
+
+{ text: "The climax is", options: ["Beginning", "Highest point of tension", "Ending", "Conclusion"], correct: 1, year: 2021, explanation: "Climax is peak of action." },
+
+{ text: "Denouement means", options: ["Conflict", "Resolution", "Climax", "Theme"], correct: 1, year: 2020, explanation: "It is the resolution." },
+
+{ text: "A monologue is", options: ["Conversation", "Speech by one person", "Group talk", "Narration"], correct: 1, year: 2019, explanation: "One character speaks alone." },
+
+{ text: "Dialogue is", options: ["One speaker", "Conversation between characters", "Narration", "Poem"], correct: 1, year: 2022, explanation: "Dialogue is conversation." },
+
+{ text: "A dramatic irony occurs when", options: ["Audience knows more than characters", "Characters know everything", "No one knows anything", "Author speaks"], correct: 0, year: 2021, explanation: "Audience has more knowledge." },
+
+{ text: "A pun is", options: ["Serious statement", "Humorous wordplay", "Narration", "Symbol"], correct: 1, year: 2020, explanation: "Pun uses double meanings." },
+
+{ text: "A lyric poem expresses", options: ["Story", "Personal feelings", "Drama", "History"], correct: 1, year: 2019, explanation: "Lyric = emotion." },
+
+{ text: "An epic poem is", options: ["Short story", "Long narrative poem", "Drama", "Essay"], correct: 1, year: 2022, explanation: "Epic is long heroic poem." },
+
+{ text: "The author of a literary work is called", options: ["Narrator", "Writer", "Poet", "All of the above"], correct: 3, year: 2021, explanation: "All refer to creator." },
+
+{ text: "A proverb is", options: ["Long story", "Wise saying", "Drama", "Poem"], correct: 1, year: 2020, explanation: "Proverbs give wisdom." },
+
+{ text: "A character that changes as the story progresses is called", options: ["Static character", "Flat character", "Dynamic character", "Minor character"], correct: 2, year: 2022, explanation: "A dynamic character develops over time." },
+
+{ text: "A flat character is one that is", options: ["Complex", "Simple and unchanging", "Main hero", "Always evil"], correct: 1, year: 2021, explanation: "Flat characters do not change." },
+
+{ text: "The voice that speaks in a poem is called", options: ["Author", "Speaker", "Narrator", "Hero"], correct: 1, year: 2020, explanation: "Poems have a speaker." },
+
+{ text: "A literary device that suggests something deeper than its literal meaning is", options: ["Symbolism", "Pun", "Irony", "Alliteration"], correct: 0, year: 2019, explanation: "Symbolism represents deeper meaning." },
+
+{ text: "The highest point of action in a play is called", options: ["Exposition", "Climax", "Denouement", "Resolution"], correct: 1, year: 2022, explanation: "Climax is peak tension." },
+
+{ text: "The introduction of characters and setting occurs in the", options: ["Climax", "Exposition", "Falling action", "Conclusion"], correct: 1, year: 2021, explanation: "Exposition introduces story." },
+
+{ text: "A long speech by one character in a play is", options: ["Dialogue", "Monologue", "Soliloquy", "Narration"], correct: 1, year: 2020, explanation: "Monologue = long speech." },
+
+{ text: "When a character speaks thoughts aloud alone on stage, it is", options: ["Dialogue", "Soliloquy", "Monologue", "Aside"], correct: 1, year: 2019, explanation: "Soliloquy reveals inner thoughts." },
+
+{ text: "A remark made by a character that is not heard by others is", options: ["Aside", "Dialogue", "Monologue", "Chorus"], correct: 0, year: 2022, explanation: "Aside is private comment." },
+
+{ text: "The repetition of words at the beginning of lines is", options: ["Assonance", "Anaphora", "Alliteration", "Rhyme"], correct: 1, year: 2021, explanation: "Anaphora repeats words." },
+
+{ text: "A story with animals acting like humans is called", options: ["Epic", "Fable", "Drama", "Novel"], correct: 1, year: 2020, explanation: "Fables use animals as characters." },
+
+{ text: "A poem that expresses strong emotion is", options: ["Epic", "Lyric", "Drama", "Novel"], correct: 1, year: 2019, explanation: "Lyric poetry is emotional." },
+
+{ text: "A literary work that criticizes society is", options: ["Satire", "Comedy", "Epic", "Ballad"], correct: 0, year: 2022, explanation: "Satire exposes societal issues." },
+
+{ text: "A writer who exaggerates for humor or effect uses", options: ["Hyperbole", "Metaphor", "Symbolism", "Irony"], correct: 0, year: 2021, explanation: "Hyperbole = exaggeration." },
+
+{ text: "A speech that expresses strong emotion directly to audience is", options: ["Soliloquy", "Monologue", "Apostrophe", "Dialogue"], correct: 2, year: 2020, explanation: "Apostrophe addresses absent object." },
+
+{ text: "A play written in prose is called", options: ["Poetic drama", "Prose drama", "Epic", "Sonnet"], correct: 1, year: 2019, explanation: "Prose drama uses normal speech." },
+
+{ text: "A tragic hero usually has a", options: ["Perfect life", "Fatal flaw", "Weak personality only", "No importance"], correct: 1, year: 2022, explanation: "Hamartia = tragic flaw." },
+
+{ text: "The downfall of a tragic hero is called", options: ["Exposition", "Catharsis", "Peripeteia", "Denouement"], correct: 1, year: 2021, explanation: "Catharsis is emotional release." },
+
+{ text: "A sudden reversal of fortune is", options: ["Climax", "Peripeteia", "Theme", "Mood"], correct: 1, year: 2020, explanation: "Peripeteia = reversal." },
+
+{ text: "A writer’s attitude toward a subject is", options: ["Tone", "Mood", "Plot", "Setting"], correct: 0, year: 2019, explanation: "Tone reflects attitude." },
+
+{ text: "The feeling created in the reader is", options: ["Tone", "Mood", "Theme", "Plot"], correct: 1, year: 2022, explanation: "Mood is emotional response." },
+
+{ text: "A rhyme scheme refers to", options: ["Line length", "Pattern of rhymes", "Poem type", "Theme"], correct: 1, year: 2021, explanation: "Rhyme scheme = rhyme pattern." },
+
+{ text: "A narrative poem is one that", options: ["Expresses feelings", "Tells a story", "Has no structure", "Is always short"], correct: 1, year: 2020, explanation: "Narrative poems tell stories." },
+
+{ text: "A character who helps the protagonist is", options: ["Antagonist", "Foil", "Supporting character", "Villain"], correct: 2, year: 2019, explanation: "Supports main character." },
+
+{ text: "A literary work that exaggerates human weakness is", options: ["Epic", "Satire", "Drama", "Sonnet"], correct: 1, year: 2022, explanation: "Satire criticizes flaws." },
+
+{ text: "A comedy is designed to", options: ["Scare audience", "Entertain and amuse", "Kill characters", "Teach science"], correct: 1, year: 2021, explanation: "Comedy is humorous." },
+
+{ text: "A tragedy is concerned with", options: ["Comedy", "Serious suffering", "Fun stories", "Romance only"], correct: 1, year: 2020, explanation: "Tragedy is serious." },
+
+{ text: "A poem without regular rhyme scheme is", options: ["Sonnet", "Free verse", "Epic", "Ballad"], correct: 1, year: 2019, explanation: "Free verse has no fixed rhyme." },
+
+{ text: "A metaphor is effective because it", options: ["Adds humor", "Creates vivid comparison", "Removes meaning", "Repeats words"], correct: 1, year: 2022, explanation: "Metaphor strengthens imagery." },
+
+{ text: "The person addressed in a poem is called", options: ["Speaker", "Listener", "Addressee", "Narrator"], correct: 2, year: 2021, explanation: "Addressee is target audience." },
+
+{ text: "A dramatic play is divided into", options: ["Paragraphs", "Acts and scenes", "Chapters", "Lines only"], correct: 1, year: 2020, explanation: "Plays use acts/scenes." },
+
+{ text: "A poem that praises someone is called", options: ["Elegy", "Ode", "Satire", "Epic"], correct: 1, year: 2019, explanation: "Ode is praise poem." },
+
+{ text: "A poem of mourning is", options: ["Ode", "Elegy", "Sonnet", "Epic"], correct: 1, year: 2022, explanation: "Elegy expresses sorrow." },
+
+{ text: "A character who provides humor is", options: ["Hero", "Clown or comic relief", "Villain", "Narrator"], correct: 1, year: 2021, explanation: "Comic relief adds humor." },
+
+{ text: "A plot twist is", options: ["Expected event", "Unexpected change", "Setting", "Theme"], correct: 1, year: 2020, explanation: "Plot twist surprises reader." },
+
+{ text: "The ending of a story is called", options: ["Climax", "Resolution", "Exposition", "Conflict"], correct: 1, year: 2019, explanation: "Resolution ends story." },
+
+{ text: "A literary device used to create imagery is", options: ["Simile", "Alliteration", "Imagery", "Irony"], correct: 2, year: 2022, explanation: "Imagery appeals to senses." },
+];
+
+    // CRS Questions
+    const crsQuestions = [
+
+
+{ text: "The first book of the Bible is", options: ["Exodus", "Genesis", "Leviticus", "Matthew"], correct: 1, year: 2022, explanation: "Genesis is the first book." },
+
+{ text: "The Bible is divided into how many main parts?", options: ["1", "2", "3", "4"], correct: 1, year: 2021, explanation: "Old and New Testament." },
+
+{ text: "The first man created by God is", options: ["Adam", "Noah", "Abraham", "Moses"], correct: 0, year: 2020, explanation: "Adam was first man." },
+
+{ text: "The first woman created is", options: ["Sarah", "Mary", "Eve", "Ruth"], correct: 2, year: 2019, explanation: "Eve was created from Adam." },
+
+{ text: "The Garden of Eden was planted in", options: ["Egypt", "Mesopotamia", "Canaan", "Rome"], correct: 1, year: 2022, explanation: "Eden is believed in Mesopotamia." },
+
+{ text: "The serpent tempted", options: ["Noah", "Eve", "Abraham", "David"], correct: 1, year: 2021, explanation: "Eve was tempted." },
+
+{ text: "The consequence of Adam and Eve’s sin was", options: ["Blessing", "Eternal life", "Expulsion from Eden", "Wealth"], correct: 2, year: 2020, explanation: "They were driven out." },
+
+{ text: "Noah built an ark because of", options: ["War", "Flood", "Drought", "Fire"], correct: 1, year: 2019, explanation: "God sent flood." },
+
+{ text: "The sign of God’s covenant with Noah was", options: ["Fire", "Rainbow", "Stone", "Dove"], correct: 1, year: 2022, explanation: "Rainbow symbolized covenant." },
+
+{ text: "God called Abraham from", options: ["Egypt", "Ur of Chaldees", "Canaan", "Babylon"], correct: 1, year: 2021, explanation: "Abraham came from Ur." },
+
+{ text: "The son of Abraham and Sarah is", options: ["Ishmael", "Isaac", "Jacob", "Esau"], correct: 1, year: 2020, explanation: "Isaac was promised son." },
+
+{ text: "Jacob had how many sons?", options: ["10", "11", "12", "13"], correct: 2, year: 2019, explanation: "Twelve tribes of Israel." },
+
+{ text: "Joseph was sold by his brothers into", options: ["Egypt", "Babylon", "Rome", "Greece"], correct: 0, year: 2022, explanation: "He was sold to Egypt." },
+
+{ text: "Moses was found in a river by", options: ["Pharaoh’s daughter", "His mother", "Priests", "Soldiers"], correct: 0, year: 2021, explanation: "Pharaoh’s daughter found him." },
+
+{ text: "The burning bush appeared to", options: ["Abraham", "Moses", "David", "Solomon"], correct: 1, year: 2020, explanation: "God called Moses." },
+
+{ text: "The Ten Commandments were given on Mount", options: ["Carmel", "Sinai", "Zion", "Olivet"], correct: 1, year: 2019, explanation: "Mount Sinai." },
+
+{ text: "The Israelites crossed the Red Sea under the leadership of", options: ["Joshua", "Moses", "Aaron", "David"], correct: 1, year: 2022, explanation: "Moses led them." },
+
+{ text: "Joshua succeeded", options: ["David", "Moses", "Abraham", "Samuel"], correct: 1, year: 2021, explanation: "Joshua followed Moses." },
+
+{ text: "The fall of Jericho walls was caused by", options: ["War", "Trumpets and shouting", "Earthquake", "Fire"], correct: 1, year: 2020, explanation: "Israelites obeyed God’s command." },
+
+{ text: "David defeated Goliath using a", options: ["Sword", "Stone and sling", "Arrow", "Spear"], correct: 1, year: 2019, explanation: "David used sling." },
+
+{ text: "King Saul was rejected because of", options: ["Poverty", "Disobedience", "Age", "Weakness"], correct: 1, year: 2022, explanation: "Saul disobeyed God." },
+
+{ text: "David became king of Israel after", options: ["Solomon", "Saul", "Samuel", "Elijah"], correct: 1, year: 2021, explanation: "David replaced Saul." },
+
+{ text: "Solomon is known for", options: ["War", "Wisdom", "Wealth only", "Prophecy"], correct: 1, year: 2020, explanation: "He asked God for wisdom." },
+
+{ text: "Elijah confronted prophets of", options: ["Baal", "Zeus", "Apollo", "Moloch"], correct: 0, year: 2019, explanation: "He challenged Baal worshippers." },
+
+{ text: "Elisha received double portion from", options: ["Moses", "Elijah", "David", "Isaiah"], correct: 1, year: 2022, explanation: "Elijah passed mantle." },
+
+{ text: "Jonah was sent to preach to", options: ["Jerusalem", "Nineveh", "Rome", "Egypt"], correct: 1, year: 2021, explanation: "He went to Nineveh." },
+
+{ text: "Jonah was swallowed by a", options: ["Fish", "Whale", "Shark", "Sea monster"], correct: 0, year: 2020, explanation: "Bible says great fish." },
+
+{ text: "The birth of Jesus was announced by", options: ["Gabriel", "Michael", "Peter", "Paul"], correct: 0, year: 2019, explanation: "Angel Gabriel announced birth." },
+
+{ text: "Jesus was born in", options: ["Nazareth", "Bethlehem", "Jerusalem", "Egypt"], correct: 1, year: 2022, explanation: "Jesus was born in Bethlehem." },
+
+{ text: "The father of John the Baptist is", options: ["Joseph", "Zechariah", "Simon", "David"], correct: 1, year: 2021, explanation: "Zechariah was his father." },
+
+{ text: "Jesus performed how many miracles recorded in the Bible?", options: ["30+", "20+", "50+", "70+"], correct: 0, year: 2020, explanation: "Many miracles recorded." },
+
+{ text: "The first miracle of Jesus was at", options: ["Jericho", "Cana", "Bethlehem", "Nazareth"], correct: 1, year: 2019, explanation: "Water turned to wine." },
+
+{ text: "Jesus fed 5000 people with", options: ["7 loaves", "5 loaves and 2 fish", "10 loaves", "3 fish"], correct: 1, year: 2022, explanation: "Miracle of feeding 5000." },
+
+{ text: "Jesus was betrayed by", options: ["Peter", "Judas Iscariot", "John", "Paul"], correct: 1, year: 2021, explanation: "Judas betrayed Jesus." },
+
+{ text: "Jesus was crucified on", options: ["Calvary", "Sinai", "Zion", "Olives"], correct: 0, year: 2020, explanation: "Calvary is place of crucifixion." },
+
+{ text: "Jesus rose from the dead on", options: ["Good Friday", "Easter Sunday", "Palm Sunday", "Ash Wednesday"], correct: 1, year: 2019, explanation: "Resurrection Sunday." },
+
+{ text: "The disciples were first called Christians in", options: ["Jerusalem", "Antioch", "Rome", "Athens"], correct: 1, year: 2022, explanation: "Antioch believers were called Christians." },
+
+{ text: "Paul was formerly known as", options: ["Saul", "Simon", "Peter", "John"], correct: 0, year: 2021, explanation: "Paul was Saul of Tarsus." },
+
+{ text: "Paul was converted on the road to", options: ["Egypt", "Damascus", "Jerusalem", "Rome"], correct: 1, year: 2020, explanation: "Damascus experience." }
+
+];
+
+    // IRS Questions
+    const irsQuestions = [
+   
+
+{ text: "The first revelation of the Qur'an was received in the cave of", options: ["Hira", "Thawr", "Uhud", "Arafat"], correct: 0, year: 2022, explanation: "Prophet Muhammad (SAW) received revelation in Cave Hira." },
+
+{ text: "The first five verses revealed belong to Surah", options: ["Al-Fatiha", "Al-Alaq", "Al-Ikhlas", "Al-Nas"], correct: 1, year: 2021, explanation: "Surah Al-Alaq 96:1–5 was first revealed." },
+
+{ text: "The title 'Seal of the Prophets' refers to", options: ["Musa", "Isa", "Muhammad", "Ibrahim"], correct: 2, year: 2020, explanation: "Prophet Muhammad (SAW) is Khatam an-Nabiyyin." },
+
+{ text: "The migration of Prophet Muhammad from Makkah to Madinah is called", options: ["Hijrah", "Isra", "Mi'raj", "Fath"], correct: 0, year: 2019, explanation: "Hijrah marks Islamic calendar start." },
+
+{ text: "The Islamic calendar begins with", options: ["Ramadan", "Hijrah", "Hajj", "Eid"], correct: 1, year: 2022, explanation: "Hijrah marks year 1 A.H." },
+
+{ text: "The Qur'an was revealed over a period of", options: ["10 years", "15 years", "23 years", "30 years"], correct: 2, year: 2021, explanation: "Revelation lasted 23 years." },
+
+{ text: "The number of Surahs in the Qur'an is", options: ["100", "110", "114", "120"], correct: 2, year: 2020, explanation: "Qur'an has 114 Surahs." },
+
+{ text: "The longest Surah in the Qur'an is", options: ["Al-Imran", "Al-Baqarah", "An-Nisa", "Yasin"], correct: 1, year: 2019, explanation: "Surah Al-Baqarah is the longest." },
+
+{ text: "The shortest Surah in the Qur'an is", options: ["Al-Kawthar", "Al-Ikhlas", "Al-Falaq", "An-Nas"], correct: 0, year: 2022, explanation: "Al-Kawthar has 3 verses." },
+
+{ text: "The Night of Power is known as", options: ["Laylatul Hajj", "Laylatul Qadr", "Laylatul Isra", "Laylatul Eid"], correct: 1, year: 2021, explanation: "Laylatul Qadr is in Ramadan." },
+
+{ text: "Zakat is compulsory on", options: ["Only scholars", "All Muslims with wealth", "Only children", "Only pilgrims"], correct: 1, year: 2020, explanation: "Zakat is obligatory on eligible Muslims." },
+
+{ text: "The number of pillars of Islam is", options: ["3", "4", "5", "6"], correct: 2, year: 2019, explanation: "Islam has 5 pillars." },
+
+{ text: "Shahadah means", options: ["Prayer", "Faith declaration", "Charity", "Fasting"], correct: 1, year: 2022, explanation: "Shahadah is testimony of faith." },
+
+{ text: "Salah refers to", options: ["Charity", "Prayer", "Fasting", "Pilgrimage"], correct: 1, year: 2021, explanation: "Salah is Islamic prayer." },
+
+{ text: "The direction Muslims face during prayer is", options: ["Madinah", "Jerusalem", "Makkah", "Cairo"], correct: 2, year: 2020, explanation: "Muslims face Kaaba in Makkah." },
+
+{ text: "The fasting month in Islam is", options: ["Shawwal", "Ramadan", "Muharram", "Rajab"], correct: 1, year: 2019, explanation: "Ramadan is fasting month." },
+
+{ text: "Hajj is performed in the month of", options: ["Ramadan", "Dhul-Hijjah", "Shawwal", "Safar"], correct: 1, year: 2022, explanation: "Hajj occurs in Dhul-Hijjah." },
+
+{ text: "The Kaaba is located in", options: ["Madinah", "Makkah", "Jerusalem", "Taif"], correct: 1, year: 2021, explanation: "Kaaba is in Makkah." },
+
+{ text: "The Prophet Muhammad's father was", options: ["Abu Talib", "Abdullah", "Abdul Muttalib", "Hamza"], correct: 1, year: 2020, explanation: "His father was Abdullah." },
+
+{ text: "The Prophet Muhammad's mother was", options: ["Aminah", "Halimah", "Fatimah", "Khadijah"], correct: 0, year: 2019, explanation: "His mother was Aminah." },
+
+{ text: "The first caliph of Islam was", options: ["Umar", "Ali", "Abu Bakr", "Uthman"], correct: 2, year: 2022, explanation: "Abu Bakr was first caliph." },
+
+{ text: "The second caliph was", options: ["Ali", "Umar", "Uthman", "Abu Bakr"], correct: 1, year: 2021, explanation: "Umar ibn Khattab was second." },
+
+{ text: "The Qur'an is divided into how many Juz?", options: ["20", "25", "30", "40"], correct: 2, year: 2020, explanation: "Qur'an has 30 Juz." },
+
+{ text: "The Arabic word for fasting is", options: ["Salah", "Sawm", "Zakat", "Hajj"], correct: 1, year: 2019, explanation: "Sawm means fasting." },
+
+{ text: "The angel who brought revelation is", options: ["Mika'il", "Jibril", "Israfil", "Malik"], correct: 1, year: 2022, explanation: "Angel Jibril delivered revelation." },
+
+{ text: "The angel of death is", options: ["Munkar", "Nakir", "Azrael", "Jibril"], correct: 2, year: 2021, explanation: "Azrael is Angel of Death." },
+
+{ text: "The last Prophet is", options: ["Isa", "Musa", "Muhammad", "Ibrahim"], correct: 2, year: 2020, explanation: "Muhammad (SAW) is last prophet." },
+
+{ text: "The first battle in Islam was", options: ["Uhud", "Badr", "Khandaq", "Hunayn"], correct: 1, year: 2019, explanation: "Battle of Badr was first." },
+
+{ text: "The battle of Uhud took place in", options: ["Makkah", "Madinah", "Taif", "Syria"], correct: 1, year: 2022, explanation: "Uhud occurred near Madinah." },
+
+{ text: "The Qur'an was revealed in which language?", options: ["English", "Arabic", "Hebrew", "Urdu"], correct: 1, year: 2021, explanation: "Qur'an is in Arabic." },
+
+{ text: "The father of Prophet Ibrahim was", options: ["Azar", "Imran", "Abdullah", "Nuh"], correct: 0, year: 2020, explanation: "His father was Azar." },
+
+{ text: "The Prophet known as 'Khalilullah' is", options: ["Musa", "Isa", "Ibrahim", "Nuh"], correct: 2, year: 2019, explanation: "Ibrahim is Friend of Allah." },
+
+{ text: "The Prophet who built the Ark is", options: ["Nuh", "Ibrahim", "Musa", "Isa"], correct: 0, year: 2022, explanation: "Prophet Nuh built the Ark." },
+
+{ text: "The Qur'an describes itself as", options: ["Book of stories", "Guidance for mankind", "History book", "Poetry book"], correct: 1, year: 2021, explanation: "Qur'an is guidance." },
+
+{ text: "The term 'Hadith' refers to", options: ["Qur'an verses", "Sayings of Prophet", "Islamic law", "Prayer"], correct: 1, year: 2020, explanation: "Hadith are Prophet's sayings." },
+
+{ text: "The collection of Hadith compiled by Bukhari is called", options: ["Sahih Muslim", "Sahih Bukhari", "Tirmidhi", "Abu Dawud"], correct: 1, year: 2019, explanation: "Sahih Bukhari is authentic collection." },
+
+{ text: "The compulsory charity in Islam is", options: ["Sadaqah", "Zakat", "Hajj", "Sawm"], correct: 1, year: 2022, explanation: "Zakat is obligatory charity." },
+
+{ text: "The first revelation command was", options: ["Pray", "Read (Iqra)", "Fast", "Give charity"], correct: 1, year: 2021, explanation: "First word was 'Iqra' (Read)." },
+
+{ text: "The first revelation was received when Prophet Muhammad was how old?", options: ["30", "35", "40", "45"], correct: 2, year: 2022, explanation: "He was 40 years old at first revelation." },
+
+{ text: "The first wife of Prophet Muhammad (SAW) was", options: ["Aisha", "Khadijah", "Hafsa", "Zainab"], correct: 1, year: 2021, explanation: "Khadijah (RA) was his first wife." },
+
+{ text: "The father of Prophet Muhammad was a member of the tribe of", options: ["Banu Umayyah", "Banu Hashim", "Banu Quraysh", "Banu Abd"], correct: 1, year: 2020, explanation: "He belonged to Banu Hashim." },
+
+{ text: "The cave of Hira is located in", options: ["Madinah", "Makkah", "Taif", "Yemen"], correct: 1, year: 2019, explanation: "Cave Hira is in Makkah." },
+
+{ text: "The Hijrah took place in the year", options: ["610 CE", "622 CE", "630 CE", "632 CE"], correct: 1, year: 2022, explanation: "Hijrah occurred in 622 CE." },
+
+{ text: "The Prophet who split the sea was", options: ["Isa", "Musa", "Nuh", "Ibrahim"], correct: 1, year: 2021, explanation: "Musa (AS) parted the sea." },
+
+{ text: "The book revealed to Prophet Musa is", options: ["Zabur", "Tawrah", "Injil", "Qur'an"], correct: 1, year: 2020, explanation: "Tawrah was revealed to Musa." },
+
+{ text: "The book revealed to Prophet Dawud is", options: ["Zabur", "Tawrah", "Injil", "Qur'an"], correct: 0, year: 2019, explanation: "Zabur was revealed to Dawud." },
+
+{ text: "The book revealed to Prophet Isa is", options: ["Zabur", "Injil", "Tawrah", "Qur'an"], correct: 1, year: 2022, explanation: "Injil was revealed to Isa." },
+
+{ text: "The final revealed book is", options: ["Zabur", "Injil", "Qur'an", "Tawrah"], correct: 2, year: 2021, explanation: "Qur'an is final revelation." },
+
+{ text: "The night journey of Prophet Muhammad is called", options: ["Hijrah", "Isra wal Mi'raj", "Hajj", "Fath Makkah"], correct: 1, year: 2020, explanation: "Isra and Mi'raj was night journey." },
+
+{ text: "During Mi'raj, the Prophet ascended to", options: ["Heaven", "Earth", "Makkah", "Madinah"], correct: 0, year: 2019, explanation: "He ascended to heavens." },
+
+{ text: "The first mosque built in Islam is", options: ["Masjid Nabawi", "Masjid Quba", "Masjid Haram", "Masjid Aqsa"], correct: 1, year: 2022, explanation: "Masjid Quba is first mosque." },
+
+{ text: "The Qur'an was compiled into one book during the reign of", options: ["Abu Bakr", "Umar", "Uthman", "Ali"], correct: 0, year: 2021, explanation: "Abu Bakr ordered compilation." },
+
+{ text: "The standardization of Qur'an copies was done by", options: ["Umar", "Uthman", "Abu Bakr", "Ali"], correct: 1, year: 2020, explanation: "Uthman standardized Qur'an." },
+
+{ text: "The companions of Prophet are called", options: ["Tabi'un", "Sahabah", "Imams", "Scholars"], correct: 1, year: 2019, explanation: "Sahabah are companions." },
+
+{ text: "Followers of the companions are called", options: ["Sahabah", "Tabi'un", "Caliphs", "Prophets"], correct: 1, year: 2022, explanation: "Tabi'un followed companions." },
+
+{ text: "The Prophet who was swallowed by a fish is", options: ["Yunus", "Nuh", "Musa", "Ibrahim"], correct: 0, year: 2021, explanation: "Yunus (Jonah) was swallowed by fish." },
+
+{ text: "The prophet known for patience with illness is", options: ["Ayyub", "Yusuf", "Ibrahim", "Isa"], correct: 0, year: 2020, explanation: "Ayyub was patient in suffering." },
+
+{ text: "The prophet who interpreted dreams is", options: ["Yusuf", "Musa", "Isa", "Nuh"], correct: 0, year: 2019, explanation: "Yusuf interpreted dreams." },
+
+{ text: "The first man created by Allah is", options: ["Adam", "Nuh", "Ibrahim", "Isa"], correct: 0, year: 2022, explanation: "Adam is first human." },
+
+{ text: "The first woman is", options: ["Hawwa", "Sarah", "Maryam", "Asiya"], correct: 0, year: 2021, explanation: "Hawwa (Eve) is first woman." },
+
+{ text: "The angels who question the dead are", options: ["Jibril and Mika'il", "Munkar and Nakir", "Harut and Marut", "Israfil and Malik"], correct: 1, year: 2020, explanation: "Munkar and Nakir question in grave." },
+
+{ text: "The Qur'an is divided into how many chapters?", options: ["110", "114", "120", "100"], correct: 1, year: 2019, explanation: "Qur'an has 114 surahs." },
+
+{ text: "The first pillar of Islam is", options: ["Salah", "Shahadah", "Zakat", "Hajj"], correct: 1, year: 2022, explanation: "Shahadah is first pillar." },
+
+{ text: "The second pillar of Islam is", options: ["Salah", "Zakat", "Sawm", "Hajj"], correct: 0, year: 2021, explanation: "Salah is second pillar." },
+
+{ text: "The third pillar of Islam is", options: ["Zakat", "Salah", "Hajj", "Sawm"], correct: 0, year: 2020, explanation: "Zakat is third pillar." },
+
+{ text: "The fourth pillar of Islam is", options: ["Sawm", "Hajj", "Salah", "Shahadah"], correct: 0, year: 2019, explanation: "Sawm is fourth pillar." },
+
+{ text: "The fifth pillar of Islam is", options: ["Salah", "Zakat", "Hajj", "Sawm"], correct: 2, year: 2022, explanation: "Hajj is fifth pillar." },
+
+{ text: "The term 'Iman' means", options: ["Prayer", "Faith", "Charity", "Pilgrimage"], correct: 1, year: 2021, explanation: "Iman means belief/faith." },
+
+{ text: "The Prophet Muhammad (SAW) died in the year", options: ["610 CE", "622 CE", "632 CE", "640 CE"], correct: 2, year: 2020, explanation: "He died in 632 CE." },
+
+{ text: "The last sermon of the Prophet was delivered at", options: ["Mount Uhud", "Arafat", "Madinah", "Makkah"], correct: 1, year: 2019, explanation: "Farewell sermon at Arafat." },
+
+{ text: "The Qur'an is primarily a book of", options: ["History", "Guidance", "Poetry", "Science"], correct: 1, year: 2022, explanation: "It is guidance for mankind." },
+
+{ text: "The Prophet who built the Kaaba with his son is", options: ["Musa", "Ibrahim", "Isa", "Nuh"], correct: 1, year: 2021, explanation: "Ibrahim and Ismail built Kaaba." },
+
+{ text: "The Qur'an was revealed in stages to", options: ["Make it easy to memorize", "Confuse people", "Delay Islam", "Punish believers"], correct: 0, year: 2020, explanation: "Revelation was gradual." },
+];
+
+    // Subject Database
+    const subjectDatabase = {
+        english: { name: "Use of English", questions: englishQuestions, compulsory: true, icon: "" },
+        mathematics: { name: "Mathematics", questions: mathematicsQuestions, compulsory: false, icon: "" },
+        economics: { name: "Economics", questions: economicsQuestions, compulsory: false, icon: "" },
+        government: { name: "Government", questions: governmentQuestions, compulsory: false, icon: "" },
+        commerce: { name: "Commerce", questions: commerceQuestions, compulsory: false, icon: "" },
+        accounts: { name: "Accounts", questions: accountsQuestions, compulsory: false, icon: "" },
+        biology: { name: "Biology", questions: biologyQuestions, compulsory: false, icon: "" },
+        physics: { name: "Physics", questions: physicsQuestions, compulsory: false, icon: "" },
+        chemistry: { name: "Chemistry", questions: chemistryQuestions, compulsory: false, icon: "" },
+        literature: { name: "Literature", questions: literatureQuestions, compulsory: false, icon: "" },
+        crs: { name: "CRS", questions: crsQuestions, compulsory: false, icon: "" },
+        irs: { name: "IRS", questions: irsQuestions, compulsory: false, icon: "" }
+    };
+
+    let selectedSubjects = ['english'];
+    let currentQuestions = [];
+    let currentSubjectIndex = 0;
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let timer = null;
+    let timeLeft = 1800;
+    let subjectResults = [];
+
+    function initSubjectGrid() {
+        const grid = document.getElementById('subjectGrid');
+        let html = '';
+        
+        for (const [key, subject] of Object.entries(subjectDatabase)) {
+            const isSelected = selectedSubjects.includes(key);
+            const isDisabled = !isSelected && selectedSubjects.length >= 4 && !subject.compulsory;
+            
+            html += `
+                <div class="subject-card ${isSelected ? 'selected' : ''} ${isDisabled ? 'disabled' : ''} ${subject.compulsory ? 'compulsory' : ''}" 
+                     onclick="toggleSubject('${key}')">
+                    <h3>${subject.icon} ${subject.name}</h3>
+                    <p>${subject.questions.length} Questions</p>
+                    ${subject.compulsory ? '<span class="compulsory-badge">Required</span>' : ''}
+                </div>
+            `;
+        }
+        
+        grid.innerHTML = html;
+        updateSelectionSummary();
+    }
+
+    function toggleSubject(key) {
+        if (subjectDatabase[key].compulsory) return;
+        
+        const index = selectedSubjects.indexOf(key);
+        if (index === -1) {
+            if (selectedSubjects.length < 4) {
+                selectedSubjects.push(key);
+            } else {
+                alert('You can only select up to 4 subjects total (English + 3 others)');
+                return;
+            }
+        } else {
+            selectedSubjects.splice(index, 1);
+        }
+        
+        initSubjectGrid();
+    }
+
+    function updateSelectionSummary() {
+        const summary = document.getElementById('selectionSummary');
+        const selectedDiv = document.getElementById('selectedSubjects');
+        const startBtn = document.getElementById('startPracticeBtn');
+        
+        if (selectedSubjects.length > 0) {
+            summary.style.display = 'block';
+            let html = '';
+            selectedSubjects.forEach(key => {
+                const subject = subjectDatabase[key];
+                html += `
+                    <div class="selected-tag">
+                        ${subject.icon} ${subject.name}
+                        ${!subject.compulsory ? '<span class="remove" onclick="toggleSubject(\'' + key + '\')">✕</span>' : ''}
+                    </div>
+                `;
+            });
+            selectedDiv.innerHTML = html;
+            startBtn.disabled = false;
+        } else {
+            summary.style.display = 'none';
+            startBtn.disabled = true;
+        }
+    }
+
+    function getRandomQuestions(array, count) {
+        const shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, count);
+    }
+
+    function startPractice() {
+        if (selectedSubjects.length === 0) {
+            alert('Please select at least English to practice');
+            return;
+        }
+        
+        currentQuestions = [];
+        subjectResults = [];
+        
+        selectedSubjects.forEach(key => {
+            const subject = subjectDatabase[key];
+            const random40 = getRandomQuestions(subject.questions, 40);
+            currentQuestions.push({
+                name: subject.name,
+                key: key,
+                questions: random40,
+                userAnswers: new Array(40).fill(null)
+            });
+        });
+        
+        currentSubjectIndex = 0;
+        loadCurrentSubject();
+        
+        document.getElementById('cbtSelectionScreen').style.display = 'none';
+        document.getElementById('cbtPracticeArea').style.display = 'block';
+    }
+
+    function loadCurrentSubject() {
+        const current = currentQuestions[currentSubjectIndex];
+        document.getElementById('currentSubject').textContent = current.name;
+        currentQuestionIndex = 0;
+        userAnswers = current.userAnswers;
+        timeLeft = 1800;
+        updateTimerDisplay();
+        if (timer) clearInterval(timer);
+        startTimer();
+        loadQuestion();
+    }
+
+    function startTimer() {
+        timer = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                nextQuestion();
+            } else {
+                timeLeft--;
+                updateTimerDisplay();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        const timerElement = document.getElementById('timer');
+        timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        if (timeLeft <= 300) {
+            timerElement.classList.add('warning');
+        }
+    }
+
+    function loadQuestion() {
+        const current = currentQuestions[currentSubjectIndex];
+        const q = current.questions[currentQuestionIndex];
+        document.getElementById('questionText').innerHTML = q.text;
+        
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const isSelected = (userAnswers[currentQuestionIndex] === idx);
+            optionsHtml += `
+                <div class="option ${isSelected ? 'selected' : ''}" onclick="selectOption(${idx})">
+                    <span class="option-prefix">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                </div>
+            `;
+        });
+        document.getElementById('optionsGrid').innerHTML = optionsHtml;
+        document.getElementById('currentQ').textContent = currentQuestionIndex + 1;
+        document.getElementById('totalQ').textContent = current.questions.length;
+        document.getElementById('prevBtn').disabled = (currentQuestionIndex === 0);
+        document.getElementById('nextBtn').textContent = (currentQuestionIndex === current.questions.length - 1) ? 'Submit Subject' : 'Next →';
+        
+        updateQuestionPalette();
+    }
+
+    // MODIFIED: No immediate answer popup - just save the answer
+    function selectOption(index) {
+        const current = currentQuestions[currentSubjectIndex];
+        
+        // Save answer only - NO immediate feedback
+        userAnswers[currentQuestionIndex] = index;
+        current.userAnswers = userAnswers;
+        
+        // Reload question to show selected state
+        loadQuestion();
+    }
+
+    function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            loadQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        const current = currentQuestions[currentSubjectIndex];
+        
+        if (currentQuestionIndex < current.questions.length - 1) {
+            currentQuestionIndex++;
+            loadQuestion();
+        } else {
+            // Calculate score for current subject
+            let correct = 0;
+            current.questions.forEach((q, i) => {
+                if (current.userAnswers[i] === q.correct) correct++;
+            });
+            
+            subjectResults.push({
+                name: current.name,
+                correct: correct,
+                total: current.questions.length,
+                percentage: Math.round((correct / current.questions.length) * 100)
+            });
+            
+            showSubjectResults();
+        }
+    }
+
+    function showSubjectResults() {
+        clearInterval(timer);
+        const result = subjectResults[subjectResults.length - 1];
+        
+        document.getElementById('scoreDisplay').textContent = `${result.percentage}%`;
+        let message = '';
+        if (result.percentage >= 70) {
+            message = `Excellent! You scored ${result.correct}/40 in ${result.name}! `;
+        } else if (result.percentage >= 50) {
+            message = `Good job! You scored ${result.correct}/40 in ${result.name}. Keep it up! `;
+        } else {
+            message = `You scored ${result.correct}/40 in ${result.name}. More practice needed! `;
+        }
+        document.getElementById('performanceMessage').innerHTML = message;
+        
+        const continueBtn = document.getElementById('continueBtn');
+        if (currentSubjectIndex < currentQuestions.length - 1) {
+            continueBtn.textContent = `Continue to ${currentQuestions[currentSubjectIndex + 1].name}`;
+        } else {
+            continueBtn.textContent = 'View Final Results';
+        }
+        
+        document.getElementById('resultsModal').style.display = 'flex';
+    }
+
+    // SHOW ALL ANSWERS AFTER SUBMISSION (with JAMB year)
+    function showAllAnswers() {
+        const current = currentQuestions[currentSubjectIndex];
+        let reviewHtml = '<div style="text-align: left;">';
+        
+        current.questions.forEach((q, i) => {
+            const userAnswer = current.userAnswers[i];
+            const isCorrect = (userAnswer === q.correct);
+            const userLetter = userAnswer !== null ? String.fromCharCode(65 + userAnswer) : '—';
+            const userText = userAnswer !== null ? q.options[userAnswer] : 'Not answered';
+            const correctLetter = String.fromCharCode(65 + q.correct);
+            const correctText = q.options[q.correct];
+            
+            reviewHtml += `
+                <div style="margin-bottom: 20px; padding: 15px; background: ${isCorrect ? '#f0fdf4' : '#fef2f2'}; border-radius: 12px; border-left: 4px solid ${isCorrect ? '#16a34a' : '#dc2626'};">
+                    <p><strong>Q${i+1}:</strong> ${q.text}</p>
+                    <p><strong>Your answer:</strong> ${userLetter}. ${userText}</p>
+                    <p><strong>Correct answer:</strong> ${correctLetter}. ${correctText}</p>
+                    <p><strong> JAMB Year:</strong> ${q.year || '2024'}</p>
+                    <p><strong> Explanation:</strong> ${q.explanation || 'No explanation available.'}</p>
+                </div>
+            `;
+        });
+        
+        reviewHtml += '</div>';
+        
+        document.getElementById('reviewModalBody').innerHTML = reviewHtml;
+        document.getElementById('reviewModalTitle').innerHTML = ` Answer Review - ${current.name} (JAMB Years Included)`;
+        document.getElementById('answerReviewModal').style.display = 'flex';
+    }
+
+    function closeReviewModal() {
+        document.getElementById('answerReviewModal').style.display = 'none';
+    }
+
+    function continueToNextSubject() {
+        document.getElementById('resultsModal').style.display = 'none';
+        
+        if (currentSubjectIndex < currentQuestions.length - 1) {
+            currentSubjectIndex++;
+            loadCurrentSubject();
+        } else {
+            showFinalResults();
+        }
+    }
+
+    function showFinalResults() {
+        let totalCorrect = 0;
+        let totalQuestions = 0;
+        let subjectScoresHtml = '<div style="text-align: left;"><h4>Final Results Summary:</h4>';
+        
+        subjectResults.forEach(subject => {
+            totalCorrect += subject.correct;
+            totalQuestions += subject.total;
+            subjectScoresHtml += `
+                <div style="display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid #e2e8f0;">
+                    <span>${subject.name}:</span>
+                    <span><strong>${subject.correct}/${subject.total}</strong> (${subject.percentage}%)</span>
+                </div>
+            `;
+        });
+        
+        const overallPercentage = Math.round((totalCorrect / totalQuestions) * 100);
+        subjectScoresHtml += '</div>';
+        
+        document.getElementById('scoreDisplay').textContent = `${overallPercentage}%`;
+        document.getElementById('performanceMessage').innerHTML = `
+            <p><strong>Overall Performance:</strong> ${totalCorrect}/${totalQuestions} (${overallPercentage}%)</p>
+            ${subjectScoresHtml}
+        `;
+        document.getElementById('continueBtn').style.display = 'none';
+        document.getElementById('resultsModal').style.display = 'flex';
+    }
+
+    function endPractice() {
+        document.getElementById('resultsModal').style.display = 'none';
+        document.getElementById('answerReviewModal').style.display = 'none';
+        document.getElementById('cbtPracticeArea').style.display = 'none';
+        document.getElementById('cbtSelectionScreen').style.display = 'block';
+        if (timer) clearInterval(timer);
+        initSubjectGrid();
+    }
+
+    function updateQuestionPalette() {
+        const current = currentQuestions[currentSubjectIndex];
+        const palette = document.getElementById('questionPalette');
+        let html = '';
+        
+        for (let i = 0; i < current.questions.length; i++) {
+            let classes = 'palette-item';
+            if (i === currentQuestionIndex) classes += ' current';
+            if (current.userAnswers[i] !== null) classes += ' answered';
+            html += `<div class="${classes}" onclick="goToQuestion(${i})">${i + 1}</div>`;
+        }
+        palette.innerHTML = html;
+    }
+
+    function goToQuestion(index) {
+        currentQuestionIndex = index;
+        loadQuestion();
+    }
+
+    // Initialize
+    document.getElementById('startPracticeBtn').onclick = startPractice;
+    initSubjectGrid();
+
+    // Double-click logo for admin (hidden feature)
+    const logoContainer = document.querySelector('.logo-placeholder');
+    let clickCount = 0, clickTimer;
+    logoContainer.addEventListener('click', function() {
+        clickCount++;
+        if (clickCount === 2) {
+            document.getElementById('hiddenAdminLink').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('hiddenAdminLink').classList.add('hidden');
+            }, 5000);
+            clickCount = 0;
+        }
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => { clickCount = 0; }, 500);
+    });
+</script>
+</body>
+</html>

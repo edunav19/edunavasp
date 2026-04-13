@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUNAV – Complete Nigerian Institutions Database</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #0d2b4e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .logo-area {
+            background: #0a192f;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #ffb74d;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-header {
+            background: #0a192f;
+            padding: 10px 20px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .brand-header h1 {
+            font-size: 2rem;
+        }
+
+        .brand-header h1 span {
+            color: #ffb74d;
+        }
+
+        .brand-header p {
+            color: #b0c4de;
+            margin-top: 5px;
+        }
+
+        .nav-bar {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #475569;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn.active {
+            color: #0a192f;
+            border-bottom: 3px solid #ffb74d;
+        }
+
+        .main-content {
+            padding: 28px 24px 32px;
+            background: white;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: #0a192f;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        .search-filter {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+
+        .search-filter-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0a192f;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ffb74d;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0a192f;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #475569;
+        }
+
+        .categories-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            background: #f8fafc;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #475569;
+            transition: all 0.3s;
+        }
+
+        .category-tab.active {
+            background: #0a192f;
+            color: white;
+        }
+
+        .category-tab:hover {
+            background: #ffb74d;
+            color: #0a192f;
+        }
+
+        .institution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .inst-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid #ffb74d;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .inst-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .inst-name {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #0a192f;
+            margin-bottom: 5px;
+        }
+
+        .inst-type {
+            font-size: 0.65rem;
+            background: #e2e8f0;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin: 8px 0;
+        }
+
+        .inst-location {
+            font-size: 0.8rem;
+            color: #475569;
+            margin: 5px 0;
+        }
+
+        .inst-cutoff {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #ffb74d;
+            margin-top: 8px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            background: #f8fafc;
+            border-radius: 16px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #475569;
+        }
+
+        .close-modal:hover {
+            color: #dc2626;
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-name {
+            font-size: 1.3rem;
+            color: #0a192f;
+        }
+
+        .modal-detail {
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        .modal-detail strong {
+            color: #0a192f;
+        }
+
+        .contact-bar {
+            background: #ffb74d;
+            color: #0a192f;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .contact-bar a {
+            color: #0a192f;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .search-filter-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-btn {
+                padding: 12px 12px;
+                font-size: 0.7rem;
+            }
+            .main-content {
+                padding: 16px;
+            }
+            .institution-grid {
+                grid-template-columns: 1fr;
+            }
+            .category-tab {
+                padding: 6px 12px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo-area">
+        <div class="logo-placeholder">
+            <img src="logo.jpg" alt="EDUNAV Logo">
+        </div>
+    </div>
+
+    <div class="brand-header">
+        <h1>EDU<span>NAV</span></h1>
+        <p>Your Complete Admission Navigator</p>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html" class="nav-btn"> Home</a>
+        <a href="dashboard.html" class="nav-btn"> Dashboard</a>
+        <a href="institutions.html" class="nav-btn active"> Institutions</a>
+        <a href="cbt.html" class="nav-btn"> CBT</a>
+        <a href="services.html" class="nav-btn"> Services</a>
+           <a href="aggregate.html" class="nav-btn">Aggregate</a>
+    </div>
+
+    <div class="main-content">
+        <h2 class="page-title"> Complete Nigerian Institutions Database</h2>
+        <p class="page-subtitle">Universities | Polytechnics | Colleges of Education | Monotechnics | Nursing Schools</p>
+
+        <div class="search-filter">
+            <div class="search-filter-grid">
+                <div class="form-group">
+                    <label>🔍 Search Institution</label>
+                    <input type="text" id="searchInput" placeholder="Search by name, location, or state...">
+                </div>
+                <div class="form-group">
+                    <label>Filter by State</label>
+                    <select id="stateFilter">
+                        <option value="all">All States</option>
+                    </select>
+                </div>
+            </div>
+            <div class="stats" id="statsContainer"></div>
+        </div>
+        <h2> Note that the cutoff varies by department and most schools doing Post-UTME screening not exam</h2><br><br>
+
+        <div class="categories-tabs">
+            <button class="category-tab active" data-category="all"> All Institutions</button>
+            <button class="category-tab" data-category="federal"> Federal Universities</button>
+            <button class="category-tab" data-category="state"> State Universities</button>
+            <button class="category-tab" data-category="private"> Private Universities</button>
+            <button class="category-tab" data-category="polytechnic">Polytechnics</button>
+            <button class="category-tab" data-category="college"> Colleges of Education</button>
+            <button class="category-tab" data-category="mono">Monotechnics/Nursing</button>
+        </div>
+
+        <div id="institutionsGrid" class="institution-grid"></div>
+    </div>
+
+    <div class="contact-bar">
+        📞 Need help with admission? Call/WhatsApp: <a href="tel:09125164557">09125164557</a>
+    </div>
+</div>
+
+<div id="institutionModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-header">
+            <h3 class="modal-name" id="modalName"></h3>
+            <p id="modalLocation" style="color: #475569; font-size: 0.85rem;"></p>
+        </div>
+        <div class="modal-detail"><strong> Type:</strong> <span id="modalType"></span></div>
+        <div class="modal-detail"><strong>Cut-off Mark:</strong> <span id="modalCutoff"></span></div>
+        <div class="modal-detail"><strong>Entrance Exam:</strong> <span id="modalExam"></span></div>
+        <div class="modal-detail"><strong> Website:</strong> <span id="modalWebsite"></span></div>
+        <div class="modal-detail"><strong>About:</strong> <span id="modalAbout"></span></div>
+        <div class="modal-detail"><strong> Popular Programs:</strong> <span id="modalPrograms"></span></div>
+    </div>
+</div>
+
+<script>
+    // ========== FEDERAL UNIVERSITIES (COMPLETE FROM YOUR FILE) ==========
+    const federalUniversities = [
+        { name: "Abubakar Tafawa Balewa University", location: "Bauchi", state: "Bauchi", cutoff: "180", website: "www.atbu.edu.ng", exam: "Post-UTME" },
+        { name: "Ahmadu Bello University", location: "Zaria", state: "Kaduna", cutoff: "180", website: "www.abu.edu.ng", exam: "Post-UTME" },
+        { name: "Bayero University", location: "Kano", state: "Kano", cutoff: "180", website: "www.buk.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University Gashua", location: "Gashua", state: "Yobe", cutoff: "160", website: "www.fugashua.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Agriculture, Abeokuta", location: "Abeokuta", state: "Ogun", cutoff: "170", website: "funaab.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Petroleum Resources, Effurun", location: "Effurun", state: "Delta", cutoff: "170", website: "www.fupre.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Technology, Akure", location: "Akure", state: "Ondo", cutoff: "180", website: "www.futa.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Technology, Minna", location: "Minna", state: "Niger", cutoff: "170", website: "www.futminna.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Technology, Owerri", location: "Owerri", state: "Imo", cutoff: "180", website: "www.futo.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Agriculture and Technology Okeho (FUNATO)", location: "Okeho", state: "Oyo", cutoff: "160", website: "www.funato.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Environmental and Technology, Iyin-Ekiti", location: "Iyin-Ekiti", state: "Ekiti", cutoff: "150", website: "www.futes.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Agriculture and Development Science Iragbiji", location: "Iragbiji", state: "Osun", cutoff: "150", website: "www.fuadsi.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Dutse", location: "Dutse", state: "Jigawa", cutoff: "160", website: "www.fud.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Dutsin-Ma", location: "Dutsin-Ma", state: "Katsina", cutoff: "160", website: "www.fudutsinma.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Gusau", location: "Gusau", state: "Zamfara", cutoff: "150", website: "fugusau.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Lafia", location: "Lafia", state: "Nasarawa", cutoff: "160", website: "www.fulafia.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Lokoja", location: "Lokoja", state: "Kogi", cutoff: "160", website: "www.fulokoja.edu.ng", exam: "Post-UTME" },
+        { name: "Alex Ekwueme University, Ndufu-Alike", location: "Ndufu-Alike", state: "Ebonyi", cutoff: "160", website: "www.funal.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Otuoke", location: "Otuoke", state: "Bayelsa", cutoff: "150", website: "www.fuotuoke.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Oye-Ekiti", location: "Oye-Ekiti", state: "Ekiti", cutoff: "160", website: "www.fuoye.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Wukari", location: "Wukari", state: "Taraba", cutoff: "150", website: "www.fuwukari.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Birnin Kebbi", location: "Birnin Kebbi", state: "Kebbi", cutoff: "150", website: "www.fubk.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University, Kashere", location: "Kashere", state: "Gombe", cutoff: "150", website: "www.fukashere.edu.ng", exam: "Post-UTME" },
+        { name: "National Open University of Nigeria", location: "Nationwide", state: "Federal", cutoff: "140", website: "www.nou.edu.ng", exam: "No Exam" },
+        { name: "Nigerian Maritime University, Okerenkoko", location: "Okerenkoko", state: "Delta", cutoff: "150", website: "nmu.edu.ng", exam: "Post-UTME" },
+        { name: "Nigeria Police Academy, Wudil", location: "Wudil", state: "Kano", cutoff: "160", website: "www.polac.edu.ng", exam: "Post-UTME" },
+        { name: "Nigerian Army University, Biu", location: "Biu", state: "Borno", cutoff: "150", website: "naub.edu.ng", exam: "Post-UTME" },
+        { name: "Air Force Institute of Technology, Kaduna", location: "Kaduna", state: "Kaduna", cutoff: "150", website: "afit.edu.ng", exam: "Post-UTME" },
+        { name: "Nigerian Defence Academy, Kaduna", location: "Kaduna", state: "Kaduna", cutoff: "180", website: "www.nda.edu.ng", exam: "Entrance Exam" },
+        { name: "University of Abuja", location: "Abuja", state: "FCT", cutoff: "170", website: "www.uniabuja.edu.ng", exam: "Post-UTME" },
+        { name: "University of Benin", location: "Benin", state: "Edo", cutoff: "180", website: "www.uniben.edu.ng", exam: "Post-UTME" },
+        { name: "University of Calabar", location: "Calabar", state: "Cross River", cutoff: "170", website: "www.unical.edu.ng", exam: "Post-UTME" },
+        { name: "University of Ibadan", location: "Ibadan", state: "Oyo", cutoff: "200", website: "www.ui.edu.ng", exam: "Post-UTME" },
+        { name: "University of Ilorin", location: "Ilorin", state: "Kwara", cutoff: "180", website: "www.unilorin.edu.ng", exam: "Post-UTME" },
+        { name: "University of Jos", location: "Jos", state: "Plateau", cutoff: "170", website: "www.unijos.edu.ng", exam: "Post-UTME" },
+        { name: "University of Lagos", location: "Lagos", state: "Lagos", cutoff: "200", website: "www.unilag.edu.ng", exam: "Post-UTME" },
+        { name: "University of Maiduguri", location: "Maiduguri", state: "Borno", cutoff: "170", website: "www.unimaid.edu.ng", exam: "Post-UTME" },
+        { name: "University of Nigeria, Nsukka", location: "Nsukka", state: "Enugu", cutoff: "190", website: "www.unn.edu.ng", exam: "Post-UTME" },
+        { name: "University of Port Harcourt", location: "Port Harcourt", state: "Rivers", cutoff: "180", website: "www.uniport.edu.ng", exam: "Post-UTME" },
+        { name: "University of Uyo", location: "Uyo", state: "Akwa Ibom", cutoff: "170", website: "www.uniuyo.edu.ng", exam: "Post-UTME" },
+        { name: "Joseph Sarwuan Tarka University (UAM)", location: "Makurdi", state: "Benue", cutoff: "160", website: "www.uam.edu.ng", exam: "Post-UTME" },
+        { name: "Michael Okpara University of Agriculture", location: "Umudike", state: "Abia", cutoff: "160", website: "www.mouau.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Health Sciences, Azare", location: "Azare", state: "Bauchi", cutoff: "160", website: "fuhsa.edu.ng", exam: "Post-UTME" },
+        { name: "Federal University of Health Sciences, Otukpo", location: "Otukpo", state: "Benue", cutoff: "160", website: "fuhso.edu.ng", exam: "Post-UTME" },
+        { name: "Obafemi Awolowo University (OAU)", location: "Ile-Ife", state: "Osun", cutoff: "200", website: "oauife.edu.ng", exam: "Post-UTME" }
+    ];
+
+    // ========== STATE UNIVERSITIES (COMPLETE FROM YOUR FILE) ==========
+    const stateUniversities = [
+        { name: "Abia State University, Uturu", location: "Uturu", state: "Abia", cutoff: "160", website: "www.abiastateuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Adamawa State University, Mubi", location: "Mubi", state: "Adamawa", cutoff: "150", website: "www.adsu.edu.ng", exam: "Post-UTME" },
+        { name: "Adekunle Ajasin University, Akungba", location: "Akungba", state: "Ondo", cutoff: "160", website: "www.aaua.edu.ng", exam: "Post-UTME" },
+        { name: "Akwa Ibom State University", location: "Ikot-Akpaden", state: "Akwa Ibom", cutoff: "150", website: "www.aksu.edu.ng", exam: "Post-UTME" },
+        { name: "Ambrose Alli University, Ekpoma", location: "Ekpoma", state: "Edo", cutoff: "160", website: "www.aauekpoma.edu.ng", exam: "Post-UTME" },
+        { name: "Benue State University, Makurdi", location: "Makurdi", state: "Benue", cutoff: "150", website: "www.bsum.edu.ng", exam: "Post-UTME" },
+        { name: "Bauchi State University, Gadau", location: "Gadau", state: "Bauchi", cutoff: "140", website: "www.basug.edu.ng", exam: "Post-UTME" },
+        { name: "Bayelsa Medical University", location: "Yenagoa", state: "Bayelsa", cutoff: "160", website: "www.bmu.edu.ng", exam: "Post-UTME" },
+        { name: "Borno State University", location: "Maiduguri", state: "Borno", cutoff: "140", website: "www.bosu.edu.ng", exam: "Post-UTME" },
+        { name: "Cross River University of Technology", location: "Calabar", state: "Cross River", cutoff: "150", website: "www.crutech.edu.ng", exam: "Post-UTME" },
+        { name: "Delta State University, Abraka", location: "Abraka", state: "Delta", cutoff: "160", website: "www.delsu.edu.ng", exam: "Post-UTME" },
+        { name: "Delta State University of Science and Technology, Ozoro", location: "Ozoro", state: "Delta", cutoff: "150", website: "www.dszotech.edu.ng", exam: "Post-UTME" },
+        { name: "Ebonyi State University", location: "Abakaliki", state: "Ebonyi", cutoff: "150", website: "www.ebsu.edu.ng", exam: "Post-UTME" },
+        { name: "Ekiti State University", location: "Ado-Ekiti", state: "Ekiti", cutoff: "150", website: "www.eksu.edu.ng", exam: "Post-UTME" },
+        { name: "Enugu State University of Science and Tech", location: "Enugu", state: "Enugu", cutoff: "160", website: "www.esut.edu.ng", exam: "Post-UTME" },
+        { name: "Gombe State University", location: "Gombe", state: "Gombe", cutoff: "140", website: "www.gsu.edu.ng", exam: "Post-UTME" },
+        { name: "Gombe State University of Science and Technology", location: "Gombe", state: "Gombe", cutoff: "140", website: "www.gsu.edu.ng", exam: "Post-UTME" },
+        { name: "Ignatius Ajuru University of Education", location: "Port Harcourt", state: "Rivers", cutoff: "140", website: "www.iaue.edu.ng", exam: "Post-UTME" },
+        { name: "Imo State University, Owerri", location: "Owerri", state: "Imo", cutoff: "160", website: "www.imsu.edu.ng", exam: "Post-UTME" },
+        { name: "Sule Lamido University", location: "Kafin Hausa", state: "Jigawa", cutoff: "140", website: "www.slu.edu.ng", exam: "Post-UTME" },
+        { name: "Kaduna State University", location: "Kaduna", state: "Kaduna", cutoff: "150", website: "www.kasu.edu.ng", exam: "Post-UTME" },
+        { name: "Kano University of Science and Technology", location: "Wudil", state: "Kano", cutoff: "150", website: "www.kustwudil.edu.ng", exam: "Post-UTME" },
+        { name: "Kebbi State University of Science and Tech", location: "Kebbi", state: "Kebbi", cutoff: "140", website: "www.ksusta.edu.ng", exam: "Post-UTME" },
+        { name: "Kogi State University, Anyigba", location: "Anyigba", state: "Kogi", cutoff: "150", website: "www.ksu.edu.ng", exam: "Post-UTME" },
+        { name: "Kingsley Ozumba Mbadiwe University, Ideato", location: "Ideato", state: "Imo", cutoff: "140", website: "www.komu.edu.ng", exam: "Post-UTME" },
+        { name: "Kwara State University, Malete", location: "Malete", state: "Kwara", cutoff: "160", website: "www.kwasu.edu.ng", exam: "Post-UTME" },
+        { name: "Lagos State University", location: "Ojo", state: "Lagos", cutoff: "190", website: "www.lasu.edu.ng", exam: "Post-UTME" },
+        { name: "Lagos State University of Education", location: "Lagos", state: "Lagos", cutoff: "150", website: "www.lasued.edu.ng", exam: "Post-UTME" },
+        { name: "Lagos State University of Science and Tech", location: "Lagos", state: "Lagos", cutoff: "150", website: "www.lasustedh.edu.ng", exam: "Post-UTME" },
+        { name: "Ladoke Akintola University of Technology", location: "Ogbomoso", state: "Oyo", cutoff: "170", website: "lautech.edu.ng", exam: "Post-UTME" },
+        { name: "Nasarawa State University, Keffi", location: "Keffi", state: "Nasarawa", cutoff: "150", website: "www.nsuk.edu.ng", exam: "Post-UTME" },
+        { name: "Emmanuel Alayande University of Education Oyo", location: "Oyo", state: "Oyo", cutoff: "140", website: "eaued.edu.ng", exam: "Post-UTME" },
+        { name: "Niger Delta University", location: "Wilberforce Island", state: "Bayelsa", cutoff: "150", website: "www.ndu.edu.ng", exam: "Post-UTME" },
+        { name: "Northwest University, Kano (Yusuf Maitama Sule)", location: "Kano", state: "Kano", cutoff: "150", website: "www.nwu.edu.ng", exam: "Post-UTME" },
+        { name: "Olabisi Onabanjo University", location: "Ago-Iwoye", state: "Ogun", cutoff: "160", website: "www.oouagoiwoye.edu.ng", exam: "Post-UTME" },
+        { name: "Ondo State University of Science and Tech", location: "Okitipupa", state: "Ondo", cutoff: "140", website: "www.osustech.edu.ng", exam: "Post-UTME" },
+        { name: "Osun State University", location: "Osogbo", state: "Osun", cutoff: "160", website: "www.uniosun.edu.ng", exam: "Post-UTME" },
+        { name: "Plateau State University, Bokkos", location: "Bokkos", state: "Plateau", cutoff: "140", website: "www.plasu.edu.ng", exam: "Post-UTME" },
+        { name: "Rivers State University", location: "Port Harcourt", state: "Rivers", cutoff: "160", website: "www.rsu.edu.ng", exam: "Post-UTME" },
+        { name: "Sokoto State University", location: "Sokoto", state: "Sokoto", cutoff: "140", website: "www.ssu.edu.ng", exam: "Post-UTME" },
+        { name: "Tai Solarin University of Education", location: "Ijebu-Ode", state: "Ogun", cutoff: "150", website: "www.tasued.edu.ng", exam: "Post-UTME" },
+        { name: "Taraba State University, Jalingo", location: "Jalingo", state: "Taraba", cutoff: "140", website: "www.tsuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Umaru Musa Yar'Adua University", location: "Katsina", state: "Katsina", cutoff: "150", website: "www.umyu.edu.ng", exam: "Post-UTME" },
+        { name: "University of Africa, Toru-Orua", location: "Toru-Orua", state: "Bayelsa", cutoff: "140", website: "www.uat.edu.ng", exam: "Post-UTME" },
+        { name: "Enugu State Medical University", location: "Enugu", state: "Enugu", cutoff: "160", website: "www.sumas.edu.ng", exam: "Post-UTME" },
+        { name: "Delta University, Agbor", location: "Agbor", state: "Delta", cutoff: "150", website: "www.unidel.edu.ng", exam: "Post-UTME" },
+        { name: "Imo State University of Agriculture and Env Sci", location: "Owerri", state: "Imo", cutoff: "140", website: "www.uaes.edu.ng", exam: "Post-UTME" },
+        { name: "Edo State University, Uzairue", location: "Uzairue", state: "Edo", cutoff: "150", website: "www.edouniversity.edu.ng", exam: "Post-UTME" }
+    ];
+
+    // ========== PRIVATE UNIVERSITIES (COMPLETE FROM YOUR FILE) ==========
+    const privateUniversities = [
+        { name: "Achievers University", location: "Owo", state: "Ondo", cutoff: "140", website: "www.achievers.edu.ng", exam: "Post-UTME" },
+        { name: "Adeleke University", location: "Ede", state: "Osun", cutoff: "140", website: "www.adelekeuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Abiola Ajimobi Technical University", location: "Ibadan", state: "Oyo", cutoff: "150", website: "abjimo.edu.ng", exam: "Post-UTME" },
+        { name: "Afe Babalola University", location: "Ado-Ekiti", state: "Ekiti", cutoff: "180", website: "www.abuad.edu.ng", exam: "Post-UTME" },
+        { name: "African University of Science and Tech", location: "Abuja", state: "FCT", cutoff: "160", website: "www.aust.edu.ng", exam: "Post-UTME" },
+        { name: "Ajayi Crowther University", location: "Oyo", state: "Oyo", cutoff: "150", website: "www.acu.edu.ng", exam: "Post-UTME" },
+        { name: "Al-Hikmah University", location: "Ilorin", state: "Kwara", cutoff: "140", website: "www.alhikmah.edu.ng", exam: "Post-UTME" },
+        { name: "Al-Qalam University", location: "Katsina", state: "Katsina", cutoff: "140", website: "www.auk.edu.ng", exam: "Post-UTME" },
+        { name: "American University of Nigeria", location: "Yola", state: "Adamawa", cutoff: "170", website: "www.aun.edu.ng", exam: "Post-UTME" },
+        { name: "Anchor University", location: "Lagos", state: "Lagos", cutoff: "140", website: "www.aul.edu.ng", exam: "Post-UTME" },
+        { name: "Arthur Jarvis University", location: "Calabar", state: "Cross River", cutoff: "140", website: "www.arthurjarvisuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Atiba University", location: "Oyo", state: "Oyo", cutoff: "140", website: "www.atibauniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Augustine University", location: "Ilara", state: "Lagos", cutoff: "140", website: "www.augustineuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Babcock University", location: "Ilishan-Remo", state: "Ogun", cutoff: "180", website: "www.babcock.edu.ng", exam: "Post-UTME" },
+        { name: "Baze University", location: "Abuja", state: "FCT", cutoff: "160", website: "www.bazeuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Bells University of Technology", location: "Ota", state: "Ogun", cutoff: "150", website: "www.bellsuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Benson Idahosa University", location: "Benin", state: "Edo", cutoff: "150", website: "www.biu.edu.ng", exam: "Post-UTME" },
+        { name: "Bethel University", location: "Aba", state: "Abia", cutoff: "140", website: "www.bua.edu.ng", exam: "Post-UTME" },
+        { name: "Bingham University", location: "Karu", state: "Nasarawa", cutoff: "150", website: "www.binghamuni.edu.ng", exam: "Post-UTME" },
+        { name: "Bowen University", location: "Iwo", state: "Osun", cutoff: "160", website: "www.bowen.edu.ng", exam: "Post-UTME" },
+        { name: "Caleb University", location: "Imota", state: "Lagos", cutoff: "140", website: "www.calebuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Caritas University", location: "Enugu", state: "Enugu", cutoff: "130", website: "www.caritasuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Chrisland University", location: "Abeokuta", state: "Ogun", cutoff: "140", website: "www.chrislanduniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Christopher University", location: "Mowe", state: "Ogun", cutoff: "140", website: "www.christopheruniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Clifford University", location: "Owerrinta", state: "Abia", cutoff: "140", website: "www.clifforduni.edu.ng", exam: "Post-UTME" },
+        { name: "Coal City University", location: "Enugu", state: "Enugu", cutoff: "140", website: "www.coalcityuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Covenant University", location: "Ota", state: "Ogun", cutoff: "200", website: "www.covenantuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Crawford University", location: "Igbesa", state: "Ogun", cutoff: "140", website: "www.crawforduniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Crescent University", location: "Abeokuta", state: "Ogun", cutoff: "140", website: "www.crescentuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Dominion University", location: "Ibadan", state: "Oyo", cutoff: "140", website: "www.dominionuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Edwin Clark University", location: "Kiagbodo", state: "Delta", cutoff: "140", website: "www.edwinclarkuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Eko University of Medical and Health Sciences", location: "Ijanikin", state: "Lagos", cutoff: "160", website: "www.ekouniv.edu.ng", exam: "Post-UTME" },
+        { name: "Elizade University", location: "Ilara-Mokin", state: "Ondo", cutoff: "150", website: "www.elizadeuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Evangel University", location: "Akaeze", state: "Ebonyi", cutoff: "140", website: "www.evangeluniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Fountain University", location: "Osogbo", state: "Osun", cutoff: "140", website: "www.fountainuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Godfrey Okoye University", location: "Enugu", state: "Enugu", cutoff: "140", website: "www.gouni.edu.ng", exam: "Post-UTME" },
+        { name: "Gregory University", location: "Uturu", state: "Abia", cutoff: "140", website: "www.gregoryuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Hallmark University", location: "Ijebu-Itele", state: "Ogun", cutoff: "140", website: "www.hallmarkuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Hezekiah University", location: "Umudi", state: "Imo", cutoff: "140", website: "www.hezekiahuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Igbinedion University", location: "Okada", state: "Edo", cutoff: "150", website: "www.iuckada.edu.ng", exam: "Post-UTME" },
+        { name: "Joseph Ayo Babalola University", location: "Ikeji-Arakeji", state: "Osun", cutoff: "140", website: "www.jabu.edu.ng", exam: "Post-UTME" },
+        { name: "Kings University", location: "Ode-Omu", state: "Osun", cutoff: "140", website: "www.kingsuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Kola Daisi University", location: "Ibadan", state: "Oyo", cutoff: "140", website: "www.koladaisiuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Lead City University", location: "Ibadan", state: "Oyo", cutoff: "150", website: "www.lcu.edu.ng", exam: "Post-UTME" },
+        { name: "Madonna University", location: "Okija", state: "Anambra", cutoff: "140", website: "www.madonnuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Maranathan University", location: "Lagos", state: "Lagos", cutoff: "140", website: "www.maranathanuniversitylagos.edu.ng", exam: "Post-UTME" },
+        { name: "McPherson University", location: "Seriki Sotayo", state: "Ogun", cutoff: "140", website: "www.mcu.edu.ng", exam: "Post-UTME" },
+        { name: "Michael and Cecilia Ibru University", location: "Agbarha-Otor", state: "Delta", cutoff: "140", website: "www.mciu.edu.ng", exam: "Post-UTME" },
+        { name: "Mountain Top University", location: "Prayer City", state: "Ogun", cutoff: "150", website: "www.mtu.edu.ng", exam: "Post-UTME" },
+        { name: "Nile University of Nigeria", location: "Abuja", state: "FCT", cutoff: "160", website: "www.nileuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Novena University", location: "Ogume", state: "Delta", cutoff: "130", website: "www.novenauniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Oduduwa University", location: "Ipetumodu", state: "Osun", cutoff: "140", website: "www.oduduwauniversity.edu.ng", exam: "Post-UTME" },
+        { name: "PAMO University of Medical Sciences", location: "Port Harcourt", state: "Rivers", cutoff: "160", website: "www.pum.edu.ng", exam: "Post-UTME" },
+        { name: "Pan-Atlantic University", location: "Lagos", state: "Lagos", cutoff: "180", website: "www.pau.edu.ng", exam: "Post-UTME" },
+        { name: "Paul University", location: "Awka", state: "Anambra", cutoff: "140", website: "www.pauluniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Precious Cornerstone University", location: "Ibadan", state: "Oyo", cutoff: "140", website: "www.pcu.edu.ng", exam: "Post-UTME" },
+        { name: "Redeemer's University", location: "Ede", state: "Osun", cutoff: "160", website: "www.run.edu.ng", exam: "Post-UTME" },
+        { name: "Renaissance University", location: "Enugu", state: "Enugu", cutoff: "130", website: "www.rnu.edu.ng", exam: "Post-UTME" },
+        { name: "Rhema University", location: "Obeama-Asa", state: "Rivers", cutoff: "140", website: "www.rhemauniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Ritman University", location: "Ikot Ekpene", state: "Akwa Ibom", cutoff: "140", website: "www.ritmanuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Salem University", location: "Lokoja", state: "Kogi", cutoff: "140", website: "www.salemuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Samuel Adegboyega University", location: "Ogwa", state: "Edo", cutoff: "140", website: "www.sau.edu.ng", exam: "Post-UTME" },
+        { name: "Skyline University Nigeria", location: "Kano", state: "Kano", cutoff: "140", website: "www.sun.edu.ng", exam: "Post-UTME" },
+        { name: "Southwestern University", location: "Okun Owa", state: "Ogun", cutoff: "140", website: "www.southwesternuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Summit University", location: "Offa", state: "Kwara", cutoff: "140", website: "www.summituniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Tansian University", location: "Umunya", state: "Anambra", cutoff: "130", website: "www.tansianuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Trinity University", location: "Yaba", state: "Lagos", cutoff: "140", website: "www.trinityuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "University of Mkar", location: "Mkar", state: "Benue", cutoff: "140", website: "www.universityofmkar.edu.ng", exam: "Post-UTME" },
+        { name: "Veritas University", location: "Abuja", state: "FCT", cutoff: "150", website: "www.veritas.edu.ng", exam: "Post-UTME" },
+        { name: "Wellspring University", location: "Benin City", state: "Edo", cutoff: "140", website: "www.wellspringuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Wesley University", location: "Ondo", state: "Ondo", cutoff: "140", website: "www.wesleyuni.edu.ng", exam: "Post-UTME" },
+        { name: "Western Delta University", location: "Oghara", state: "Delta", cutoff: "140", website: "www.western-delta.edu.ng", exam: "Post-UTME" },
+        { name: "Westland University", location: "Iwo", state: "Osun", cutoff: "140", website: "www.westland.edu.ng", exam: "Post-UTME" },
+        { name: "Dominican University", location: "Ibadan", state: "Oyo", cutoff: "140", website: "www.dui.edu.ng", exam: "Post-UTME" },
+        { name: "Crown Hill University", location: "Eiyenkorin", state: "Kwara", cutoff: "140", website: "www.crownhilluniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Greenfield University", location: "Kasarami", state: "Kaduna", cutoff: "140", website: "www.greenfielduniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Legacy University", location: "Okija", state: "Anambra", cutoff: "140", website: "www.legacyuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Mewar University", location: "Abuja", state: "FCT", cutoff: "140", website: "www.miu.edu.ng", exam: "Post-UTME" },
+        { name: "Philomath University", location: "Kuje", state: "FCT", cutoff: "140", website: "www.philomath.edu.ng", exam: "Post-UTME" },
+        { name: "Ave Maria University", location: "Piyanko", state: "Nasarawa", cutoff: "140", website: "www.avemariauniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Maryam Abacha American University of Nigeria", location: "Kano", state: "Kano", cutoff: "140", website: "www.maaun.edu.ng", exam: "Post-UTME" },
+        { name: "Newgate University", location: "Minna", state: "Niger", cutoff: "140", website: "www.newgateuniversityminna.edu.ng", exam: "Post-UTME" },
+        { name: "Hensard University", location: "Toru-Orua", state: "Bayelsa", cutoff: "140", website: "www.hensarduniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Claretian University of Nigeria", location: "Nekede", state: "Imo", cutoff: "140", website: "www.claretianuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Entrepreneurship University", location: "Abuja", state: "FCT", cutoff: "140", website: "uoe.edu.ng", exam: "Post-UTME" },
+        { name: "Capital City University", location: "Kano", state: "Kano", cutoff: "140", website: "www.capitalcityunikano.com", exam: "Post-UTME" },
+        { name: "Al-Ansar University", location: "Maiduguri", state: "Borno", cutoff: "140", website: "www.aum.edu.ng", exam: "Post-UTME" },
+        { name: "Khalifa Isiyaku Rabiu University", location: "Kano", state: "Kano", cutoff: "140", website: "khairun.edu.ng", exam: "Post-UTME" },
+        { name: "Kaduna Capital University", location: "Kaduna", state: "Kaduna", cutoff: "140", website: "www.kcu.edu.ng", exam: "Post-UTME" },
+        { name: "Lagos State University of Technology", location: "Ikorodu", state: "Lagos", cutoff: "150", website: "www.lasutech.edu.ng", exam: "Post-UTME" },
+        { name: "Phoenix University", location: "Agwada", state: "Nasarawa", cutoff: "140", website: "phoenixuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "James Hope University", location: "Lagos", state: "Lagos", cutoff: "150", website: "jhu.edu.ng", exam: "Post-UTME" },
+        { name: "Wigwe University", location: "Isiokpo", state: "Rivers", cutoff: "150", website: "www.wigweuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Michael and Cecilia University", location: "Ovia North East", state: "Edo", cutoff: "140", website: "www.mcuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Sports University", location: "Idumuje Ugboko", state: "Delta", cutoff: "140", website: "www.sportsuniversity.edu.ng", exam: "Post-UTME" },
+        { name: "Prowess University", location: "Abuja", state: "FCT", cutoff: "140", website: "www.pu-edu.us", exam: "Post-UTME" },
+        { name: "Nigerian British University", location: "Asa", state: "Abia", cutoff: "140", website: "www.nbu.edu.ng", exam: "Post-UTME" }
+    ];
+
+    // ========== POLYTECHNICS (COMPLETE FROM YOUR FILE) ==========
+    const polytechnics = [
+        { name: "Federal Polytechnic, Ado-Ekiti", location: "Ado-Ekiti", state: "Ekiti", cutoff: "140", website: "www.fedpolyado.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Bauchi", location: "Bauchi", state: "Bauchi", cutoff: "130", website: "www.fptb.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Bida", location: "Bida", state: "Niger", cutoff: "130", website: "www.fedpolybida.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Damaturu", location: "Damaturu", state: "Yobe", cutoff: "130", website: "www.fedpolydamaturu.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Ede", location: "Ede", state: "Osun", cutoff: "130", website: "www.federalpolyede.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Idah", location: "Idah", state: "Kogi", cutoff: "120", website: "www.fepoda.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Ilaro", location: "Ilaro", state: "Ogun", cutoff: "150", website: "www.federalpolyilaro.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Kaura-Namoda", location: "Kaura-Namoda", state: "Zamfara", cutoff: "120", website: "www.fedpolynas.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Mubi", location: "Mubi", state: "Adamawa", cutoff: "120", website: "www.federalpolymubi.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Nasarawa", location: "Nasarawa", state: "Nasarawa", cutoff: "120", website: "www.fedpolynas.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Nekede", location: "Owerri", state: "Imo", cutoff: "140", website: "www.fpno.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Offa", location: "Offa", state: "Kwara", cutoff: "140", website: "www.fedpoffa.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Oko", location: "Oko", state: "Anambra", cutoff: "140", website: "www.federalpolyoko.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Ukana", location: "Ukana", state: "Akwa Ibom", cutoff: "120", website: "www.fedpolyukana.edu.ng", exam: "Aptitude Test" },
+        { name: "Federal Polytechnic, Wannune", location: "Wannune", state: "Benue", cutoff: "120", website: "www.fedpolywannune.edu.ng", exam: "Aptitude Test" },
+        { name: "Yaba College of Technology", location: "Yaba", state: "Lagos", cutoff: "160", website: "www.yabatech.edu.ng", exam: "Aptitude Test" },
+        { name: "Kaduna Polytechnic", location: "Kaduna", state: "Kaduna", cutoff: "140", website: "www.kadunapolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Abia State Polytechnic", location: "Aba", state: "Abia", cutoff: "130", website: "www.abiastatepolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Akwa Ibom State Polytechnic", location: "Ikot-Osurua", state: "Akwa Ibom", cutoff: "120", website: "www.akwaibompoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Benue State Polytechnic", location: "Ugbokolo", state: "Benue", cutoff: "120", website: "www.benpoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Delta State Polytechnic, Ogwashi-Uku", location: "Ogwashi-Uku", state: "Delta", cutoff: "120", website: "www.ogwashiuku-poly.edu.ng", exam: "Aptitude Test" },
+        { name: "Delta State Polytechnic, Otefe-Oghara", location: "Oghara", state: "Delta", cutoff: "120", website: "www.ogharapoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Delta State Polytechnic, Ozoro", location: "Ozoro", state: "Delta", cutoff: "120", website: "www.ozoropoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Edo State Polytechnic", location: "Usen", state: "Edo", cutoff: "120", website: "www.edopoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Imo State Polytechnic", location: "Omuma", state: "Imo", cutoff: "120", website: "www.imopoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Kano State Polytechnic", location: "Kano", state: "Kano", cutoff: "120", website: "www.kanopoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Kogi State Polytechnic", location: "Lokoja", state: "Kogi", cutoff: "120", website: "www.kogistatepolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Lagos State Polytechnic", location: "Ikorodu", state: "Lagos", cutoff: "140", website: "www.mylaspotech.edu.ng", exam: "Aptitude Test" },
+        { name: "Nasarawa State Polytechnic", location: "Lafia", state: "Nasarawa", cutoff: "120", website: "www.nasarawastatepoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Osun State Polytechnic", location: "Iree", state: "Osun", cutoff: "120", website: "www.osunpoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Rivers State Polytechnic", location: "Bori", state: "Rivers", cutoff: "120", website: "www.rivpoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Abraham Adesanya Polytechnic", location: "Ijebu-Igbo", state: "Ogun", cutoff: "120", website: "www.aapoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Best Solution Polytechnic", location: "Akure", state: "Ondo", cutoff: "120", website: "www.bestpolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Covenant Polytechnic", location: "Abeokuta", state: "Ogun", cutoff: "120", website: "www.covenantpolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Crown Polytechnic", location: "Ado-Ekiti", state: "Ekiti", cutoff: "120", website: "www.crownpolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Fidei Polytechnic", location: "Gboko", state: "Benue", cutoff: "120", website: "www.fideipolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Grace Polytechnic", location: "Surulere", state: "Lagos", cutoff: "120", website: "www.gracepolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Heritage Polytechnic", location: "Eket", state: "Akwa Ibom", cutoff: "120", website: "www.heritagepoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Ibadan City Polytechnic", location: "Ibadan", state: "Oyo", cutoff: "120", website: "www.icp.edu.ng", exam: "Aptitude Test" },
+        { name: "The Polytechnic, Igbo-Owu", location: "Ilorin", state: "Kwara", cutoff: "120", website: "www.polyiwo.edu.ng", exam: "Aptitude Test" },
+        { name: "Tower Polytechnic", location: "Ibadan", state: "Oyo", cutoff: "120", website: "www.towerpoly.edu.ng", exam: "Aptitude Test" },
+        { name: "Unity Polytechnic", location: "Ado-Ekiti", state: "Ekiti", cutoff: "120", website: "www.unitypolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Wolex Polytechnic", location: "Iwo", state: "Osun", cutoff: "120", website: "www.wolexpolytechnic.edu.ng", exam: "Aptitude Test" },
+        { name: "Saf Polytechnic", location: "Iseyin", state: "Oyo", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Al-Hikma Polytechnic", location: "Karu", state: "Nasarawa", cutoff: "120", website: "www.alhikmapolytechnic.com", exam: "Aptitude Test" },
+        { name: "Allover Central Polytechnic", location: "Sango-Ota", state: "Ogun", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Ajayi Polytechnic", location: "Ikere-Ekiti", state: "Ekiti", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Ashi Polytechnic", location: "Anyiin", state: "Benue", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Bolmor Polytechnic", location: "Ibadan", state: "Oyo", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Calvary Polytechnic", location: "Owa-Oyibo", state: "Delta", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Citi Polytechnic", location: "Abuja", state: "FCT", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Coastal Polytechnic", location: "Badagry", state: "Lagos", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Dorben Polytechnic", location: "Bwari", state: "FCT", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Eastern Polytechnic", location: "Port Harcourt", state: "Rivers", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Marist Polytechnic", location: "Emene", state: "Enugu", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Mater Dei Polytechnic", location: "Agbani", state: "Enugu", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Prime Polytechnic", location: "Ajaokuta", state: "Kogi", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "St. Mary Polytechnic", location: "Kwamba", state: "Niger", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Sure Foundation Polytechnic", location: "Ikot Akai", state: "Akwa Ibom", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Temple Gate Polytechnic", location: "Aba", state: "Abia", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Uma Ukpai Polytechnic", location: "Asaga Ohafia", state: "Abia", cutoff: "120", website: "", exam: "Aptitude Test" },
+        { name: "Uyo City Polytechnic", location: "Uyo", state: "Akwa Ibom", cutoff: "120", website: "", exam: "Aptitude Test" }
+    ];
+
+    // ========== COLLEGES OF EDUCATION (COMPLETE FROM YOUR FILE) ==========
+    const collegesOfEducation = [
+        { name: "Federal College of Education, Abeokuta", location: "Abeokuta", state: "Ogun", cutoff: "120", website: "www.fce-abeokuta.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education, Akoka", location: "Akoka", state: "Lagos", cutoff: "120", website: "www.fceakoka.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education, Zaria", location: "Zaria", state: "Kaduna", cutoff: "120", website: "www.fcezaria.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education, Kano", location: "Kano", state: "Kano", cutoff: "120", website: "www.fcekano.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education, Kontagora", location: "Kontagora", state: "Niger", cutoff: "110", website: "www.fcekontagora.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education, Okene", location: "Okene", state: "Kogi", cutoff: "110", website: "www.fceokene.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education, Pankshin", location: "Pankshin", state: "Plateau", cutoff: "110", website: "www.fcepankshin.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education, Obudu", location: "Obudu", state: "Cross River", cutoff: "110", website: "www.fceobudu.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education (Technical), Akoka", location: "Akoka", state: "Lagos", cutoff: "120", website: "", exam: "Interview" },
+        { name: "Federal College of Education (Technical), Omoku", location: "Omoku", state: "Rivers", cutoff: "110", website: "", exam: "Interview" },
+        { name: "Federal College of Education (Technical), Gombe", location: "Gombe", state: "Gombe", cutoff: "110", website: "", exam: "Interview" },
+        { name: "Federal College of Education (Special), Oyo", location: "Oyo", state: "Oyo", cutoff: "110", website: "www.spedoyo.edu.ng", exam: "Interview" },
+        { name: "Federal College of Education (Technical), Bichi", location: "Bichi", state: "Kano", cutoff: "110", website: "", exam: "Interview" },
+        { name: "Federal College of Education (Technical), Umunze", location: "Umunze", state: "Anambra", cutoff: "110", website: "", exam: "Interview" },
+        { name: "Aminu Saleh College of Education", location: "Azare", state: "Bauchi", cutoff: "100", website: "", exam: "Interview" },
+        { name: "College of Education, Ikere-Ekiti", location: "Ikere-Ekiti", state: "Ekiti", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Emmanuel Alayande College of Education", location: "Oyo", state: "Oyo", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Enugu State College of Education (Technical)", location: "Enugu", state: "Enugu", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Kwara State College of Education", location: "Ilorin", state: "Kwara", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Lagos State College of Education", location: "Otto/Ijanikin", state: "Lagos", cutoff: "110", website: "", exam: "Interview" },
+        { name: "Osun State College of Education", location: "Ilesa", state: "Osun", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Tai Solarin College of Education", location: "Omu-Ijebu", state: "Ogun", cutoff: "110", website: "", exam: "Interview" },
+        { name: "Shehu Shagari College of Education", location: "Sokoto", state: "Sokoto", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Ebonyi State College of Education", location: "Ikwo", state: "Ebonyi", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Adeniran Ogunsanya College of Education", location: "Otto/Ijanikin", state: "Lagos", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Al-Ibadan College of Education", location: "Ibadan", state: "Oyo", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Cornerstone College of Education", location: "Ikeja", state: "Lagos", cutoff: "100", website: "", exam: "Interview" },
+        { name: "ECWA College of Education", location: "Jos", state: "Plateau", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Muhyideen College of Education", location: "Ilorin", state: "Kwara", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Topmost College of Education", location: "Ipaja", state: "Lagos", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Unity College of Education", location: "Aukpa-Adoka", state: "Benue", cutoff: "100", website: "", exam: "Interview" }
+    ];
+
+    // ========== MONOTECHNICS & NURSING SCHOOLS (COMPLETE FROM YOUR FILE) ==========
+    const monotechnics = [
+        { name: "School of Nursing, University of Benin Teaching Hospital", location: "Benin City", state: "Edo", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Edo State College of Nursing Sciences", location: "Benin City", state: "Edo", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Bayelsa State College of Nursing Sciences", location: "Tombia", state: "Bayelsa", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "School of Nursing, Niger Delta University Teaching Hospital", location: "Okolobiri", state: "Bayelsa", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "School of Nursing, University of Port Harcourt Teaching Hospital", location: "Port Harcourt", state: "Rivers", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Rivers State College of Health Science and Technology", location: "Port Harcourt", state: "Rivers", cutoff: "120", website: "", exam: "Interview" },
+        { name: "School of Nursing, University of Calabar Teaching Hospital", location: "Calabar", state: "Cross River", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Cross River State College of Nursing Sciences", location: "Itu", state: "Akwa Ibom", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Akwa Ibom State College of Nursing Sciences", location: "Anua", state: "Akwa Ibom", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Delta State College of Health Technology", location: "Ofuoma", state: "Delta", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Delta State College of Nursing Sciences", location: "Agbor", state: "Delta", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Lagos State College of Nursing Sciences", location: "Igando", state: "Lagos", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "School of Nursing, Lagos University Teaching Hospital", location: "Idi-Araba", state: "Lagos", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Iseyin College of Technician", location: "Iseyin", state: "Oyo", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Osun State College of Health Technology", location: "Ilesa", state: "Osun", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Osun State College of Nursing Sciences", location: "Osogbo", state: "Osun", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Ekiti State College of Health Sciences and Technology", location: "Ijero Ekiti", state: "Ekiti", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Ondo State College of Health Technology", location: "Akure", state: "Ondo", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Ogun State College of Nursing Sciences", location: "Abeokuta", state: "Ogun", cutoff: "110", website: "", exam: "Entrance Exam" },
+        { name: "Oyo State College of Nursing and Midwifery", location: "Eleyele", state: "Oyo", cutoff: "110", website: "", exam: "Entrance Exam" },
+        { name: "Oyo State College of Health Science and Technology", location: "Ibadan", state: "Oyo", cutoff: "100", website: "", exam: "Interview" },
+        { name: "School of Nursing, University of Nigeria Teaching Hospital", location: "Enugu", state: "Enugu", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Enugu State College of Nursing Sciences", location: "Enugu", state: "Enugu", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Imo State College of Nursing Sciences", location: "Orlu", state: "Imo", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Imo State College of Health Technology", location: "Amaigbo", state: "Imo", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Abia State College of Nursing Sciences", location: "Umuahia", state: "Abia", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Ebonyi State College of Health Sciences and Technology", location: "Ngbo", state: "Ebonyi", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Anambra State College of Health Technology", location: "Obosi", state: "Anambra", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Abia State College of Health Technology", location: "Aba", state: "Abia", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Akwa Ibom State College of Health Technology", location: "Ikot Ekpene", state: "Akwa Ibom", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Bayelsa State College of Health Technology", location: "Yenagoa", state: "Bayelsa", cutoff: "100", website: "", exam: "Interview" },
+        { name: "School of Midwifery, UNTH", location: "Enugu", state: "Enugu", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "ABUTH School of Health Information Management", location: "Zaria", state: "Kaduna", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Aliko Dangote College of Nursing & Midwifery", location: "Bauchi", state: "Bauchi", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Babalola Academy College of Health Technology", location: "Oloru, Ilorin", state: "Kwara", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Bartholomew College of Health Technology", location: "Shao", state: "Kwara", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Bill and Melinda Gates College of Health Technology", location: "Ninigi", state: "Bauchi", cutoff: "100", website: "", exam: "Interview" },
+        { name: "College of Health Science and Technology, Idah", location: "Idah", state: "Kogi", cutoff: "100", website: "", exam: "Interview" },
+        { name: "College of Health Science and Technology, Ile-Ife", location: "Ile-Ife", state: "Osun", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Al-Maarif College of Health Sciences & Technology", location: "Potiskum", state: "Yobe", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Aminu Dabo College of Health Sciences & Technology", location: "Kano", state: "Kano", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Centenary College of Health Science and Technology", location: "Emohua", state: "Rivers", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Dagamas College of Health Sciences and Technology", location: "Zaria", state: "Kaduna", cutoff: "100", website: "", exam: "Interview" },
+        { name: "College of Nursing Sciences, St. Gerald Catholic Hospital", location: "Kakuri", state: "Kaduna", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "De-Potter College of Health Technology", location: "", state: "Ogun", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Emirates College of Health Sciences and Technology", location: "Kabuga", state: "Kano", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Eucharistic Heart College of Health Technology", location: "Orba, Nsukka", state: "Enugu", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Ezeala College of Nursing Science", location: "Umuseke-Okwudor", state: "Imo", cutoff: "120", website: "", exam: "Entrance Exam" },
+        { name: "Fabotas College of Health Science and Technology", location: "Ado Ekiti", state: "Ekiti", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Malikiya College of Health and Social Sciences", location: "", state: "Bauchi", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Millennium College of Health Technology", location: "Akure", state: "Ondo", cutoff: "100", website: "", exam: "Interview" },
+        { name: "Nazareth College of Health Science and Technology", location: "Makurdi", state: "Benue", cutoff: "100", website: "", exam: "Interview" }
+    ];
+
+
+    // Combine all institutions
+    let allInstitutions = [...federalUniversities, ...stateUniversities, ...privateUniversities, ...polytechnics, ...collegesOfEducation, ...monotechnics];
+
+    // Get unique states
+    const states = [...new Set(allInstitutions.map(inst => inst.state))].sort();
+    const stateFilter = document.getElementById('stateFilter');
+    states.forEach(state => {
+        const option = document.createElement('option');
+        option.value = state;
+        option.textContent = state;
+        stateFilter.appendChild(option);
+    });
+
+    // DOM Elements
+    const searchInput = document.getElementById('searchInput');
+    const institutionsGrid = document.getElementById('institutionsGrid');
+    const categoryBtns = document.querySelectorAll('.category-tab');
+    const modal = document.getElementById('institutionModal');
+    const closeModal = document.querySelector('.close-modal');
+
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentState = 'all';
+
+    function getInstitutionsByCategory(category) {
+        if (category === 'federal') return federalUniversities;
+        if (category === 'state') return stateUniversities;
+        if (category === 'private') return privateUniversities;
+        if (category === 'polytechnic') return polytechnics;
+        if (category === 'college') return collegesOfEducation;
+        if (category === 'mono') return monotechnics;
+        return allInstitutions;
+    }
+
+    function renderInstitutions() {
+        let institutions = getInstitutionsByCategory(currentCategory);
+        
+        if (currentSearch) {
+            institutions = institutions.filter(inst => 
+                inst.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                inst.location.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                inst.state.toLowerCase().includes(currentSearch.toLowerCase())
+            );
+        }
+        
+        if (currentState !== 'all') {
+            institutions = institutions.filter(inst => inst.state === currentState);
+        }
+        
+        // Update stats
+        document.getElementById('statsContainer').innerHTML = `
+            <div class="stat-item"><div class="stat-number">${institutions.length}</div><div class="stat-label">Showing</div></div>
+            <div class="stat-item"><div class="stat-number">${federalUniversities.length}</div><div class="stat-label">Federal Unis</div></div>
+            <div class="stat-item"><div class="stat-number">${stateUniversities.length}</div><div class="stat-label">State Unis</div></div>
+            <div class="stat-item"><div class="stat-number">${privateUniversities.length}</div><div class="stat-label">Private Unis</div></div>
+            <div class="stat-item"><div class="stat-number">${polytechnics.length}</div><div class="stat-label">Polytechnics</div></div>
+            <div class="stat-item"><div class="stat-number">${collegesOfEducation.length}</div><div class="stat-label">COEs</div></div>
+            <div class="stat-item"><div class="stat-number">${monotechnics.length}</div><div class="stat-label">Monos/Nursing</div></div>
+        `;
+        
+        if (institutions.length === 0) {
+            institutionsGrid.innerHTML = `<div class="no-results"> No institutions found. Try adjusting your search.</div>`;
+            return;
+        }
+        
+        institutionsGrid.innerHTML = institutions.map(inst => `
+            <div class="inst-card" onclick="showDetails('${inst.name.replace(/'/g, "\\'")}', '${inst.location}', '${inst.state}', '${getInstitutionType(inst)}', '${inst.cutoff}', '${inst.exam}', '${inst.website || ''}', '${inst.name} is a ${getInstitutionType(inst)} located in ${inst.location}, ${inst.state}.')">
+                <div class="inst-name">${inst.name}</div>
+                <div class="inst-type">${getInstitutionType(inst)}</div>
+                <div class="inst-location"> ${inst.location}, ${inst.state}</div>
+                <div class="inst-cutoff">Cut-off: ${inst.cutoff}+</div>
+            </div>
+        `).join('');
+    }
+
+    function getInstitutionType(inst) {
+        if (federalUniversities.includes(inst)) return "Federal University";
+        if (stateUniversities.includes(inst)) return "State University";
+        if (privateUniversities.includes(inst)) return "Private University";
+        if (polytechnics.includes(inst)) return "Polytechnic";
+        if (collegesOfEducation.includes(inst)) return "College of Education";
+        return "Monotechnic/Nursing";
+    }
+
+    window.showDetails = function(name, location, state, type, cutoff, exam, website, about) {
+        document.getElementById('modalName').textContent = name;
+        document.getElementById('modalLocation').textContent = `${location}, ${state}`;
+        document.getElementById('modalType').textContent = type;
+        document.getElementById('modalCutoff').textContent = cutoff + '+';
+        document.getElementById('modalExam').textContent = exam;
+        document.getElementById('modalWebsite').innerHTML = website ? `<a href="https://${website}" target="_blank">${website}</a>` : 'Not available';
+        document.getElementById('modalAbout').textContent = about;
+        document.getElementById('modalPrograms').textContent = type.includes('University') ? 'Medicine, Law, Engineering, Computer Science, Business Administration' : 
+                                                              (type === 'Polytechnic' ? 'ND/HND programs in Engineering, Business, Sciences' :
+                                                              (type === 'College of Education' ? 'NCE programs in Arts, Sciences, Vocational Education' : 'Certificate and Diploma programs'));
+        modal.style.display = 'flex';
+    }
+
+    // Event Listeners
+    searchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderInstitutions();
+    });
+    
+    stateFilter.addEventListener('change', (e) => {
+        currentState = e.target.value;
+        renderInstitutions();
+    });
+    
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categoryBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCategory = btn.dataset.category;
+            renderInstitutions();
+        });
+    });
+    
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+    
+    renderInstitutions();
+</script>
+</body>
+</html>

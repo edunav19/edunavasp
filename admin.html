@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUNAV – Admin Panel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0a192f 0%, #0d2b4e 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 28px; overflow: hidden; }
+        .logo-area { background: #0a192f; padding: 20px; text-align: center; }
+        .logo-placeholder { width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 2px dashed #ffb74d; cursor: pointer; }
+        .brand-header { background: #0a192f; padding: 10px 20px 20px; text-align: center; color: white; }
+        .brand-header h1 span { color: #ffb74d; }
+        .nav-bar { display: flex; background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0 20px; flex-wrap: wrap; justify-content: center; }
+        .nav-btn { background: none; border: none; padding: 16px 20px; font-size: 0.9rem; font-weight: 600; cursor: pointer; color: #475569; text-decoration: none; display: inline-block; }
+        .panel { padding: 28px 24px 32px; background: white; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #0a192f; }
+        .input-group input { width: 100%; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 14px; }
+        .btn-primary { background: #0a192f; color: white; border: none; padding: 12px 24px; border-radius: 40px; cursor: pointer; }
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .stat-card { background: linear-gradient(135deg, #0a192f, #1e3a5f); color: white; padding: 16px; border-radius: 16px; text-align: center; }
+        .stat-number { font-size: 1.8rem; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        th, td { padding: 10px 6px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; }
+        .filter-select { padding: 8px 12px; border-radius: 40px; border: 1.5px solid #e2e8f0; width: 100%; margin-bottom: 16px; }
+        .contact-bar { background: #ffb74d; color: #0a192f; padding: 12px; text-align: center; font-weight: bold; }
+        .error-msg { color: #dc2626; margin-top: 8px; }
+        @media (max-width: 768px) { .nav-btn { padding: 12px 12px; font-size: 0.75rem; } .panel { padding: 16px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo-area"><div class="logo-placeholder" onclick="document.getElementById('logoInput').click()"><span>📷<br>Logo</span></div><input type="file" id="logoInput" accept="image/*" style="display: none;"></div>
+    <div class="brand-header"><h1>EDU<span>NAV</span></h1><p>Admin Dashboard</p></div>
+    <div class="nav-bar">
+        <a href="index.html" class="nav-btn">🏠 Home</a>
+        <a href="dashboard.html" class="nav-btn">📊 Dashboard</a>
+        <a href="institutions.html" class="nav-btn">🏛️ Institutions</a>
+        <a href="cbt.html" class="nav-btn">📝 CBT</a>
+        <a href="services.html" class="nav-btn">🛠️ Services</a>
+           <a href="aggregate.html" class="nav-btn">Aggregate</a>
+        <a href="admin.html" class="nav-btn" style="border-bottom:3px solid #ffb74d; color:#0a192f;">👑 Admin</a>
+    </div>
+    <div class="panel">
+        <div id="loginSection">
+            <div class="input-group"><label>Admin Password</label><input type="password" id="adminPassword"></div>
+            <button class="btn-primary" onclick="login()">Access Dashboard</button>
+            <div id="loginMsg" class="error-msg"></div>
+        </div>
+        <div id="adminContent" style="display:none;">
+            <div id="stats" class="admin-stats"></div>
+            <input type="text" id="searchInput" class="filter-select" placeholder="🔍 Search students...">
+            <div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Dream School</th><th>Tasks</th><th>WhatsApp</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+            <button class="btn-primary" onclick="exportCSV()" style="margin-top:16px;">📥 Export CSV</button>
+        </div>
+    </div>
+    <div class="contact-bar">📞 Call/WhatsApp: <a href="tel:09125164557">09125164557</a></div>
+</div>
+<script>
+    const ADMIN_PASSWORD = "edunav2025";
+    const USERS_KEY = "edunav_users";
+    function getUsers() { const raw = localStorage.getItem(USERS_KEY); return raw ? JSON.parse(raw) : []; }
+    function login() {
+        if(document.getElementById('adminPassword').value === ADMIN_PASSWORD) {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('adminContent').style.display = 'block';
+            renderAdmin();
+        } else { document.getElementById('loginMsg').innerText = 'Wrong password'; }
+    }
+    function renderAdmin() {
+        let users = getUsers();
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        if(search) users = users.filter(u => u.fullName.toLowerCase().includes(search) || u.email.includes(search));
+        document.getElementById('stats').innerHTML = `<div class="stat-card"><div class="stat-number">${users.length}</div><div>Total</div></div><div class="stat-card"><div class="stat-number">${users.filter(u=>u.joinedWhatsApp).length}</div><div>Joined WhatsApp</div></div>`;
+        document.getElementById('tableBody').innerHTML = users.map((u,i)=>`<tr><td>${i+1}</td><td>${u.fullName}</td><td>${u.email}</td><td>${u.phone}</td><td>${u.dreamSchool}</td><td>${Object.values(u.tasks||{}).filter(v=>v).length}/3</td><td>${u.joinedWhatsApp ? '✅' : '❌'}</td></tr>`).join('');
+    }
+    function exportCSV() {
+        const users = getUsers();
+        const headers = ['Name','Email','Phone','Dream School','Dream Course','Level','Tasks Done','Joined WhatsApp'];
+        const rows = users.map(u=>[u.fullName,u.email,u.phone,u.dreamSchool,u.dreamCourse,u.level,Object.values(u.tasks||{}).filter(v=>v).length,u.joinedWhatsApp?'Yes':'No']);
+        const csv = [headers,...rows].map(row=>row.map(c=>`"${c}"`).join(',')).join('\n');
+        const blob = new Blob([csv],{type:'text/csv'});
+        const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='edunav_students.csv'; a.click();
+    }
+    document.getElementById('searchInput').addEventListener('input', renderAdmin);
+    document.getElementById('logoInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if(file) { const reader = new FileReader(); reader.onload = (ev) => { document.querySelector('.logo-placeholder').innerHTML = `<img src="${ev.target.result}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`; localStorage.setItem('edunav_logo', ev.target.result); }; reader.readAsDataURL(file); }
+    });
+    const savedLogo = localStorage.getItem('edunav_logo');
+    if(savedLogo) document.querySelector('.logo-placeholder').innerHTML = `<img src="${savedLogo}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+</script>
+</body>
+</html>

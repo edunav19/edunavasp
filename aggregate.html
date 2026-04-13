@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUNAV – Aggregate Score Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #0d2b4e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .logo-area {
+            background: #0a192f;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #ffb74d;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-header {
+            background: #0a192f;
+            padding: 10px 20px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .brand-header h1 {
+            font-size: 2rem;
+        }
+
+        .brand-header h1 span {
+            color: #ffb74d;
+        }
+
+        .brand-header p {
+            color: #b0c4de;
+            margin-top: 5px;
+        }
+
+        .nav-bar {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #475569;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn.active {
+            color: #0a192f;
+            border-bottom: 3px solid #ffb74d;
+        }
+
+        .main-content {
+            padding: 28px 24px 32px;
+            background: white;
+            min-height: 500px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: #0a192f;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            color: #475569;
+            margin-bottom: 24px;
+        }
+
+        .school-select-box {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0a192f;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: white;
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            outline: none;
+            border-color: #ffb74d;
+        }
+
+        .calculator-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .calculator-header {
+            border-bottom: 2px solid #ffb74d;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .calculator-header h3 {
+            color: #0a192f;
+            font-size: 1.3rem;
+        }
+
+        .calculator-header p {
+            color: #475569;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .eligibility-box {
+            background: #fef9e6;
+            border-left: 4px solid #ffb74d;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+        }
+
+        .eligibility-box h4 {
+            color: #0a192f;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .eligibility-box p {
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .subject-item {
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .subject-item label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            color: #0a192f;
+        }
+
+        .btn-calculate {
+            background: #0a192f;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-calculate:hover {
+            background: #1e3a5f;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #0a192f, #1e3a5f);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffb74d;
+            margin: 10px 0;
+        }
+
+        .result-breakdown {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 10px;
+            text-align: left;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 12px;
+        }
+
+        .info-note {
+            background: #fef9e6;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #475569;
+            text-align: center;
+        }
+
+        .contact-bar {
+            background: #ffb74d;
+            color: #0a192f;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .contact-bar a {
+            color: #0a192f;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-btn {
+                padding: 12px 12px;
+                font-size: 0.7rem;
+            }
+            .main-content {
+                padding: 16px;
+            }
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo-area">
+        <div class="logo-placeholder" id="logoContainer">
+            <img src="logo.jpg" alt="EDUNAV Logo">
+        </div>
+        <div id="hiddenAdminLink" class="hidden" style="text-align: center; margin-top: 10px;">
+            <a href="admin.html" style="color: #ffb74d; text-decoration: none; font-weight: bold;">🔒 Admin Panel</a>
+        </div>
+    </div>
+
+    <div class="brand-header">
+        <h1>EDU<span>NAV</span></h1>
+        <p>Aggregate Score Calculator</p>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html" class="nav-btn"> Home</a>
+        <a href="dashboard.html" class="nav-btn"> Dashboard</a>
+        <a href="institutions.html" class="nav-btn"> Institutions</a>
+        <a href="cbt.html" class="nav-btn"> CBT</a>
+        <a href="services.html" class="nav-btn"> Services</a>
+        <a href="aggregate.html" class="nav-btn active">Aggregate</a>
+    </div>
+
+    <div class="main-content">
+        <h2 class="page-title"> Aggregate Score Calculator</h2>
+        <p class="page-subtitle">Calculate your admission chances based on JAMB score, O'level results, and Post-UTME</p>
+
+        <div class="school-select-box">
+            <div class="form-group">
+                <label> Select Your School</label>
+                <select id="schoolSelect" onchange="handleSchoolChange()">
+                    <option value="">-- Select a University --</option>
+                    <option value="general">General Calculator (Other Schools)</option>
+                    <option value="futa">FUTA (Federal University of Technology, Akure)</option>
+                    <option value="eaued">EAUED (Emmanuel Alayande University of Education)</option>
+                    <option value="kwasu">KWASU (Kwara State University)</option>
+                    <option value="ui">UI (University of Ibadan)</option>
+                    <option value="uniben">UNIBEN (University of Benin)</option>
+                    <option value="unilorin">UNILORIN (University of Ilorin)</option>
+                    <option value="lautech">LAUTECH (Ladoke Akintola University of Technology)</option>
+                    <option value="funaab">FUNAAB (Federal University of Agriculture, Abeokuta)</option>
+                    <option value="fushi">FUSHI (Federal University of Health Sciences, Ila)</option>
+                    <option value="fummsa">FUMMSA (Federal University of Medicine & Medical Sciences, Abeokuta)</option>
+                    <option value="uniosun">UNIOSUN (Osun State University)</option>
+                    <option value="fuoye">FUOYE (Federal University, Oye-Ekiti)</option>
+                    <option value="uniabuja">UNIABUJA (University of Abuja)</option>
+                    <option value="oau">OAU (Obafemi Awolowo University, Ile-Ife)</option>
+                    <option value="lasu">LASU (Lagos State University)</option>
+                    <option value="unilag">UNILAG (University of Lagos)</option>
+                    <option value="eksu">EKSU (Ekiti State University)</option>
+                    <option value="abu">ABU Zaria (Ahmadu Bello University, Zaria)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="calculatorContainer"></div>
+
+        <div class="info-note">
+            <strong>Note:</strong> Different schools use different calculation methods. 
+            Select your school from the dropdown above to get the correct calculator.
+        </div>
+    </div>
+
+    <div class="contact-bar">
+        📞 Need help calculating your aggregate? Call/WhatsApp: <a href="tel:09125164557">09125164557</a>
+    </div>
+</div>
+
+<script>
+    // ========== SCHOOL DATABASE ==========
+    const gradePoints = { "A1":6, "B2":5, "B3":4, "C4":3, "C5":2, "C6":1 };
+    const futaPoints = { "A1":80, "B2":72, "B3":67, "C4":62, "C5":57, "C6":52 };
+    const uniosunPoints = { "A1":8, "B2":7, "B3":6, "C4":5, "C5":4, "C6":3 };
+    const uniabujaPoints = { "A1":10, "B2":8.33, "B3":6.66, "C4":4.99, "C5":3.32, "C6":1.65 };
+    const lasuPoints = { "A1":10, "B2":9, "B3":8, "C4":7, "C5":6, "C6":5 };
+    const unilagPoints = { "A1":4.0, "B2":3.6, "B3":3.2, "C4":2.8, "C5":2.4, "C6":2.0 };
+    const eksuPoints = { "A1":8, "B2":7, "B3":6, "C4":5, "C5":4, "C6":3 };
+
+    const schools = {
+        general: { name: "General Calculator", gradePoints: gradePoints, eligibility: "Minimum 5 credits in relevant subjects including English and Mathematics. Age 16 and above." },
+        futa: { name: "FUTA (Federal University of Technology, Akure)", gradePoints: futaPoints, eligibility: "Minimum age 16. Minimum 5 credits including Maths, English, Physics, Chemistry. UTME min 180." },
+        eaued: { name: "EAUED (Emmanuel Alayande University of Education)", gradePoints: gradePoints, eligibility: "Minimum 5 credits including English and Maths. Age 16 and above." },
+        kwasu: { name: "KWASU (Kwara State University)", gradePoints: gradePoints, eligibility: "Minimum 5 credits in relevant subjects. UTME score minimum 160." },
+        ui: { name: "UI (University of Ibadan)", gradePoints: gradePoints, hasPostUtme: true, eligibility: "Minimum 5 credits. UTME min 200. Post-UTME required." },
+        uniben: { name: "UNIBEN (University of Benin)", gradePoints: gradePoints, hasPostUtme: true, eligibility: "Minimum 5 credits including English and Maths. UTME min 180." },
+        unilorin: { name: "UNILORIN (University of Ilorin)", gradePoints: gradePoints, hasPostUtme: true, eligibility: "Minimum 5 credits. UTME min 180." },
+        lautech: { name: "LAUTECH (Ladoke Akintola University of Technology)", gradePoints: gradePoints, hasSittingBonus: true, eligibility: "Minimum 5 credits including English, Maths, Physics, Chemistry. Age 16+" },
+        funaab: { name: "FUNAAB (Federal University of Agriculture, Abeokuta)", gradePoints: gradePoints, hasSittingBonus: true, eligibility: "Minimum 5 credits including English, Maths, Chemistry, Biology. UTME min 180." },
+        fushi: { name: "FUSHI (Federal University of Health Sciences, Ila)", gradePoints: gradePoints, eligibility: "Minimum 5 credits including English, Maths, Biology, Chemistry, Physics. UTME min 180." },
+        fummsa: { name: "FUMMSA (Federal University of Medicine & Medical Sciences, Abeokuta)", gradePoints: gradePoints, eligibility: "Minimum 5 credits. UTME min 200." },
+        uniosun: { name: "UNIOSUN (Osun State University)", gradePoints: uniosunPoints, eligibility: "Minimum 5 credits including English and Maths. UTME min 160." },
+        fuoye: { name: "FUOYE (Federal University, Oye-Ekiti)", gradePoints: gradePoints, hasSittingBonus: true, eligibility: "Minimum 5 credits including English and Maths. UTME min 160." },
+        uniabuja: { name: "UNIABUJA (University of Abuja)", gradePoints: uniabujaPoints, eligibility: "Minimum 5 credits including English and Maths. UTME min 180." },
+        oau: { name: "OAU (Obafemi Awolowo University, Ile-Ife)", gradePoints: gradePoints, hasPostUtme: true, eligibility: "Minimum 5 credits. UTME min 200. Post-UTME required." },
+        lasu: { name: "LASU (Lagos State University)", gradePoints: lasuPoints, eligibility: "Minimum 5 credits including English and Maths. UTME min 195." },
+        unilag: { name: "UNILAG (University of Lagos)", gradePoints: unilagPoints, hasPostUtme: true, eligibility: "Minimum 5 credits. UTME min 200. Age 16+." },
+        eksu: { name: "EKSU (Ekiti State University)", gradePoints: eksuPoints, eligibility: "Minimum 5 credits including English and Maths. UTME min 160." },
+        abu: { name: "ABU Zaria (Ahmadu Bello University, Zaria)", gradePoints: gradePoints, hasPostUtme: true, eligibility: "Minimum 5 credits. UTME min 180. Catchment advantage." }
+    };
+
+    let currentSchoolKey = null;
+
+    function handleSchoolChange() {
+        const key = document.getElementById('schoolSelect').value;
+        if (!key) return;
+        currentSchoolKey = key;
+        loadCalculator(key);
+    }
+
+    function loadCalculator(key) {
+        const school = schools[key];
+        if (!school) return;
+
+        const container = document.getElementById('calculatorContainer');
+        
+        let html = `
+            <div class="calculator-card" id="${key}Calculator" style="display: block;">
+                <div class="calculator-header">
+                    <h3> ${school.name}</h3>
+                    <p><strong>Calculation Method:</strong> ${getMethodDescription(key)}</p>
+                </div>
+                <div class="eligibility-box">
+                    <h4>Eligibility Requirements</h4>
+                    <p>${school.eligibility}</p>
+                </div>
+                <div class="form-group">
+                    <label> JAMB Score (0-400)</label>
+                    <input type="number" id="jambScore" placeholder="Enter your JAMB score" min="0" max="400">
+                </div>
+        `;
+
+        if (school.hasPostUtme) {
+            html += `
+                <div class="form-group">
+                    <label> Post-UTME/Screening Score</label>
+                    <input type="number" id="postUtmeScore" placeholder="Enter your Post-UTME score" min="0" max="100">
+                    <small style="color: #475569;">Enter your score out of 100</small>
+                </div>
+            `;
+        }
+
+        if (school.hasSittingBonus) {
+            html += `
+                <div class="form-group">
+                    <label> O'level Sitting</label>
+                    <select id="sitting">
+                        <option value="one">One Sitting (+10 points)</option>
+                        <option value="two">Two Sittings (+6 points)</option>
+                    </select>
+                </div>
+            `;
+        }
+
+        html += `<h4 style="margin: 20px 0 10px;"> Select Your 5 Best Subjects</h4>
+                <div class="subjects-grid" id="subjectsGrid">`;
+
+        const subjectNames = getSubjectNames(key);
+        for (let i = 0; i < 5; i++) {
+            html += `
+                <div class="subject-item">
+                    <label>${subjectNames[i]}</label>
+                    <select class="subject-grade" data-subject="${i}">
+                        <option value="">Select Grade</option>
+                        ${getGradeOptions(school.gradePoints)}
+                    </select>
+                </div>
+            `;
+        }
+
+        html += `</div>
+                <button class="btn-calculate" onclick="calculateAggregate()">Calculate Aggregate →</button>
+                <div id="resultBox" class="result-box"></div>
+            </div>
+        `;
+
+        container.innerHTML = html;
+    }
+
+    function getMethodDescription(key) {
+        const methods = {
+            general: "Aggregate = (JAMB/8) + O'level Points (A1=6, B2=5, B3=4, C4=3, C5=2, C6=1)",
+            futa: "Aggregate = (JAMB/400 × 75) + (O'level Average × 25)",
+            eaued: "Aggregate = (JAMB/400 × 75) + (O'level Total/30 × 25)",
+            kwasu: "Aggregate = (JAMB/400 × 70) + O'level Points",
+            ui: "Aggregate = (JAMB/8) + (Post-UTME/2)",
+            uniben: "Aggregate = (JAMB/8) + (Screening/2)",
+            unilorin: "Aggregate = JAMB Score + Post-UTME Score",
+            lautech: "Aggregate = (JAMB/400 × 60) + O'level Points + Sitting Bonus",
+            funaab: "Aggregate = (JAMB/400 × 60) + O'level Points + Sitting Bonus",
+            fushi: "Aggregate = (JAMB/400 × 80) + (O'level Total/30 × 20)",
+            fummsa: "Aggregate = (JAMB/400 × 50) + (O'level Total/30 × 50)",
+            uniosun: "Aggregate = (JAMB/400 × 60) + O'level Points",
+            fuoye: "Aggregate = (JAMB/400 × 60) + O'level Points + Sitting Bonus",
+            uniabuja: "Aggregate = Total O'level Points (max 50)",
+            lasu: "Aggregate = (JAMB/8) + O'level Points",
+            unilag: "Aggregate = (JAMB/8) + Post-UTME + O'level Points",
+            eksu: "Aggregate = (JAMB/400 × 60) + O'level Points",
+            abu: "Aggregate = (Post-UTME × 4 + JAMB) ÷ 2"
+        };
+        return methods[key] || methods.general;
+    }
+
+    function getSubjectNames(key) {
+        if (key === 'futa') return ["Mathematics", "English", "Physics", "Chemistry", "Biology/Further Maths"];
+        if (key === 'kwasu') return ["Subject 1", "Subject 2", "Subject 3", "Subject 4", "Subject 5"];
+        return ["Subject 1", "Subject 2", "Subject 3", "Subject 4", "Subject 5"];
+    }
+
+    function getGradeOptions(points) {
+        let options = '';
+        for (const [grade, point] of Object.entries(points)) {
+            options += `<option value="${grade}">${grade} (${point} points)</option>`;
+        }
+        return options;
+    }
+
+    function calculateAggregate() {
+        const school = schools[currentSchoolKey];
+        if (!school) return;
+
+        const jambScore = parseInt(document.getElementById('jambScore').value);
+        if (isNaN(jambScore) || jambScore < 0 || jambScore > 400) {
+            alert('Please enter a valid JAMB score (0-400)');
+            return;
+        }
+
+        let postUtmeScore = 0;
+        if (school.hasPostUtme) {
+            postUtmeScore = parseFloat(document.getElementById('postUtmeScore').value);
+            if (isNaN(postUtmeScore)) {
+                alert('Please enter your Post-UTME score');
+                return;
+            }
+        }
+
+        let totalPoints = 0;
+        let validSubjects = 0;
+        const gradeSelects = document.querySelectorAll('.subject-grade');
+        
+        for (let select of gradeSelects) {
+            if (select.value) {
+                totalPoints += school.gradePoints[select.value];
+                validSubjects++;
+            }
+        }
+
+        if (validSubjects < 5) {
+            alert('Please select grades for all 5 subjects');
+            return;
+        }
+
+        let sittingBonus = 0;
+        if (school.hasSittingBonus) {
+            const sitting = document.getElementById('sitting').value;
+            sittingBonus = sitting === 'one' ? 10 : 6;
+        }
+
+        let aggregate = 0;
+        let breakdown = '';
+
+        switch (currentSchoolKey) {
+            case 'general':
+                aggregate = (jambScore / 8) + totalPoints;
+                breakdown = `JAMB: ${jambScore}/8 = ${(jambScore/8).toFixed(2)}<br>O'level Points: ${totalPoints}<br>Total = ${aggregate.toFixed(2)}`;
+                break;
+            case 'futa':
+                const jambFuta = (jambScore / 400) * 75;
+                const olevelAvg = totalPoints / 5;
+                const olevelFuta = (olevelAvg / 100) * 25;
+                aggregate = jambFuta + olevelFuta;
+                breakdown = `JAMB: (${jambScore}/400) × 75 = ${jambFuta.toFixed(2)}%<br>O'level: (${totalPoints}/5 = ${olevelAvg}%) × 25 = ${olevelFuta.toFixed(2)}%<br>Total = ${aggregate.toFixed(2)}%`;
+                break;
+            case 'eaued':
+                const jambEaued = (jambScore / 400) * 75;
+                const olevelEaued = (totalPoints / 30) * 25;
+                aggregate = jambEaued + olevelEaued;
+                breakdown = `JAMB: (${jambScore}/400) × 75 = ${jambEaued.toFixed(2)}%<br>O'level: (${totalPoints}/30) × 25 = ${olevelEaued.toFixed(2)}%<br>Total = ${aggregate.toFixed(2)}%`;
+                break;
+            case 'kwasu':
+                const jambKwasu = (jambScore / 400) * 70;
+                aggregate = jambKwasu + totalPoints;
+                breakdown = `JAMB: (${jambScore}/400) × 70 = ${jambKwasu.toFixed(2)}<br>O'level Points: ${totalPoints}<br>Total = ${aggregate.toFixed(2)}`;
+                break;
+            case 'ui':
+                const jambUi = jambScore / 8;
+                const postUi = postUtmeScore / 2;
+                aggregate = jambUi + postUi;
+                breakdown = `JAMB: ${jambScore}/8 = ${jambUi.toFixed(2)}<br>Post-UTME: ${postUtmeScore}/2 = ${postUi.toFixed(2)}<br>Total = ${aggregate.toFixed(2)}`;
+                break;
+            case 'uniben':
+                const jambUniben = jambScore / 8;
+                const postUniben = postUtmeScore / 2;
+                aggregate = jambUniben + postUniben;
+                breakdown = `JAMB: ${jambScore}/8 = ${jambUniben.toFixed(2)}<br>Screening: ${postUtmeScore}/2 = ${postUniben.toFixed(2)}<br>Total = ${aggregate.toFixed(2)}`;
+                break;
+            case 'unilorin':
+                aggregate = jambScore + postUtmeScore;
+                breakdown = `JAMB: ${jambScore}<br>Post-UTME: ${postUtmeScore}<br>Total = ${aggregate}`;
+                break;
+            case 'lautech':
+                const jambLautech = (jambScore / 400) * 60;
+                aggregate = jambLautech + totalPoints + sittingBonus;
+                breakdown = `JAMB: (${jambScore}/400) × 60 = ${jambLautech.toFixed(2)}<br>O'level: ${totalPoints}<br>Sitting: +${sittingBonus}<br>Total = ${aggregate.toFixed(2)}%`;
+                break;
+            case 'funaab':
+                const jambFunaab = (jambScore / 400) * 60;
+                aggregate = jambFunaab + totalPoints + sittingBonus;
+                breakdown = `JAMB: (${jambScore}/400) × 60 = ${jambFunaab.toFixed(2)}<br>O'level: ${totalPoints}<br>Sitting: +${sittingBonus}<br>Total = ${aggregate.toFixed(2)}%`;
+                break;
+            case 'fushi':
+                const jambFushi = (jambScore / 400) * 80;
+                const olevelFushi = (totalPoints / 30) * 20;
+                aggregate = jambFushi + olevelFushi;
+                breakdown = `JAMB: (${jambScore}/400) × 80 = ${jambFushi.toFixed(2)}%<br>O'level: (${totalPoints}/30) × 20 = ${olevelFushi.toFixed(2)}%<br>Total = ${aggregate.toFixed(2)}%`;
+                break;
+            case 'fummsa':
+                const jambFummsa = (jambScore / 400) * 50;
+                const olevelFummsa = (totalPoints / 30) * 50;
+                aggregate = jambFummsa + olevelFummsa;
+                breakdown = `JAMB: (${jambScore}/400) × 50 = ${jambFummsa.toFixed(2)}%<br>O'level: (${totalPoints}/30) × 50 = ${olevelFummsa.toFixed(2)}%<br>Total = ${aggregate.toFixed(2)}%`;
+                break;
+            case 'uniosun':
+                const jambUniosun = (jambScore / 400) * 60;
+                aggregate = jambUniosun + totalPoints;
+                breakdown = `JAMB: (${jambScore}/400) × 60 = ${jambUniosun.toFixed(2)}<br>O'level Points: ${totalPoints}<br>Total = ${aggregate.toFixed(2)}`;
+                break;
+            case 'fuoye':
+                const jambFuoye = (jambScore / 400) * 60;
+                aggregate = jambFuoye + totalPoints + sittingBonus;
+                breakdown = `JAMB: (${jambScore}/400) × 60 = ${jambFuoye.toFixed(2)}<br>O'level: ${totalPoints}<br>Sitting: +${sittingBonus}<br>Total = ${aggregate.toFixed(2)}%`;
+                break;
+            case 'uniabuja':
+                aggregate = totalPoints;
+                breakdown = `Total O'level Points: ${totalPoints}/50`;
+                break;
+            case 'lasu':
+                const jambLasu = jambScore / 8;
+                aggregate = jambLasu + totalPoints;
+                breakdown = `JAMB: ${jambScore}/8 = ${jambLasu.toFixed(2)}<br>O'level Points: ${totalPoints}<br>Total = ${aggregate.toFixed(2)}`;
+                break;
+            case 'unilag':
+                const jambUnilag = jambScore / 8;
+                aggregate = jambUnilag + postUtmeScore + totalPoints;
+                breakdown = `JAMB: ${jambScore}/8 = ${jambUnilag.toFixed(2)}<br>Post-UTME: ${postUtmeScore}<br>O'level: ${totalPoints}<br>Total = ${aggregate.toFixed(2)}`;
+                break;
+            case 'eksu':
+                const jambEksu = (jambScore / 400) * 60;
+                aggregate = jambEksu + totalPoints;
+                breakdown = `JAMB: (${jambScore}/400) × 60 = ${jambEksu.toFixed(2)}<br>O'level Points: ${totalPoints}<br>Total = ${aggregate.toFixed(2)}`;
+                break;
+            case 'abu':
+                aggregate = (postUtmeScore * 4 + jambScore) / 2;
+                breakdown = `Post-UTME × 4: ${postUtmeScore} × 4 = ${postUtmeScore*4}<br>+ JAMB: +${jambScore} = ${postUtmeScore*4 + jambScore}<br>÷ 2 = ${aggregate.toFixed(2)}`;
+                break;
+            default:
+                aggregate = (jambScore / 8) + totalPoints;
+                breakdown = `JAMB: ${jambScore}/8 = ${(jambScore/8).toFixed(2)}<br>O'level Points: ${totalPoints}<br>Total = ${aggregate.toFixed(2)}`;
+        }
+
+        const resultDiv = document.getElementById('resultBox');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `
+            <h4>Your Aggregate Score</h4>
+            <div class="result-score">${aggregate.toFixed(2)}${currentSchoolKey === 'uniabuja' ? '/50' : (currentSchoolKey === 'abu' ? '' : (currentSchoolKey === 'unilorin' ? '' : '%'))}</div>
+            <div class="result-breakdown">
+                <strong>Calculation Breakdown:</strong><br>
+                ${breakdown}
+            </div>
+            <div class="info-note" style="margin-top: 12px; background: rgba(255,255,255,0.1);">
+                📞 Need help? Call: <a href="tel:09125164557" style="color: #ffb74d;">09125164557</a>
+            </div>
+        `;
+    }
+
+    // Logo double-click for admin
+    const logoContainer = document.getElementById('logoContainer');
+    let clickCount = 0, clickTimer;
+    logoContainer.addEventListener('click', function() {
+        clickCount++;
+        if (clickCount === 2) {
+            document.getElementById('hiddenAdminLink').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('hiddenAdminLink').classList.add('hidden');
+            }, 5000);
+            clickCount = 0;
+        }
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => { clickCount = 0; }, 500);
+    });
+</script>
+</body>
+</html>
